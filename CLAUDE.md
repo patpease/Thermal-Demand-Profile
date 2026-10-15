@@ -66,17 +66,58 @@ tests/              vitest. Node by default; a DOM test opts in with a docblock.
    stop and ask the owner; record it in `BACKLOG.md`. Never a plausible default.
 9. **Scope and limitations live only on the Learn tab.** Never in the header,
    footer, CSV or chart exports. `tests/shell.test.tsx` checks the chrome.
-10. **The palette is declared three times** in `src/ui/tokens.css`: light, dark
+10. **A highlight is never a series colour.** The accent (links, the primary
+    button, focus, selection) is violet; heating, cooling, simultaneous and
+    DHW own their hues. Owner's decision, 15 October 2026 — it overrides the
+    mockup, which used the cooling blue as its accent. `tests/tokens.test.ts`
+    holds the accent 40° of hue from every series.
+11. **The palette is declared three times** in `src/ui/tokens.css`: light, dark
     in a guarded media query, dark on a bare `[data-theme='dark']`. Add a
     colour to all three, by hand. `tests/tokens.test.ts` checks the dark blocks
     match and measures contrast.
-11. **The Worker is an adapter.** No `unsafe-inline` in the CSP; the only
+12. **The Worker is an adapter.** No `unsafe-inline` in the CSP; the only
     third-party origins are Cloudflare's analytics beacon, and
     `tests/worker.test.ts` fails if another appears.
-12. **Browser engine = Worker engine**, enforced (phase 08b) by a byte-identical
+13. **Browser engine = Worker engine**, enforced (phase 08b) by a byte-identical
     CSV golden test.
-13. **Generated data is never edited by hand.** Edit the source, re-run the
+14. **Generated data is never edited by hand.** Edit the source, re-run the
     generator, commit both.
+
+## The mark is a placeholder — tell the owner
+
+`BRAND.markIsPlaceholder` is true: the mark in `src/brand/mark.ts` is a
+phase 00 stand-in. **Say so to the owner, explicitly and by name, in the phase
+report of any phase that puts the mark somewhere new** — chart and PNG/SVG
+exports (07), the share link and phone layout (08), the API page (08b) — and
+it blocks launch (10). Replacing it: edit `brand/mark.ts`, run
+`npm run brand:icons`, flip the flag; `tests/mark.test.ts` checks all three.
+
+## Weather (`packages/weather`, phase 01)
+
+- **One shape, `WeatherYear`** (`year.ts`): 8760 hours of dry bulb, dew point,
+  RH, station pressure, GHI, DNI, DHI and wind, plus the site and the first
+  weekday (0 = Monday). `filled` counts every hour a reader had to fill.
+- **Index i is the interval [i, i+1) in local STANDARD time.** Instantaneous
+  values are read at its END, irradiance is the mean over it — EPW hour i+1
+  and Open-Meteo's stamp at i+1 both land at index i. Verified live: Boston's
+  2024 ERA5 GHI is symmetric about solar noon in standard time.
+- **Open-Meteo is asked with `timezone=auto`** (so a lat/lon learns its zone),
+  its labels taken back to UTC by the response's own `utc_offset_seconds`, and
+  on to the zone's standard offset. Tests apply the summer offset to a winter
+  request and get the identical year.
+- **Gaps are filled by straight lines and counted, and too many are refused**
+  — 5% of a series for an EPW, 2% for the archive. Never a plausible default.
+- **Design conditions come in three grades, and only two may carry ASHRAE's
+  name**: a DDY's design days, an EPW header's DESIGN CONDITIONS line (which
+  names its Handbook edition), and `deriveDesignConditions` from the hours,
+  labelled "Derived from …". On Boston Logan's TMYx the derived 99.6% is
+  −12.8 °C against the published −13.1 °C.
+- **The DDY gives taub/taud on every cooling day**, annual and monthly, so
+  RTS's May–October days have their own clear-sky depths when a DDY is
+  dropped (phase 03).
+- `npm run check:weather -- file.epw [file.ddy]` prints what the readers make
+  of a real file. Real weather files are not committed (licence unclear);
+  tests build theirs.
 
 ## Verifying a change
 
@@ -131,6 +172,17 @@ Inherited from the siblings, each a shipped bug there:
   the phone layout.**
 
 Found here:
+
+- **A DDY object does not end at the first semicolon.** The Wind Direction
+  field's label is `{Degrees; N=0, S=180}`. A regex to the first `;` cut every
+  design day there, and every cooling day lost its taub and taud — read as
+  "not given", a plausible answer nobody would question. `designDayObjects`
+  ends an object at a semicolon in the code part of a line only. (Heat
+  Balance's `ddy.ts` has the same regex; it reads only fields before Wind
+  Direction, so it is latent there.)
+- **Open-Meteo's geocoder searches by name only.** "Boston, Massachusetts" is
+  sent as "Boston"; the relay ranks the state or country named after the comma
+  first and keeps every other match as an alternative.
 
 - **The mockup's DHW ochre fails as text.** #B07A12 is 3.54:1 on the panel.
   It stays the DHW *mark*; DHW text takes `--dhw-ink` (#8A5F0E, the mockup's

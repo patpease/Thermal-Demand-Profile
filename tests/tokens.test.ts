@@ -154,6 +154,16 @@ describe('heat and cool', () => {
     }
   });
 
+  it('the accent is never a series hue: at least 40 degrees from every one (owner, 15 Oct 2026)', () => {
+    for (const [name, map] of themes) {
+      const accent = hue(map.get('--accent')!);
+      for (const series of ['--heat', '--cool', '--sim', '--dhw']) {
+        const d = Math.abs(accent - hue(map.get(series)!));
+        expect(Math.min(d, 360 - d), `${name} accent vs ${series}`).toBeGreaterThanOrEqual(40);
+      }
+    }
+  });
+
   it('domestic hot water is its own hue, never the heating hue', () => {
     for (const [, map] of themes) expect(map.get('--dhw')).not.toBe(map.get('--heat'));
   });

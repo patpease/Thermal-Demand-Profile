@@ -1,14 +1,25 @@
 /**
  * Everything the Worker decides, as a plain function a test can call.
  *
- * `index.ts` is the adapter Cloudflare loads; this is the judgement. Phase 00
- * serves the assets with the security headers and answers every /api/* path
- * with a real 404. The weather relay (phase 05) and the API and MCP routes
- * (phase 08b) are added here.
+ * `index.ts` is the adapter Cloudflare loads; this is the judgement. It routes
+ * /api/* to the relay (`src/climate/relay.ts`), holds the ONE function in this
+ * runtime that can reach the network (pinned to an exact host list), puts the
+ * security headers on everything, and caches successes at the edge. The API
+ * and MCP routes arrive in phase 08b.
  */
+import { isAllowedHost } from '@peasestudio/weather';
+
+import { geocodeCacheKey, geocodeQuery, handleGeocode, handleWeather, isRelayResult, parseWeatherRequest, PATHS, weatherCacheKey } from '../src/climate/relay';
+import type { Fetcher, RelayResult } from '../src/climate/relay';
 
 export interface Env {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
+}
+
+/** The Workers edge cache, when there is one (not in tests). */
+export interface EdgeCache {
+  match(request: Request): Promise<Response | undefined>;
+  put(request: Request, response: Response): Promise<void>;
 }
 
 /**
@@ -47,20 +58,76 @@ export const HEADERS: Readonly<Record<string, string>> = {
     'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()',
 };
 
-function json(status: number, body: unknown): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', ...HEADERS, 'Cache-Control': 'no-store' },
+const USER_AGENT = 'thermal-demand-profile-studio (https://github.com/patpease/Thermal-Demand-Profile)';
+
+/**
+ * The only code in this runtime that can reach the network. Exact hosts over
+ * https only: a relay that fetches whatever it is handed is an open proxy on
+ * our own domain.
+ */
+export const pinnedFetch: Fetcher = async (url) => {
+  const target = new URL(url);
+  if (target.protocol !== 'https:' || !isAllowedHost(target.hostname)) throw new Error(`Refusing to fetch ${target.hostname}`);
+  return fetch(target.toString(), { headers: { Accept: 'application/json', 'User-Agent': USER_AGENT } });
+};
+
+function json(result: RelayResult): Response {
+  return new Response(JSON.stringify(result.body), {
+    status: result.status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      ...HEADERS,
+      'Cache-Control': result.status === 200 && result.cacheSeconds ? `public, max-age=${Math.min(result.cacheSeconds, 86400)}` : 'no-store',
+    },
   });
 }
 
-export async function handle(request: Request, env: Env): Promise<Response> {
-  const url = new URL(request.url);
+async function cached(cache: EdgeCache | null, key: string | null, run: () => Promise<RelayResult>, waitUntil: (p: Promise<unknown>) => void): Promise<Response> {
+  const request = key ? new Request(`https://cache.invalid/${encodeURIComponent(key)}`) : null;
+  if (cache && request) {
+    const hit = await cache.match(request);
+    if (hit) return hit;
+  }
+  const result = await run();
+  const response = json(result);
+  if (cache && request && result.status === 200 && result.cacheSeconds) {
+    // The edge keeps it for the relay's own period, not the browser's day.
+    const stored = response.clone();
+    const headers = new Headers(stored.headers);
+    headers.set('Cache-Control', `public, max-age=${result.cacheSeconds}`);
+    waitUntil(cache.put(request, new Response(stored.body, { status: 200, headers })));
+  }
+  return response;
+}
 
-  // Any /api/* path not yet routed must 404 rather than fall through to the
-  // shell — a 200 text/html here is how an undeployed relay hides.
+export async function handle(
+  request: Request,
+  env: Env,
+  options: { fetcher?: Fetcher; cache?: EdgeCache | null; waitUntil?: (p: Promise<unknown>) => void } = {},
+): Promise<Response> {
+  const url = new URL(request.url);
+  const fetcher = options.fetcher ?? pinnedFetch;
+  const cache = options.cache ?? null;
+  const waitUntil = options.waitUntil ?? (() => {});
+
   if (url.pathname.startsWith('/api/') || url.pathname === '/mcp') {
-    return json(404, { message: 'Not found.' });
+    const p = url.searchParams;
+    switch (url.pathname) {
+      case PATHS.geocode: {
+        if (request.method !== 'GET') return json({ status: 405, body: { message: 'Use GET.' } });
+        const q = geocodeQuery(p);
+        return cached(cache, isRelayResult(q) ? null : geocodeCacheKey(q), () => handleGeocode(p, fetcher), waitUntil);
+      }
+      case PATHS.weather: {
+        if (request.method !== 'GET') return json({ status: 405, body: { message: 'Use GET.' } });
+        const parsed = parseWeatherRequest(p);
+        return cached(cache, isRelayResult(parsed) ? null : weatherCacheKey(parsed), () => handleWeather(p, fetcher), waitUntil);
+      }
+      default:
+        // Any other path must 404 rather than fall through to the shell — a
+        // 200 text/html here is how an undeployed route hides.
+        return json({ status: 404, body: { message: 'Not found.' } });
+    }
   }
 
   const response = await env.ASSETS.fetch(request);

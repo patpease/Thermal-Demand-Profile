@@ -22,8 +22,12 @@
  * `--muted` is #5B6E66, not the mockup canvas's #6B7F77, which measures
  * 4.05:1 on the panel and fails WCAG AA at 11px (Heat Balance's correction).
  *
- * The accent is the mockup's: the same blue as cooling. Text in a series hue
- * appears ONLY on --panel (the mockup's tile values and table headers);
+ * The accent (links, the primary button, focus, the selected state) is a
+ * violet, #5B4A8B light and #B7A6E8 dark — NOT the mockup's #2F6E8A, which is
+ * the cooling blue. Owner's decision (15 Oct 2026): a highlight never shares a
+ * hue with a chart series, so a link can never be read as cooling.
+ * tests/tokens.test.ts holds the accent at least 40° of hue from every
+ * series. Text in a series hue appears ONLY on --panel (the mockup's tile values and table headers);
  * tests/tokens.test.ts measures each against --panel. --sim is 4.27:1 on
  * --page, so it is never text there.
  *
@@ -46,8 +50,8 @@
   --body: #3C534B;
   --muted: #5B6E66;
 
-  --accent: #2F6E8A;
-  --accent-wash: #E3EDF1;
+  --accent: #5B4A8B;
+  --accent-wash: #ECE8F4;
   --on-accent: #FFFFFF;
   --ok-ink: #2F7D6E;
 
@@ -79,9 +83,9 @@
     --body: #AAB3B9;
     --muted: #8A949B;
 
-    --accent: #5AA8C8;
-    --accent-wash: #1F3540;
-    --on-accent: #0E1B21;
+    --accent: #B7A6E8;
+    --accent-wash: #2D2A3D;
+    --on-accent: #15181B;
     --ok-ink: #55C0A5;
 
     --heat: #E4805A;
@@ -112,9 +116,9 @@
   --body: #AAB3B9;
   --muted: #8A949B;
 
-  --accent: #5AA8C8;
-  --accent-wash: #1F3540;
-  --on-accent: #0E1B21;
+  --accent: #B7A6E8;
+  --accent-wash: #2D2A3D;
+  --on-accent: #15181B;
   --ok-ink: #55C0A5;
 
   --heat: #E4805A;

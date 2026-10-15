@@ -5,7 +5,9 @@
   "type": "module",
   "description": "Hourly heating, cooling and hot water demand for a year: 8760 load profiles, design days and heat recovery sizing, in the browser and over an API.",
   "license": "MIT",
-  "workspaces": ["packages/*"],
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -15,7 +17,8 @@
     "preview": "vite preview --port 4187 --strictPort",
     "preview:worker": "npm run build && wrangler dev --port 8791",
     "deploy": "npm run build && wrangler deploy",
-    "brand:icons": "node scripts/brand-icons.ts"
+    "brand:icons": "node scripts/brand-icons.ts",
+    "check:weather": "node scripts/check-weather-file.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",
