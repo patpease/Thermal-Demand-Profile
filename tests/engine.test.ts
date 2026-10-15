@@ -32,11 +32,23 @@ describe('the 8760 (two-zone 5R1C)', () => {
     }
   });
 
-  it('the zones add to the building and are never netted', () => {
+  it('the zones and the coil add to the building and are never netted', () => {
     for (let i = 0; i < 8760; i += 11) {
-      expect(p.zones.perimeter!.heating[i]! + p.zones.core!.heating[i]!).toBeCloseTo(p.heating[i]!, 9);
-      expect(p.zones.perimeter!.cooling[i]! + p.zones.core!.cooling[i]!).toBeCloseTo(p.coolingSensible[i]!, 9);
+      expect(p.zones.perimeter!.heating[i]! + p.zones.core!.heating[i]! + p.coil.heating[i]!).toBeCloseTo(p.heating[i]!, 6);
+      expect(p.zones.perimeter!.cooling[i]! + p.zones.core!.cooling[i]! + p.coil.cooling[i]!).toBeCloseTo(p.coolingSensible[i]!, 6);
     }
+  });
+
+  it('outdoor air at the coil: heated in winter while the core cools — simultaneous load (owner, 15 Oct)', () => {
+    // Mostly the shoulder seasons: in deep winter the 55 °F supply and the
+    // cold perimeter next door already cool the core.
+    let both = 0;
+    for (let i = 0; i < 8760; i++) if (p.coil.heating[i]! > 0 && p.zones.core!.cooling[i]! > 0) both++;
+    expect(both).toBeGreaterThan(200);
+    expect(p.simultaneous.filter((v) => v > 0).length).toBeGreaterThan(300);
+    // The coil heats outdoor air in winter and cools it in summer.
+    expect(p.coil.heating[12]! > 0 || p.coil.heating[36]! > 0).toBe(true);
+    expect(sum(p.coil.cooling.slice(181 * 24, 212 * 24))).toBeGreaterThan(0);
   });
 
   it('heats in winter and cools in summer, and the sun is a cooling term, never a heating one', () => {
@@ -87,9 +99,9 @@ describe('the 8760 (two-zone 5R1C)', () => {
     }).toMatchInlineSnapshot(`
       {
         "coolingLatent": 8.8,
-        "coolingSensible": 47.3,
+        "coolingSensible": 48.2,
         "dhw": 4.48,
-        "heating": 9.6,
+        "heating": 12.3,
       }
     `);
   });

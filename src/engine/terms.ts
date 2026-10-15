@@ -5,10 +5,18 @@
  * list it is handed; adding a term is a push here, not surgery there, and the
  * CSV's component columns and the stacked charts are these ids.
  *
- * Zoning (D1): the perimeter takes the walls, windows, sun through them, its
- * floor share of roof, ground, infiltration and internal gains; the core takes
- * the rest of the gains and the outdoor air. A building too small to have a
- * core is one perimeter zone carrying everything.
+ * Zoning (D1): the perimeter takes the walls, windows and the sun through
+ * them; roof, ground, infiltration and internal gains go to each zone by its
+ * floor share. A building too small to have a core is one perimeter zone.
+ *
+ * Outdoor air (owner, 15 October 2026 — refines D1, which put it all in the
+ * core): conditioned at the air-handling coil to the supply temperature
+ * (55 °F), then delivered to BOTH zones by floor share. In a zone it is the
+ * `ventilation` term — air arriving at 12.8 °C, which cools whatever zone it
+ * enters and rarely meets a core's cooling alone; at the coil it is the
+ * `outdoor-air` term (run.ts), heating or cooling outdoor air to supply. That
+ * is how a load calculation reports it, and why a perimeter can heat while
+ * the core cools.
  */
 import { HOURS_PER_YEAR, standardPressure } from '@peasestudio/weather';
 import type { WeatherYear } from '@peasestudio/weather';
@@ -69,6 +77,10 @@ export interface TermSet {
   readonly coupling: number;
   /** Building outdoor + infiltration air for the latent term, m³/s hourly. */
   readonly airflow: Float64Array;
+  /** Outdoor air through the coil, m³/s hourly. */
+  readonly outdoorAir: Float64Array;
+  /** ρ·c_p at the site, J/m³K. */
+  readonly rhoCp: number;
   readonly ground: { readonly value: number; readonly basis: 'rule-of-thumb' | 'site-mean' };
   /** Density relative to sea level, from the site elevation. */
   readonly densityRatio: number;
@@ -145,15 +157,13 @@ export function buildTerms(input: BuildingInput, s: Surfaces, b: BlendedHours, w
   terms.push({ id: 'infiltration', zone: 'perimeter', path: 'ventilation', h: rhoCp * infPerimeter, theta: outdoor });
   if (hasCore) terms.push({ id: 'infiltration', zone: 'core', path: 'ventilation', h: rhoCp * infCore, theta: outdoor });
 
-  // Outdoor air to the core (D1), net of sensible heat recovery.
+  // Outdoor air, delivered to each zone by floor share at the supply
+  // temperature. The coil that brings it there is in run.ts.
   const oa = b.outdoorAir.map((v) => v * gfa);
-  terms.push({
-    id: 'ventilation',
-    zone: hasCore ? 'core' : 'perimeter',
-    path: 'ventilation',
-    h: oa.map((q) => rhoCp * q * (1 - input.heatRecovery)),
-    theta: outdoor,
-  });
+  const supply = new Float64Array(n).fill(input.supplyAirC);
+  for (const [zone, share] of zonesWith) {
+    terms.push({ id: 'ventilation', zone, path: 'ventilation', h: oa.map((q) => rhoCp * q * share), theta: supply });
+  }
 
   const hOp = (zone: ZoneId) =>
     terms.filter((t) => t.zone === zone && t.path === 'opaque').reduce((a, t) => a + (t.h as number), 0);
@@ -166,6 +176,8 @@ export function buildTerms(input: BuildingInput, s: Surfaces, b: BlendedHours, w
     },
     coupling: hasCore ? INTERZONE_W_PER_M2K * s.interface : 0,
     airflow: oa.map((q) => q + leak * (wallGross + s.roof)),
+    outdoorAir: oa,
+    rhoCp,
     ground,
     densityRatio,
   };

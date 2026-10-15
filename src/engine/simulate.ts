@@ -29,7 +29,7 @@ export const WARMUP_HOURS = 14 * 24;
 const MAX_ITERATIONS = 12;
 const TOLERANCE_K = 1e-3;
 
-export const TERM_IDS: readonly TermId[] = ['walls', 'windows', 'roof', 'ground', 'infiltration', 'ventilation', 'solar', 'people', 'lighting', 'equipment', 'interzone'];
+export const TERM_IDS: readonly TermId[] = ['walls', 'windows', 'roof', 'ground', 'infiltration', 'ventilation', 'outdoor-air', 'solar', 'people', 'lighting', 'equipment', 'interzone'];
 
 export interface ZoneSeries {
   /** W, ≥ 0. */

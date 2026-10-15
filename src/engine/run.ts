@@ -23,7 +23,7 @@ import { buildTerms, LATENT_FACTOR } from './terms.ts';
 export const ENGINE_VERSION = '0.2.0';
 
 export interface Profile {
-  /** W, hourly, each ≥ 0. Space heating, both zones. */
+  /** W, hourly, each ≥ 0. Space heating: both zones and the coil. */
   readonly heating: Float64Array;
   readonly coolingSensible: Float64Array;
   readonly coolingLatent: Float64Array;
@@ -36,7 +36,10 @@ export interface Profile {
   readonly simultaneous: Float64Array;
   /** 1 where any of the floor is in occupied HVAC mode. */
   readonly occupied: Uint8Array;
+  /** The zones' own loads, coil excluded. */
   readonly zones: Readonly<Partial<Record<ZoneId, ZoneSeries>>>;
+  /** The air-handling coil's outdoor-air loads, W (included in the totals). */
+  readonly coil: { readonly heating: Float64Array; readonly cooling: Float64Array };
   /** Per term, W; each family sums to its total hour by hour. */
   readonly components: {
     readonly heating: Readonly<Record<TermId, Float64Array>>;
@@ -57,6 +60,30 @@ export function run(input: BuildingInput, weather: WeatherYear): Profile {
   const b = blend(input.mix, weather.firstWeekday);
   const set = buildTerms(input, s, b, weather);
   const sim = simulate(set, input.mass, weather.dryBulbC, b.heatSet, b.coolSet);
+
+  // The air-handling coil (owner, 15 October 2026): outdoor air, after any
+  // sensible recovery against the return air, brought to the supply
+  // temperature. Heating it is a heating load, cooling it a cooling load —
+  // both at the coil, beside the zones' own, never netted against them.
+  const coilHeating = new Float64Array(n);
+  const coilCooling = new Float64Array(n);
+  const perim = sim.zones.perimeter;
+  const core = sim.zones.core;
+  const share = s.perimeterFloor / input.geometry.gfa;
+  for (let i = 0; i < n; i++) {
+    const q = set.outdoorAir[i]!;
+    if (q <= 0) continue;
+    const te = weather.dryBulbC[i]!;
+    const ret = core ? share * perim!.airTemperature[i]! + (1 - share) * core.airTemperature[i]! : perim!.airTemperature[i]!;
+    const entering = te + input.heatRecovery * (ret - te);
+    const load = set.rhoCp * q * (input.supplyAirC - entering);
+    if (load > 0) coilHeating[i] = load;
+    else coilCooling[i] = -load;
+    sim.heating[i]! += coilHeating[i]!;
+    sim.cooling[i]! += coilCooling[i]!;
+    sim.components.heating['outdoor-air'][i]! += coilHeating[i]!;
+    sim.components.cooling['outdoor-air'][i]! += coilCooling[i]!;
+  }
 
   // Latent (PLAN §5.6): outdoor air and infiltration against the indoor
   // humidity ratio at the hour's cooling setpoint, plus the people's moisture.
@@ -85,6 +112,7 @@ export function run(input: BuildingInput, weather: WeatherYear): Profile {
     simultaneous,
     occupied,
     zones: sim.zones,
+    coil: { heating: coilHeating, cooling: coilCooling },
     components: sim.components,
     surfaces: s,
     ground: set.ground,

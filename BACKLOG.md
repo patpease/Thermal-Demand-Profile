@@ -85,13 +85,12 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   and system effects an ideal-load zone model does not have (Thermal Network
   Studio needed a 3.1× loss multiplier to reach them). Flagged, not corrected
   (D3) — but the size of the gap will be the first thing a user sees.
-- **Simultaneous load is near zero (5 h)**, and two modelling choices decide
-  it: (1) D1 puts all outdoor air in the core, so the core's ventilation
-  heating cancels its internal gains in winter; (2) the interzone coupling
-  (two film resistances, 3.85 W/m²K over 8,800 m² = 34 kW/K) evens the zones
-  out. Load-calc practice reports outdoor air at the coil, not netted in a
-  zone. Owner's call: keep D1, or report outdoor air as its own system-level
-  term so the core's cooling stands.
+- ~~Simultaneous load near zero~~ — owner, 15 Oct: outdoor air split between
+  zones by floor share and conditioned at the coil, entering at 55 °F. Now
+  514 h on the test office (was 5), mostly spring and autumn. The perimeter
+  zone itself still never heats while the core cools: the interzone coupling
+  (two films, 34 kW/K on the test office) evens them. Still the tool's
+  choice; worth the owner's eye when the charts show it (phase 07).
 
 ## Open items — need the owner, not a guess
 

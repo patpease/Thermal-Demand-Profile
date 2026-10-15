@@ -32,5 +32,6 @@ export function bostonOffice(mix?: TypeParams[]): BuildingInput {
     mass: 'medium',
     indoorRh: 50,
     dhwSupplyC: 60,
+    supplyAirC: ((55 - 32) * 5) / 9,
   };
 }

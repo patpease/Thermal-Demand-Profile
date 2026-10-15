@@ -68,6 +68,8 @@ describe('golden case: Thermal Network Studio office, zone 5A, AMY2018', () => {
       zones: { perimeter: { af: 1, hOp: loss * o.envelopeUA }, core: { af: 0, hOp: 0 } },
       coupling: 0,
       airflow: new Float64Array(n),
+      outdoorAir: new Float64Array(n),
+      rhoCp: 1207.2,
       ground: { value: 12.8, basis: 'rule-of-thumb' },
       densityRatio: 1,
     };

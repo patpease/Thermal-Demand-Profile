@@ -115,6 +115,11 @@ export interface BuildingInput {
   readonly indoorRh: number;
   /** DHW supply temperature, °C. */
   readonly dhwSupplyC: number;
+  /**
+   * Temperature the air-handling coil delivers outdoor air to the zones at,
+   * °C. Owner's assumption (15 October 2026): 55 °F (12.8 °C).
+   */
+  readonly supplyAirC: number;
 }
 
 /** What the engine adds up. Ids are the CSV component column names. */
@@ -125,6 +130,7 @@ export type TermId =
   | 'ground'
   | 'infiltration'
   | 'ventilation'
+  | 'outdoor-air'
   | 'solar'
   | 'people'
   | 'lighting'

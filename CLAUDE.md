@@ -133,10 +133,15 @@ reaches for a default.
   ring on the rectangle with the implied perimeter and footprint.
 - **Terms** (`terms.ts`) are the labelled list rule 3 asks for: walls (to
   sol-air), windows, roof (sol-air), ground (to the resolved ground
-  temperature), infiltration (PNNL-18898 × 0.112), outdoor air (net of
-  sensible recovery, to the core per D1), sun through glass, people,
-  lighting, equipment, and the interzone exchange. Their ids are the CSV's
-  component columns.
+  temperature), infiltration (PNNL-18898 × 0.112), ventilation (outdoor air
+  arriving in each zone at 55 °F), outdoor-air (the coil bringing it there),
+  sun through glass, people, lighting, equipment, and the interzone exchange.
+  Their ids are the CSV's component columns.
+- **Outdoor air is at the coil** (owner, 15 Oct 2026, refining D1): split
+  between perimeter and core by floor share, delivered at `supplyAirC`
+  (55 °F); heating or cooling it to supply is the coil's load, beside the
+  zones', never netted. This is what makes simultaneous load real: on the
+  test office 514 h and 0.7 kWh/m², mostly spring and autumn.
 - **Network** (`iso13790.ts`): ISO 13790 Annex C 5R1C, Crank–Nicolson, ideal
   loads by the standard's two-evaluation slope; one extension — the opaque
   path has its own driving temperature (sol-air, ground). Node balances close
