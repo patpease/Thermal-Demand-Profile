@@ -88,7 +88,7 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   a day's load equals its gain, delay never raises the peak, worst month
   chosen. The golden case (Ch. 18's worked example within 1%) waits for the
   tables.
-- Verified: typecheck, 157 tests, build.
+- Verified: typecheck, 156 tests, build.
 
 ## Findings for the owner (phase 03)
 
