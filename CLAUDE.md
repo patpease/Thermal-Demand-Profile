@@ -81,7 +81,8 @@ tests/              vitest. Node by default; a DOM test opts in with a docblock.
 13. **Browser engine = Worker engine**, enforced (phase 08b) by a byte-identical
     CSV golden test.
 14. **Generated data is never edited by hand.** Edit the source, re-run the
-    generator, commit both.
+    generator, commit both. `model/generated/gainPresets.ts` (`import:gains`,
+    Heat Balance Studio's sheets) and `stock.ts` (`import:stock`).
 
 ## The mark is a placeholder — tell the owner
 
@@ -118,6 +119,45 @@ it blocks launch (10). Replacing it: edit `brand/mark.ts`, run
 - `npm run check:weather -- file.epw [file.ddy]` prints what the readers make
   of a real file. Real weather files are not committed (licence unclear);
   tests build theirs.
+
+## The engine (phase 02)
+
+`run(input, weather)` in `src/engine/run.ts` is the whole 8760: pure, and the
+same function the Worker will call. `BuildingInput` (`src/model/types.ts`) is
+FULLY RESOLVED — every number stated; `model/defaults.ts` resolves a type
+into it with a source per value and a `missing` list. The engine never
+reaches for a default.
+
+- **Geometry** (`geometry.ts`): form factor → envelope; roof = ground =
+  footprint; wall split N/E/S/W; perimeter zone a 4.57 m (15 ft, 90.1 App. G)
+  ring on the rectangle with the implied perimeter and footprint.
+- **Terms** (`terms.ts`) are the labelled list rule 3 asks for: walls (to
+  sol-air), windows, roof (sol-air), ground (to the resolved ground
+  temperature), infiltration (PNNL-18898 × 0.112), outdoor air (net of
+  sensible recovery, to the core per D1), sun through glass, people,
+  lighting, equipment, and the interzone exchange. Their ids are the CSV's
+  component columns.
+- **Network** (`iso13790.ts`): ISO 13790 Annex C 5R1C, Crank–Nicolson, ideal
+  loads by the standard's two-evaluation slope; one extension — the opaque
+  path has its own driving temperature (sol-air, ground). Node balances close
+  to 1e-9 (`tests/iso13790.test.ts`).
+- **Two zones** (`simulate.ts`) coupled on the air node by a conductance to
+  the other zone's air temperature, solved Gauss–Seidel within the hour.
+- **Attribution**: a heating hour is shared among terms carrying heat out,
+  a cooling hour among terms carrying heat in, pro rata — components sum to
+  totals by construction.
+- **Latent** (`run.ts`): outdoor air + infiltration against 50% RH at the
+  cooling setpoint (Ch. 18's 3010 W per L/s per kg/kg), plus people; never
+  negative; no latent recovery.
+- **DHW** (`dhw.ts`): intensity × draw profile, scaled daily by the mains
+  lift (Burch & Christensen 2007); annual total exact.
+- **Stock** (`model/generated/stock.ts`, `import:stock` from `data/stock/`,
+  vendored from Thermal Network Studio by `stock:vendor`): the DHW default
+  (owner, 15 Oct) and the stock-check band across vintages.
+- **Golden case** (`tests/golden.test.ts`): a copy of Thermal Network
+  Studio's 1R1C reproduces its 5A office fit (123.5 / 120.8 kWh/m²); this
+  engine carrying the same building lands at 0.933 (heating) and 0.819
+  (cooling) of it, pinned.
 
 ## Verifying a change
 
@@ -180,6 +220,19 @@ Found here:
   ends an object at a semicolon in the code part of a line only. (Heat
   Balance's `ddy.ts` has the same regex; it reads only fields before Wind
   Direction, so it is latent there.)
+- **The perimeter ring P·d − 4d² is wrong for a narrow plan.** When a side
+  is shorter than two depths, two negative inner sides multiply to a positive
+  "core" (an 8 × 8 m plan got 1.3 m² of core). `geometry.ts` solves the
+  rectangle's sides and clamps each.
+- **A 5R1C collapsed to one node rings.** With H_is, H_ms → ∞ Crank–Nicolson
+  holds the hour's MEAN mass temperature at the setpoint, so the morning
+  recovery alternates 15.6 → 26.4 → 15.6 °C and the totals drift 18%. Do not
+  test the network in that limit; test node balances instead.
+- **Coupling zones by an explicit gain oscillates.** The interzone exchange
+  is a conductance on the air node to the neighbour's temperature, so each
+  zone is implicit in its own air and only the neighbour's is iterated.
+- **ComStock reports zero hot water for standalone retail and warehouses.**
+  The DHW default for those types is the stock's 0, shown as such.
 - **Open-Meteo's geocoder searches by name only.** "Boston, Massachusetts" is
   sent as "Boston"; the relay ranks the state or country named after the comma
   first and keeps every other match as an alternative.

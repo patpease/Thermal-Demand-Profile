@@ -1,0 +1,105 @@
+/**
+ * A building type resolved into engine inputs, with every value's source.
+ *
+ * A value either has a source a reader can follow, or it is listed in
+ * `missing` and the UI says so — never a plausible number standing in for an
+ * unknown one (CLAUDE.md rule 8). The engine needs a number either way, so a
+ * missing value enters as 0 and the run carries the list.
+ */
+import { buildingType, ARCHETYPE_SOURCE, DHW_PROFILES } from './buildingTypes.ts';
+import { GAIN_PRESETS } from './generated/gainPresets.ts';
+import { STOCK, STOCK_RELEASES } from './generated/stock.ts';
+import type { BuildingTypeId, TypeParams } from './types.ts';
+import type { ClimateZone } from './zones.ts';
+
+/** 1 cfm = 4.71947 × 10⁻⁴ m³/s; 1 ft² = 0.09290304 m². */
+const M3S_PER_CFM = 0.0283168466 / 60;
+const M2_PER_FT2 = 0.09290304;
+
+/**
+ * ASHRAE 62.1 office line (Table 6.2.2.1): 5 cfm/person and 0.06 cfm/ft²,
+ * as Heat Balance Studio carries it. Applied to EVERY type until the per-type
+ * rows are supplied (BACKLOG open item) — said so in `sources`.
+ */
+export const VENTILATION_62_1_OFFICE = {
+  perPerson: 5 * M3S_PER_CFM,
+  perArea: (0.06 * M3S_PER_CFM) / M2_PER_FT2,
+  source: 'ASHRAE 62.1 Table 6.2.2.1, office space (5 cfm/person, 0.06 cfm/ft²) — the office line, used for every type until per-type rows are supplied',
+} as const;
+
+/** PNNL-18898 leakage grades at 75 Pa, m³/s per m² of above-grade envelope (Heat Balance Studio). */
+export const LEAKAGE_GRADES = {
+  leaky: { cfm75: 1.8, source: 'ASHRAE 90.1-2004 baseline; PNNL-18898 uses it as its modelling baseline' },
+  typical: { cfm75: 0.4, source: 'ASHRAE 90.1-2010 onward and the IECC, continuous air barrier' },
+  tight: { cfm75: 0.08, source: 'Passive House' },
+} as const;
+
+export const leakage75 = (grade: keyof typeof LEAKAGE_GRADES) => (LEAKAGE_GRADES[grade].cfm75 * M3S_PER_CFM) / M2_PER_FT2;
+
+/**
+ * Sensible heat recovery effectiveness: the middle of each device's range
+ * (IBPSA-USA BEMP training table, as Heat Balance Studio carries it).
+ */
+export const HEAT_RECOVERY = {
+  none: 0,
+  'run-around': 0.56,
+  plate: 0.6,
+  wheel: 0.75,
+} as const;
+
+export interface ResolvedType {
+  readonly params: TypeParams;
+  /** Field path → where its default came from. */
+  readonly sources: Readonly<Record<string, string>>;
+  /** Fields with no source yet: entered as 0 and shown as missing. */
+  readonly missing: readonly string[];
+}
+
+export function typeDefaults(id: BuildingTypeId, zone: ClimateZone, share = 1): ResolvedType {
+  const t = buildingType(id);
+  const g = GAIN_PRESETS.find((p) => p.id === t.gainPreset);
+  if (!g) throw new Error(`No gain preset "${t.gainPreset}" for ${id}`);
+  const stock = STOCK[id][zone];
+  const missing: string[] = ['occupancy.latentPerPerson'];
+  const need = (v: number | null, field: string) => {
+    if (v === null) missing.push(field);
+    return v ?? 0;
+  };
+  const params: TypeParams = {
+    id,
+    label: t.label,
+    share,
+    occupancy: {
+      areaPerPerson: need(g.areaPerPerson.value, 'occupancy.areaPerPerson'),
+      sensiblePerPerson: need(g.sensiblePerPerson.value, 'occupancy.sensiblePerPerson'),
+      latentPerPerson: 0,
+      schedule: g.schedules.occupancy.values,
+    },
+    lighting: { density: need(g.lighting.value, 'lighting.density'), schedule: g.schedules.lighting.values },
+    equipment: { density: need(g.miscEquipment.value, 'equipment.density') + (g.itEquipment.value ?? 0), schedule: g.schedules.miscEquipment.values },
+    weekend: t.weekend,
+    control: { ...t.setpoints, hvac: t.hvac },
+    ventilation: { perPerson: VENTILATION_62_1_OFFICE.perPerson, perArea: VENTILATION_62_1_OFFICE.perArea },
+    dhw: { annualKWhPerM2: stock.dhw, profile: DHW_PROFILES[t.dhwProfile] },
+  };
+  const borrowed = stock.borrowedFrom ? `, zone ${stock.borrowedFrom}'s numbers (too few models in ${zone})` : '';
+  return {
+    params,
+    sources: {
+      'occupancy.areaPerPerson': g.areaPerPerson.citation,
+      'occupancy.sensiblePerPerson': g.sensiblePerPerson.citation,
+      'occupancy.schedule': g.schedules.occupancy.source,
+      'lighting.density': g.lighting.citation,
+      'lighting.schedule': g.schedules.lighting.source,
+      'equipment.density': g.miscEquipment.citation,
+      'equipment.schedule': g.schedules.miscEquipment.source,
+      gains: t.gainNote ?? `Heat Balance Studio gain sheet, ${g.label}`,
+      control: ARCHETYPE_SOURCE,
+      weekend: ARCHETYPE_SOURCE,
+      ventilation: VENTILATION_62_1_OFFICE.source,
+      'dhw.annualKWhPerM2': `${STOCK_RELEASES}, via Thermal Network Studio${borrowed}`,
+      'dhw.profile': ARCHETYPE_SOURCE,
+    },
+    missing,
+  };
+}

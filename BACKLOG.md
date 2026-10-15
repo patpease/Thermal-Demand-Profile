@@ -7,8 +7,8 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 |---|---|---|
 | 00 | Scaffold: Vite + React 19 + TS, vitest, wrangler (three quiet-failure settings), tokens, mark, CSP without `unsafe-inline` | **Done** |
 | 01 | `@peasestudio/weather`: EPW, DDY, Open-Meteo year, geocoder, derived design conditions; restore RH, DNI, DHI | **Done** |
-| 02 | Engine: geometry → five surfaces → UA; two-zone 5R1C with components; DHW; type-mix blend; golden case vs Thermal Network archetypes | Next |
-| 03 | RTS design days: clear sky, CTS, RTF, ASHRAE heating, latent; golden case = Fundamentals Ch. 18 RTS example | Blocked on CTS/RTF tables |
+| 02 | Engine: geometry → five surfaces → UA; two-zone 5R1C with components; DHW; type-mix blend; golden case vs Thermal Network archetypes | **Done** — defaults partly open |
+| 03 | RTS design days: clear sky, CTS, RTF, ASHRAE heating, latent; golden case = Fundamentals Ch. 18 RTS example | Next — needs CTS/RTF tables |
 | 04 | Design and typical days, Simple/Detailed, metrics, Learn tab with scope and limitations | |
 | 05 | Current-weather TMY: 10-year composite, edge-cached | Needs ISO 15927-4 details |
 | 06 | Input rail: all groups, type mix editor, source chips, IP/SI | |
@@ -60,11 +60,65 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 - Moved to phase 05 as planned: the 10-year typical year. Zip handling for a
   dropped Climate.OneBuilding archive moves to phase 06 (the drop zone).
 
+## Phase 02 — done
+
+- Engine: `run(input, weather)` → heating, sensible and latent cooling, DHW,
+  simultaneous, occupied, per-zone series and per-term components, 8760 each.
+  Geometry, sun position and surface irradiance (Ch. 14), sol-air (Ch. 18),
+  ISO 13790 5R1C with ideal loads, perimeter/core coupling, attribution,
+  latent, DHW with mains correlation, type-mix blend, stock check.
+- Data: Heat Balance Studio's gain sheets and importer (`import:gains`);
+  ComStock/ResStock stock vendored from Thermal Network Studio
+  (`stock:vendor`, `import:stock`) — DHW default and stock band.
+- Fixtures: Boston 2024 ERA5 (Open-Meteo, CC BY 4.0) and NLR AMY2018 5A.
+- Verified: typecheck, 140 tests, build. Golden case: the copied TNS 1R1C
+  reproduces its fit exactly; this engine on the same building 0.933 heating,
+  0.819 cooling (pinned, explained in the test).
+- Measured: one run 35–110 ms in Node (warm to cold). The API budget is
+  8 ms per run + CSV on the production build — optimise in 08b.
+
+## Findings for the owner (phase 02)
+
+- **Stock check on the test office: far below.** Boston 2024, the fixture
+  envelope: 9.6 kWh/m² heating against ComStock's 116–130 band for offices
+  in 5A; cooling 47 against 114–130. ComStock's office loads include reheat
+  and system effects an ideal-load zone model does not have (Thermal Network
+  Studio needed a 3.1× loss multiplier to reach them). Flagged, not corrected
+  (D3) — but the size of the gap will be the first thing a user sees.
+- **Simultaneous load is near zero (5 h)**, and two modelling choices decide
+  it: (1) D1 puts all outdoor air in the core, so the core's ventilation
+  heating cancels its internal gains in winter; (2) the interzone coupling
+  (two film resistances, 3.85 W/m²K over 8,800 m² = 34 kW/K) evens the zones
+  out. Load-calc practice reports outdoor air at the coil, not netted in a
+  zone. Owner's call: keep D1, or report outdoor air as its own system-level
+  term so the core's cooling stands.
+
 ## Open items — need the owner, not a guess
 
 - **ASHRAE CTS and RTF tables** (Fundamentals Ch. 18 representative tables)
   for phase 03. To be supplied if they cannot be sourced citeably.
-- **DHW intensities by building type**, with citations (phase 02).
+- ~~DHW intensities by building type~~ — Thermal Network Studio's
+  (ComStock/ResStock), owner 15 Oct.
+- **Envelope U-values and SHGC by vintage / code basis** — no cited source in
+  the suite. Proposal: the PNNL prototype scorecards workbook Heat Balance
+  Studio imported from (envelope, infiltration and outdoor air by prototype,
+  climate zone and 90.1 edition). Tests use a stated fixture until then.
+- **Latent heat per person** (ASHRAE Fundamentals Ch. 18 Table 1) — entered
+  as 0 and listed as missing.
+- **Ventilation rates per type** (62.1 Table 6.2.2.1) — the office line is
+  applied to every type meanwhile, said so in its source.
+- **Mass class by type** — no default yet; Thermal Network Studio's
+  capacitance priors (100–250 kJ/K·m²) could map onto ISO classes.
+- **Ch. 15 angular SHGC(θ) and SHGC_D**, and **Ch. 18 radiant fractions** —
+  with the CTS/RTF tables. Meanwhile ISO 13790's F_w = 0.9 and its 50/50
+  internal split.
+- **Wall and roof colour** default (sol-air α/h_o light 0.026, dark 0.052):
+  the fixture uses dark.
+- **Mass classes: ISO 13790 Table 12 has 80/110/165/260/370 kJ/K·m²**; the
+  plan's 80/165/250 does not match its heavy class (260). The engine uses
+  the standard's values.
+- **Supermarket** borrows Standalone Retail gains (PNNL has no supermarket
+  prototype).
 - **ISO 15927-4** month-selection details for the typical year (phase 05).
 - **The product mark.** The stand-in is the year chart in miniature. Owner
   (15 Oct): fine for now — flag it explicitly at phases 07, 08, 08b and

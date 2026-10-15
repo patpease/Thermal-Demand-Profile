@@ -1,0 +1,93 @@
+/**
+ * One run: a resolved building and a weather year in, the 8760 out.
+ *
+ * Pure — no fetch, no DOM, no defaults reached for — so the browser's Web
+ * Worker and the Cloudflare Worker run this same function on the same JSON
+ * (PLAN D4, D13; the byte-identical CSV test arrives in phase 08b).
+ *
+ * RTS never drives anything here (PLAN §5): the design days are a separate
+ * calculation from the same input (phase 03).
+ */
+import { HOURS_PER_YEAR, humidityRatioFromDewPoint, humidityRatioFromRh, yearProblems } from '@peasestudio/weather';
+import type { WeatherYear } from '@peasestudio/weather';
+
+import type { BuildingInput, TermId, ZoneId } from '../model/types.ts';
+import { blend } from './blend.ts';
+import { dhwLoads } from './dhw.ts';
+import { surfaces } from './geometry.ts';
+import type { Surfaces } from './geometry.ts';
+import { simulate } from './simulate.ts';
+import type { ZoneSeries } from './simulate.ts';
+import { buildTerms, LATENT_FACTOR } from './terms.ts';
+
+export const ENGINE_VERSION = '0.2.0';
+
+export interface Profile {
+  /** W, hourly, each ≥ 0. Space heating, both zones. */
+  readonly heating: Float64Array;
+  readonly coolingSensible: Float64Array;
+  readonly coolingLatent: Float64Array;
+  readonly coolingTotal: Float64Array;
+  readonly dhw: Float64Array;
+  /**
+   * Heating and cooling in the same hour: min(space heating, total cooling)
+   * — the heat a recovery chiller could move from one to the other (D1).
+   */
+  readonly simultaneous: Float64Array;
+  /** 1 where any of the floor is in occupied HVAC mode. */
+  readonly occupied: Uint8Array;
+  readonly zones: Readonly<Partial<Record<ZoneId, ZoneSeries>>>;
+  /** Per term, W; each family sums to its total hour by hour. */
+  readonly components: {
+    readonly heating: Readonly<Record<TermId, Float64Array>>;
+    readonly cooling: Readonly<Record<TermId, Float64Array>>;
+  };
+  readonly surfaces: Surfaces;
+  readonly ground: { readonly value: number; readonly basis: 'rule-of-thumb' | 'site-mean' };
+  readonly warnings: readonly string[];
+}
+
+export class WeatherError extends Error {}
+
+export function run(input: BuildingInput, weather: WeatherYear): Profile {
+  const problems = yearProblems(weather);
+  if (problems.length > 0) throw new WeatherError(`The weather year is not usable: ${problems[0]}`);
+  const n = HOURS_PER_YEAR;
+  const s = surfaces(input.geometry);
+  const b = blend(input.mix, weather.firstWeekday);
+  const set = buildTerms(input, s, b, weather);
+  const sim = simulate(set, input.mass, weather.dryBulbC, b.heatSet, b.coolSet);
+
+  // Latent (PLAN §5.6): outdoor air and infiltration against the indoor
+  // humidity ratio at the hour's cooling setpoint, plus the people's moisture.
+  // Dehumidification only: a negative latent hour is zero, not a credit.
+  // Heat recovery is sensible-only; no latent is recovered.
+  const coolingLatent = new Float64Array(n);
+  const gfa = input.geometry.gfa;
+  for (let i = 0; i < n; i++) {
+    const p = weather.pressurePa[i]!;
+    const wOut = humidityRatioFromDewPoint(Math.min(weather.dewPointC[i]!, weather.dryBulbC[i]!), p);
+    const wIn = humidityRatioFromRh(b.coolSet[i]!, input.indoorRh, p);
+    const air = LATENT_FACTOR * set.densityRatio * set.airflow[i]! * (wOut - wIn);
+    coolingLatent[i] = Math.max(0, air + b.peopleLatent[i]! * gfa);
+  }
+
+  const coolingTotal = sim.cooling.map((v, i) => v + coolingLatent[i]!);
+  const simultaneous = sim.heating.map((v, i) => Math.min(v, coolingTotal[i]!));
+  const occupied = Uint8Array.from(b.occupied, (v) => (v > 0 ? 1 : 0));
+
+  return {
+    heating: sim.heating,
+    coolingSensible: sim.cooling,
+    coolingLatent,
+    coolingTotal,
+    dhw: dhwLoads(input.mix, gfa, input.dhwSupplyC, weather.dryBulbC),
+    simultaneous,
+    occupied,
+    zones: sim.zones,
+    components: sim.components,
+    surfaces: s,
+    ground: set.ground,
+    warnings: s.warnings,
+  };
+}
