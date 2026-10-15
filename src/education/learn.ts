@@ -1,0 +1,128 @@
+import type { UnitSystem } from '../model/units.ts';
+import { withUnit } from '../model/units.ts';
+
+/**
+ * The Learn tab: how the numbers are made, where every borrowed number comes
+ * from, and — ONLY here (rule 9) — the scope and limitations.
+ *
+ * Content as data, so a test can hold it to the rules: every section names
+ * its sources, and the scope section exists here and nowhere else. A
+ * paragraph that states a quantity is a function of the unit system (rule 2).
+ */
+export type Paragraph = string | ((units: UnitSystem) => string);
+
+/** 15 ft, 55 °F: the quantities the prose names, in canonical SI. */
+const PERIMETER_M = 4.572;
+const SUPPLY_C = 12.7778;
+
+export interface LearnSection {
+  readonly id: string;
+  readonly title: string;
+  readonly paragraphs: readonly Paragraph[];
+  /** Keys into SOURCES. */
+  readonly sources: readonly SourceId[];
+}
+
+export const SOURCES = {
+  'ashrae-ch14': 'ASHRAE Handbook—Fundamentals (2017), Ch. 14, Climatic Design Information: sun position, the clear-sky model (τb, τd), the daily dry-bulb range profile, the vertical-surface diffuse ratio.',
+  'ashrae-ch18': 'ASHRAE Handbook—Fundamentals (2017), Ch. 18, Nonresidential Cooling and Heating Load Calculations: the heating steady state, the radiant time series method, sol-air temperature, q = 3010·Q·ΔW.',
+  'ashrae-ch1': 'ASHRAE Handbook—Fundamentals (2017), Ch. 1, Psychrometrics: saturation pressure (Hyland–Wexler), humidity ratio, wet bulb, the standard atmosphere.',
+  'iso-13790': 'ISO 13790:2008, Energy performance of buildings — Calculation of energy use for space heating and cooling: the simple hourly 5R1C method (Annex C), construction classes (Table 12), F_w.',
+  'iso-13786': 'ISO 13786, Thermal performance of building components — Dynamic thermal characteristics: the layer-matrix method, decrement factor and time lag.',
+  'iso-6946': 'ISO 6946, Building components and building elements — Thermal resistance: surface resistances R_si and R_se.',
+  'ashrae-90.1-g': 'ASHRAE 90.1 Appendix G, Table G3.1: 15 ft (4.57 m) perimeter zones.',
+  'ashrae-62.1': 'ASHRAE 62.1, Table 6.2.2.1: ventilation rate procedure, Rp × people + Ra × area.',
+  'pnnl-18898': 'Gowri, Winiarski and Jarnagin, Infiltration Modeling Guidelines for Commercial Building Energy Analysis, PNNL-18898 (2009): 75 Pa leakage to in-service infiltration, × 0.112.',
+  'pnnl-prototypes': 'PNNL prototype building scorecards, ASHRAE 90.1-2004 models: occupancy, equipment and schedules (via Heat Balance Studio’s cited sheet).',
+  'ashrae-90.1-bam': 'ASHRAE 90.1 Building Area Method: lighting power densities (via Heat Balance Studio’s cited sheet).',
+  'burch-2007': 'Burch and Christensen, Towards Development of an Algorithm for Mains Water Temperature, NREL (2007): the mains correlation EnergyPlus also uses.',
+  'nlr-stock': 'ComStock™ 2025 Release 3 and ResStock™ 2025 Release 1, National Laboratory of the Rockies (NLR), with funding from the U.S. Department of Energy: annual thermal intensities, via Thermal Network Studio. CC BY 4.0.',
+  'open-meteo': 'Open-Meteo.com, ERA5 reanalysis (Copernicus), CC BY 4.0: hourly weather years and the place search.',
+  'emu-passive': 'EMU Passive, Building form factor (emupassive.com/building-form-factor): envelope area ÷ floor area; here on gross floor area.',
+} as const;
+
+export type SourceId = keyof typeof SOURCES;
+
+export const LEARN: readonly LearnSection[] = [
+  {
+    id: 'two-calculations',
+    title: 'Two calculations, one building',
+    paragraphs: [
+      'The headline peaks are design-day values. Heating is ASHRAE’s steady state at the 99.6% dry bulb: conduction through every surface, infiltration and outdoor air, with no credit for sun or internal gains. Cooling is the radiant time series method on the 21st of each month from May to October at that month’s 0.4% condition; the highest month is reported.',
+      (u) => `The 8760 is a separate model: two zones — a ${withUnit('length', PERIMETER_M, u, 0)} perimeter ring and a core — each an ISO 13790 five-resistance, one-capacitance network, stepped hour by hour through a whole weather year with ideal loads. RTS is never used for the year: ASHRAE writes that it should not be used for annual energy simulation.`,
+      'The two peaks differ on purpose. The 8760’s highest hour — the coincident peak — includes the morning recovery from a night setback, which the steady-state heating method leaves out, and real weather rather than a design condition.',
+    ],
+    sources: ['ashrae-ch18', 'iso-13790', 'ashrae-90.1-g'],
+  },
+  {
+    id: 'geometry',
+    title: 'Geometry from four numbers',
+    paragraphs: [
+      'Envelope area is form factor × gross floor area. Roof and ground floor are each the footprint (GFA ÷ storeys); the rest is wall, split equally north, east, south and west, and the window-to-wall ratio cuts the glass out of it.',
+      (u) =>
+        `The wall area implies a perimeter. The perimeter zone is a ${withUnit('length', PERIMETER_M, u, 0)} ring inside the rectangle with that perimeter and footprint; a plan narrower than ${withUnit('length', 2 * PERIMETER_M, u, 0)} is all perimeter.`,
+    ],
+    sources: ['emu-passive', 'ashrae-90.1-g'],
+  },
+  {
+    id: 'air',
+    title: 'Infiltration and outdoor air',
+    paragraphs: [
+      'Infiltration is the envelope’s 75 Pa leakage brought to in-service conditions with PNNL’s single factor, over the above-grade envelope. It enters each zone at outdoor temperature.',
+      (u) => `Outdoor air is conditioned at the air-handling coil to a ${withUnit('temperature', SUPPLY_C, u, 0)} supply and delivered to both zones by floor share. In a zone it arrives cool and offsets cooling; at the coil, heating or cooling it to supply is a load of its own, reported beside the zones’ and never netted against them. Heat recovery, when given, is sensible only.`,
+    ],
+    sources: ['pnnl-18898', 'ashrae-62.1'],
+  },
+  {
+    id: 'sun',
+    title: 'Sun and glass',
+    paragraphs: [
+      'Sun position, clear-sky irradiance and the diffuse ratio on vertical surfaces follow ASHRAE Ch. 14. Opaque surfaces see sol-air temperature. Glass passes SHGC × F_w of the incident sun — ISO 13790’s F_w = 0.9 — until ASHRAE’s angular SHGC is supplied.',
+      'Clear-sky optical depths come from a dropped DDY; otherwise they are fitted to the five clearest days of each month in the weather year and labelled derived.',
+    ],
+    sources: ['ashrae-ch14', 'ashrae-ch18', 'iso-13790'],
+  },
+  {
+    id: 'conduction',
+    title: 'Conduction time series',
+    paragraphs: [
+      'The cooling design day delays heat through walls and roofs with conduction time series. Until ASHRAE’s Ch. 18 tables are supplied, this tool generates its own for six representative assemblies: the periodic response of each assembly’s layers to a daily train of sol-air pulses, divided by U, by the layer-matrix method. An independent time-stepping solution agrees within 0.4 percentage points in every hour.',
+    ],
+    sources: ['iso-13786', 'iso-6946', 'ashrae-ch18'],
+  },
+  {
+    id: 'simultaneous',
+    title: 'Simultaneous load and heat recovery',
+    paragraphs: [
+      'Each hour’s simultaneous load is the smaller of space heating and total cooling: heat a recovery chiller could move from one to the other.',
+      'The suggested chiller size is where capacity × hours at full capacity is largest — the biggest rectangle under the simultaneous load duration curve. Equivalent full-load hours are the heat it recovers ÷ its capacity.',
+    ],
+    sources: [],
+  },
+  {
+    id: 'dhw',
+    title: 'Domestic hot water',
+    paragraphs: [
+      'Hot water is its own column and never part of space heating. The annual quantity is the building stock’s for the type and climate zone; the hour-by-hour shape is a daily draw profile, scaled day by day by how far the mains water must be lifted to the supply temperature.',
+    ],
+    sources: ['nlr-stock', 'burch-2007'],
+  },
+  {
+    id: 'stock',
+    title: 'Stock check',
+    paragraphs: [
+      'Annual space heating and cooling are compared with the spread of ComStock and ResStock across vintages for the same type mix and climate zone. The comparison is flagged, never used to adjust the result: the building’s own geometry and envelope drive the numbers.',
+    ],
+    sources: ['nlr-stock'],
+  },
+  {
+    id: 'scope',
+    title: 'Scope and limitations',
+    paragraphs: [
+      'This is an early-stage, physically based load shape for plant sizing conversations, heat pump and thermal storage screening, and heat recovery screening, and a seed for later energy models. It is not a zone-by-zone ASHRAE load calculation, an energy model, or a compliance tool.',
+      'It reports thermal loads — what the plant must deliver — never fuel or electricity. Process loads are not modelled in this version; process cooling is shown as a placeholder.',
+      'Each building is two zones on one envelope, with ideal loads: no system, no reheat, no economiser, no fan heat. Weekend operation follows simple rules. Values not yet supplied from their published sources are listed as missing rather than guessed.',
+    ],
+    sources: [],
+  },
+];

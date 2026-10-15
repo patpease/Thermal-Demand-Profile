@@ -9,7 +9,8 @@
 import { buildingType, ARCHETYPE_SOURCE, DHW_PROFILES } from './buildingTypes.ts';
 import { GAIN_PRESETS } from './generated/gainPresets.ts';
 import { STOCK, STOCK_RELEASES } from './generated/stock.ts';
-import type { BuildingTypeId, TypeParams } from './types.ts';
+import type { RoofConstructionId, WallConstructionId } from './constructions.ts';
+import type { BuildingTypeId, MassClass, TypeParams } from './types.ts';
 import type { ClimateZone } from './zones.ts';
 
 /** 1 cfm = 4.71947 × 10⁻⁴ m³/s; 1 ft² = 0.09290304 m². */
@@ -46,6 +47,21 @@ export const HEAT_RECOVERY = {
   plate: 0.6,
   wheel: 0.75,
 } as const;
+
+/**
+ * Which generated CTS assembly a building starts on, by its ISO 13790 mass
+ * class — THIS TOOL'S choice (the owner can change it per building), so the
+ * cooling design day uses the generated CTS (owner, 15 Oct 2026) from the
+ * first run. Light buildings get the stud wall and steel deck; heavier ones
+ * masonry or concrete over a concrete deck.
+ */
+export const CONSTRUCTION_BY_MASS = {
+  'very-light': { wall: 'metal-panel', roof: 'metal-deck' },
+  light: { wall: 'steel-stud', roof: 'metal-deck' },
+  medium: { wall: 'precast-concrete', roof: 'metal-deck' },
+  heavy: { wall: 'brick-cmu', roof: 'concrete-deck' },
+  'very-heavy': { wall: 'brick-cmu', roof: 'concrete-deck' },
+} as const satisfies Record<MassClass, { wall: WallConstructionId; roof: RoofConstructionId }>;
 
 export interface ResolvedType {
   readonly params: TypeParams;

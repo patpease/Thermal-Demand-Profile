@@ -10,7 +10,7 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 | 02 | Engine: geometry → five surfaces → UA; two-zone 5R1C with components; DHW; type-mix blend; golden case vs Thermal Network archetypes | **Done** — defaults partly open |
 | 03 | RTS design days: clear sky, CTS, RTF, ASHRAE heating, latent; golden case = Fundamentals Ch. 18 RTS example | **Built — cooling awaits the Ch. 18 tables and its golden case** |
 | 04 | Design and typical days, Simple/Detailed, metrics, Learn tab with scope and limitations | |
-| 05 | Current-weather TMY: 10-year composite, edge-cached | Needs ISO 15927-4 details |
+| 05 | Current-weather TMY: 10-year composite, edge-cached | Next — needs ISO 15927-4 details |
 | 06 | Input rail: all groups, type mix editor, source chips, IP/SI | |
 | 07 | Charts: year + heat map, design, typical, frequency + HRC sizing, monthly; PNG/SVG export | |
 | 08 | CSV, share link, phone layout, "copy as API run" | |
@@ -89,6 +89,22 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   chosen. The golden case (Ch. 18's worked example within 1%) waits for the
   tables.
 - Verified: typecheck, 156 tests, build.
+
+## Phase 04 — done
+
+- Units layer (both systems, every printed quantity; U ⇄ R tested both ways).
+- Metrics for the tiles and summary table; HRC sizing by the largest
+  rectangle; typical days (weekday/weekend × 12 months); design-day and
+  typical-day stacks in Simple and Detailed form.
+- Results tabs in the shell; the Learn tab live (method, 15 sources, scope
+  and limitations — only there), with this building's numbers when a run
+  exists. Footer link opens it. Other tabs wait for the charts (07).
+- Generated CTS used by default through `CONSTRUCTION_BY_MASS`.
+- Verified: typecheck, 190 tests, build; `wrangler dev` + Chromium at 1440
+  and 390 px, both themes: Learn renders, no page scroll, no console errors.
+- Decided here, for the owner to see: the load balance's heating side
+  includes DHW (heat the plant delivers); cooling EFLH uses the coincident
+  peak until RTS has its tables, and says so.
 
 ## CTS generated (owner, 15 Oct — before phase 04)
 

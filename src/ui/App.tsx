@@ -1,21 +1,26 @@
 /**
- * The shell (phase 00): header, an empty workbench, footer. Laid out after
- * docs/mockups/png/desktop-workbench.png. The input rail and the results pane
- * fill in from phase 04 on.
+ * The shell: header, the results tabs, footer. Laid out after
+ * docs/mockups/png/desktop-workbench.png. The input rail (phase 06) and the
+ * charts (phase 07) fill the workbench; Learn is live from phase 04.
  */
 import { useState } from 'react';
 
 import { BRAND } from '../config/branding';
-import { FOOTER, HEADER, SHELL } from '../config/copy';
+import { FOOTER, HEADER, TAB_PENDING, TABS } from '../config/copy';
+import type { TabId } from '../config/copy';
+import { DEFAULT_UNITS } from '../model/units';
+import type { UnitSystem } from '../model/units';
+import { LearnPanel } from './LearnPanel';
 import { Mark } from './Mark';
 import { ThemeIcon } from './ThemeIcon';
 import { useTheme } from './theme';
 
-export type Units = 'IP' | 'SI';
+const TAB_ORDER: readonly TabId[] = ['overview', 'year', 'design', 'typical', 'frequency', 'monthly', 'table', 'learn'];
 
 export function App() {
   // Default display is IP (PLAN D5). Canonical SI underneath, always.
-  const [units, setUnits] = useState<Units>('IP');
+  const [units, setUnits] = useState<UnitSystem>(DEFAULT_UNITS);
+  const [tab, setTab] = useState<TabId>('overview');
   const theme = useTheme();
   const next = theme.resolved === 'dark' ? 'light' : 'dark';
 
@@ -56,11 +61,37 @@ export function App() {
       </header>
 
       <main className="workbench">
-        <p className="empty">{SHELL.empty}</p>
+        <div className="tabs" role="tablist" aria-label={TABS.label}>
+          {TAB_ORDER.map((id) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              id={`tab-${id}`}
+              aria-selected={tab === id}
+              aria-controls="tab-panel"
+              className="tab"
+              onClick={() => setTab(id)}
+            >
+              {TABS[id]}
+            </button>
+          ))}
+        </div>
+        <div className="tab-panel" role="tabpanel" id="tab-panel" aria-labelledby={`tab-${tab}`}>
+          {tab === 'learn' ? <LearnPanel units={units} /> : <p className="empty">{TAB_PENDING}</p>}
+        </div>
       </main>
 
       <footer className="app-footer">
-        <a href="#learn">{FOOTER.learn}</a>
+        <a
+          href="#learn"
+          onClick={(e) => {
+            e.preventDefault();
+            setTab('learn');
+          }}
+        >
+          {FOOTER.learn}
+        </a>
         <span>
           {FOOTER.weather} · {FOOTER.licence}
         </span>

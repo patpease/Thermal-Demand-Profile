@@ -192,6 +192,27 @@ reaches for a default.
   13786's lag, and Σ = 1. The envelope picks `wallConstruction` and
   `roofConstruction`; supplied tables with their own `cts` override.
 
+## Results data and Learn (phase 04)
+
+- **Units** (`model/units.ts`): `toDisplay`/`fromDisplay`/`withUnit` and
+  `LABELS[units]` for every quantity printed — temperature vs ΔT, kBtu/h vs
+  kW, tons, MMBtu, kBtu/ft²·yr, ft²/ton (a reciprocal, its own quantity), U
+  and R both ways (`rFromU`/`uFromR`), conductance, airflow. Learn prose that
+  names a quantity is a function of the unit system.
+- **Metrics** (`engine/metrics.ts`): headline = design day; coincident peak
+  with its hour; EFLH = annual ÷ sizing peak (design day, else coincident,
+  with the basis); DHW one peak; simultaneous hours and energy; HRC by the
+  largest rectangle (`engine/hrc.ts`); load balance (heating side = space +
+  DHW); stock check.
+- **Chart data** (`engine/series.ts`, `typical.ts`): design-day and
+  typical-day stacks, Simple (totals) and Detailed (terms + latent), layers
+  summing to totals. The charts that draw them are phase 07.
+- **Learn** (`education/learn.ts`, `ui/LearnPanel.tsx`): the method, every
+  source, and the scope and limitations (here only, rule 9); with a run, this
+  building's envelope, heating terms, and design vs coincident peaks.
+- **Default assemblies** for the generated CTS by mass class:
+  `CONSTRUCTION_BY_MASS` in `model/defaults.ts` (the tool's choice).
+
 ## Verifying a change
 
 ```bash

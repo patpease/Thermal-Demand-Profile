@@ -214,19 +214,119 @@ button, input, select {
 .workbench {
   flex: 1;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Results tabs: underlined text tabs on a desk (the mockup), pills on a phone. */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.tab {
+  padding: 8px 14px;
+  margin-bottom: -1px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--body);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.tab-panel {
   min-height: 320px;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 24px;
+  padding: 16px;
+  min-width: 0;
 }
 
 .empty {
   color: var(--muted);
   max-width: 48ch;
+  margin: 120px auto;
   text-align: center;
+}
+
+/* --------------------------------------------------------------- learn */
+
+.learn {
+  max-width: 78ch;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.learn h2 {
+  font-size: 22px;
+}
+
+.learn h3 {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+
+.learn p {
+  color: var(--body);
+  margin: 0 0 8px;
+}
+
+.sources {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--body);
+  font-size: 12px;
+}
+
+.sources li + li {
+  margin-top: 6px;
+}
+
+.learn-building {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.learn-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+
+.learn-table caption {
+  text-align: left;
+  color: var(--muted);
+  padding-bottom: 4px;
+}
+
+.learn-table th,
+.learn-table td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--grid);
+  text-align: right;
+}
+
+.learn-table th[scope='row'],
+.learn-table thead th:first-child {
+  text-align: left;
+  font-weight: 400;
+  color: var(--body);
 }
 
 /* Learn link and the Open-Meteo attribution only (PLAN §9). No scope text. */
@@ -263,6 +363,25 @@ button, input, select {
 @media (max-width: 640px) {
   .brand-text h1 {
     font-size: 24px;
+  }
+
+  .tabs {
+    border-bottom: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+
+  .tab {
+    flex: none;
+    min-height: var(--tap);
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    margin: 0;
+  }
+
+  .tab[aria-selected='true'] {
+    border-color: var(--accent);
+    background: var(--accent-wash);
   }
 
   .app-footer {
