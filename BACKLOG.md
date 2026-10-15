@@ -8,7 +8,7 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 | 00 | Scaffold: Vite + React 19 + TS, vitest, wrangler (three quiet-failure settings), tokens, mark, CSP without `unsafe-inline` | **Done** |
 | 01 | `@peasestudio/weather`: EPW, DDY, Open-Meteo year, geocoder, derived design conditions; restore RH, DNI, DHI | **Done** |
 | 02 | Engine: geometry → five surfaces → UA; two-zone 5R1C with components; DHW; type-mix blend; golden case vs Thermal Network archetypes | **Done** — defaults partly open |
-| 03 | RTS design days: clear sky, CTS, RTF, ASHRAE heating, latent; golden case = Fundamentals Ch. 18 RTS example | Next — needs CTS/RTF tables |
+| 03 | RTS design days: clear sky, CTS, RTF, ASHRAE heating, latent; golden case = Fundamentals Ch. 18 RTS example | **Built — cooling awaits the Ch. 18 tables and its golden case** |
 | 04 | Design and typical days, Simple/Detailed, metrics, Learn tab with scope and limitations | |
 | 05 | Current-weather TMY: 10-year composite, edge-cached | Needs ISO 15927-4 details |
 | 06 | Input rail: all groups, type mix editor, source chips, IP/SI | |
@@ -76,6 +76,31 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   0.819 cooling (pinned, explained in the test).
 - Measured: one run 35–110 ms in Node (warm to cold). The API budget is
   8 ms per run + CSV on the production build — optimise in 08b.
+
+## Phase 03 — built, cooling waiting on tables
+
+- `designDays()`: condition resolver (DDY > EPW header > derived, with
+  bases), τ fit to the clearest days, ASHRAE clear sky and daily-range
+  profile, steady-state heating (slab by F-factor when given), RTS cooling
+  for May–October with components summing exactly, latent from people,
+  infiltration and outdoor air at the MCWB humidity.
+- The RTS method is tested on synthetic series: components sum to totals,
+  a day's load equals its gain, delay never raises the peak, worst month
+  chosen. The golden case (Ch. 18's worked example within 1%) waits for the
+  tables.
+- Verified: typecheck, 157 tests, build.
+
+## Findings for the owner (phase 03)
+
+- **The 8760's heating peak is above the design day**: 1,483 kW against
+  850 kW on the test office — the morning recovery from setback, which
+  ASHRAE's steady state excludes. Shown as headline vs coincident (rule 5).
+  A pickup allowance on the design day is a decision for the owner.
+- **Fitted τ agrees with the published DDY**: Boston 2024 ERA5 gives July
+  0.439/2.334 against the DDY's 0.463/2.248, August 0.460/2.273 against
+  0.436/2.312.
+- **Humidity on the cooling day is held at the design MCWB all day** — the
+  monthly DDY days carry no wet-bulb range. Conservative in the morning.
 
 ## Findings for the owner (phase 02)
 

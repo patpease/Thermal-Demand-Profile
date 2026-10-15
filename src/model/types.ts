@@ -98,6 +98,12 @@ export interface Envelope {
   readonly uGround: number;
   /** Whole-window solar heat gain coefficient at normal incidence. */
   readonly shgc: number;
+  /**
+   * Slab-edge F-factor, W/m·K of exposed perimeter, for the heating design
+   * day (ASHRAE Ch. 18). Null: the slab is taken as U·A to the ground
+   * temperature, as in the 8760, and the design day says so.
+   */
+  readonly slabEdgeF: number | null;
   readonly wallColour: SurfaceColour;
   readonly roofColour: SurfaceColour;
 }

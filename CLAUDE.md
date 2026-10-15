@@ -164,6 +164,26 @@ reaches for a default.
   engine carrying the same building lands at 0.933 (heating) and 0.819
   (cooling) of it, pinned.
 
+## Design days (phase 03, `src/engine/rts/`)
+
+`designDays(input, weather, { ddy, epw, tables })` — the HEADLINE peaks
+(rule 5). Nothing passes between it and the 8760 (rule 4).
+
+- **Conditions** (`conditions.ts`): heating 99.6% from DDY > EPW header >
+  derived; cooling May–October from the DDY's monthly 0.4% days, else the
+  year's own monthly percentiles; τb/τd from the DDY, else fitted to the
+  year's five clearest days (`fitTaus`). Every value carries its basis.
+- **Heating** (`heating.ts`): U·A·Δt at the 99.6% dry bulb, slab by edge
+  F-factor when `slabEdgeF` is given (else U·A to the ground temperature,
+  said so), infiltration, outdoor air at the coil; no sun, no gains; flat.
+- **Cooling** (`cooling.ts`): RTS on the 21st of each month — clear sky
+  (Ch. 14), the daily-range profile, sol-air through the CTS, glass through
+  solar.ts's `windowSolar` (the 8760's own), radiant parts through the RTF,
+  periodic. Ground floors carry no cooling load. Components sum exactly.
+- **The Ch. 18 tables are not in the repo** (`tables.ts`, `RTS_TABLES =
+  null`): cooling reports `awaiting-tables` until the owner supplies them.
+  Tests run the method on SYNTHETIC series — arithmetic, not ASHRAE's numbers.
+
 ## Verifying a change
 
 ```bash
@@ -236,6 +256,13 @@ Found here:
 - **Coupling zones by an explicit gain oscillates.** The interzone exchange
   is a conductance on the air node to the neighbour's temperature, so each
   zone is implicit in its own air and only the neighbour's is iterated.
+- **The 8760's heating peak is above the design day.** On the test office
+  1,483 kW against ASHRAE's 850 kW: the morning recovery from the 60 °F
+  setback, which the steady-state method leaves out by design. Both are
+  shown, labelled (rule 5); the gap is a fact about setback, not a bug.
+- **A fine grid search for τb/τd took 8 s a month.** Coarse-to-fine (three
+  passes) gives the same answer in milliseconds. On Boston 2024 ERA5 the fit
+  lands within 0.03 (τb) and 0.09 (τd) of the published DDY's July and August.
 - **ComStock reports zero hot water for standalone retail and warehouses.**
   The DHW default for those types is the stock's 0, shown as such.
 - **Open-Meteo's geocoder searches by name only.** "Boston, Massachusetts" is

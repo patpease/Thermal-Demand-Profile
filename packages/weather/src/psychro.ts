@@ -76,6 +76,18 @@ export function wetBulb(tC: number, w: number, pPa: number): number {
   return bisect(residual, -100, tC);
 }
 
+/**
+ * Humidity ratio, kg/kg, from dry bulb and thermodynamic wet bulb — the same
+ * Handbook relation `wetBulb` inverts, read forwards. A design condition's
+ * mean coincident wet bulb becomes a humidity ratio here.
+ */
+export function humidityRatioFromWetBulb(tC: number, twbC: number, pPa: number): number {
+  const ws = humidityRatioFromVapourPressure(saturationPressure(twbC), pPa);
+  return twbC >= 0
+    ? ((2501 - 2.326 * twbC) * ws - 1.006 * (tC - twbC)) / (2501 + 1.86 * tC - 4.186 * twbC)
+    : ((2830 - 0.24 * twbC) * ws - 1.006 * (tC - twbC)) / (2830 + 1.86 * tC - 2.1 * twbC);
+}
+
 /** Root of a function increasing on [lo, hi], to 1e-6 K. */
 function bisect(f: (x: number) => number, lo: number, hi: number): number {
   let a = lo;
