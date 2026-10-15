@@ -1,0 +1,9 @@
+{
+  "name": "@peasestudio/weather",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "One weather year for the Pease Studio tools: EPW, DDY, the Open-Meteo year, the typical-year build and the geocoder. Pure, no React, no DOM.",
+  "license": "MIT",
+  "exports": { ".": "./src/index.ts" }
+}

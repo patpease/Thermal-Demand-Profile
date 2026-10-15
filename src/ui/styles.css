@@ -1,0 +1,271 @@
+/**
+ * Application styling. The palette is in tokens.css; this file only uses it.
+ *
+ * Laid out after docs/mockups: IBM Plex Serif for display, IBM Plex Mono for
+ * everything else, on Heat Balance Studio's paper ground. Every colour is a
+ * token — a hex here is a bug.
+ */
+@import './tokens.css';
+@import '@fontsource/ibm-plex-serif/400.css';
+@import '@fontsource/ibm-plex-serif/500.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/*
+ * The UA's scheme follows the THEME, not the operating system. With only
+ * `light dark`, a dark-OS viewer who pins light gets light tokens and dark
+ * system widgets, and any control that does not set its own colour paints
+ * white on cream. Heat Balance Studio shipped exactly that.
+ */
+html { color-scheme: light dark; }
+html[data-theme='light'] { color-scheme: light; }
+html[data-theme='dark'] { color-scheme: dark; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+h1, .display {
+  font-family: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: var(--accent);
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+:where(a, button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.icon {
+  display: block;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.eyebrow-link {
+  text-decoration: none;
+}
+
+.eyebrow-link:hover,
+.eyebrow-link:focus-visible {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- shell */
+
+.app {
+  max-width: 1400px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: var(--gutter);
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
+  padding-bottom: max(var(--gutter), env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.brand-icon {
+  flex: none;
+  display: block;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.brand-text h1 {
+  font-size: 32px;
+  line-height: 1.15;
+}
+
+.tagline {
+  color: var(--body);
+  font-size: 12px;
+}
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn,
+.segmented button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  color: var(--muted);
+}
+
+.btn-icon {
+  width: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--body);
+}
+
+.btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.btn-primary:disabled {
+  color: var(--on-accent);
+  opacity: 0.55;
+}
+
+.segmented {
+  display: flex;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.segmented button {
+  border: 0;
+  border-radius: 0;
+  color: var(--body);
+}
+
+.segmented button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--panel);
+}
+
+.workbench {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.empty {
+  color: var(--muted);
+  max-width: 48ch;
+  text-align: center;
+}
+
+/* Learn link and the Open-Meteo attribution only (PLAN §9). No scope text. */
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-strong);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ---------------------------------------------------------------- touch */
+
+@media (pointer: coarse) {
+  .btn,
+  .segmented button {
+    min-height: var(--tap);
+  }
+
+  .btn-icon {
+    width: var(--tap);
+  }
+
+  input, select, textarea {
+    font-size: var(--field-font-touch);
+  }
+}
+
+/* ---------------------------------------------------------------- phone */
+
+@media (max-width: 640px) {
+  .brand-text h1 {
+    font-size: 24px;
+  }
+
+  .app-footer {
+    flex-direction: column;
+  }
+}

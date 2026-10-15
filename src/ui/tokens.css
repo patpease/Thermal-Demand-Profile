@@ -1,0 +1,160 @@
+/*
+ * Tokens.
+ *
+ * Heat Balance Studio's ground, ink and contrast correction, unchanged — the
+ * mockups (docs/mockups) are drawn on it. The series hues are the mockup's:
+ * heating is the brick red Heat Balance uses for loss, cooling the water blue it
+ * uses for recovery, simultaneous load the green, and domestic hot water an
+ * ochre. Heating warm and cooling cool is a physical convention, not styling.
+ *
+ * Declared in THREE places:
+ *
+ *   :root, [data-theme='light']                          the light palette
+ *   @media (prefers-color-scheme: dark) :root:not(...)   a viewer whose OS asks
+ *   [data-theme='dark']                                  a viewer who pressed it
+ *
+ * The two dark blocks are identical by necessity — plain CSS cannot share one
+ * declaration block between a media query and a bare selector — and
+ * tests/tokens.test.ts asserts they stay token-for-token equal. Add a colour to
+ * all three, by hand, one block at a time, or it falls back to an initial
+ * value, which for `fill` is opaque black.
+ *
+ * `--muted` is #5B6E66, not the mockup canvas's #6B7F77, which measures
+ * 4.05:1 on the panel and fails WCAG AA at 11px (Heat Balance's correction).
+ *
+ * The accent is the mockup's: the same blue as cooling. Text in a series hue
+ * appears ONLY on --panel (the mockup's tile values and table headers);
+ * tests/tokens.test.ts measures each against --panel. --sim is 4.27:1 on
+ * --page, so it is never text there.
+ *
+ * `--dhw` is the mockup's ochre, #B07A12, and it is a MARK only: 3.54:1 on the
+ * panel. Text takes `--dhw-ink`, #8A5F0E — the mockup's own darker ochre,
+ * 5.36:1. Dark needs no split; both are the same.
+ */
+
+:root,
+[data-theme='light'] {
+  --page: #F2EFE7;
+  --panel: #FBF9F3;
+  --field: #FFFFFF;
+  --chip: #E4E0D6;
+  --border: #D8DED6;
+  --border-strong: #CBD3CB;
+  --grid: #E4E0D6;
+
+  --ink: #0C2A24;
+  --body: #3C534B;
+  --muted: #5B6E66;
+
+  --accent: #2F6E8A;
+  --accent-wash: #E3EDF1;
+  --on-accent: #FFFFFF;
+  --ok-ink: #2F7D6E;
+
+  --heat: #A8462E;
+  --cool: #2F6E8A;
+  --sim: #2F7D6E;
+  --dhw: #B07A12;
+  --dhw-ink: #8A5F0E;
+  --placeholder: #CBD3CB;
+
+  --mark-tile: #0C2A24;
+  --mark-heat: #C8775C;
+  --mark-cool: #7AA8BF;
+  --mark-sim: #55C0A5;
+  --mark-base: #FBF9F3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --page: #15181B;
+    --panel: #23272B;
+    --field: #1B1F23;
+    --chip: #2F353A;
+    --border: #343A40;
+    --border-strong: #3D444B;
+    --grid: #2B3136;
+
+    --ink: #D8DEE3;
+    --body: #AAB3B9;
+    --muted: #8A949B;
+
+    --accent: #5AA8C8;
+    --accent-wash: #1F3540;
+    --on-accent: #0E1B21;
+    --ok-ink: #55C0A5;
+
+    --heat: #E4805A;
+    --cool: #5AA8C8;
+    --sim: #55C0A5;
+    --dhw: #D9A443;
+    --dhw-ink: #D9A443;
+    --placeholder: #4A525A;
+
+    --mark-tile: #FBF9F3;
+    --mark-heat: #A8462E;
+    --mark-cool: #2F6E8A;
+    --mark-sim: #2F7D6E;
+    --mark-base: #0C2A24;
+  }
+}
+
+[data-theme='dark'] {
+  --page: #15181B;
+  --panel: #23272B;
+  --field: #1B1F23;
+  --chip: #2F353A;
+  --border: #343A40;
+  --border-strong: #3D444B;
+  --grid: #2B3136;
+
+  --ink: #D8DEE3;
+  --body: #AAB3B9;
+  --muted: #8A949B;
+
+  --accent: #5AA8C8;
+  --accent-wash: #1F3540;
+  --on-accent: #0E1B21;
+  --ok-ink: #55C0A5;
+
+  --heat: #E4805A;
+  --cool: #5AA8C8;
+  --sim: #55C0A5;
+  --dhw: #D9A443;
+  --dhw-ink: #D9A443;
+  --placeholder: #4A525A;
+
+  --mark-tile: #FBF9F3;
+  --mark-heat: #A8462E;
+  --mark-cool: #2F6E8A;
+  --mark-sim: #2F7D6E;
+  --mark-base: #0C2A24;
+}
+
+/*
+ * Layout tokens. Not colours, so declared ONCE; the three-block rule does not
+ * apply and the token test reads only the palette blocks.
+ *
+ * Breakpoints cannot be tokens (a custom property is not allowed in a media
+ * query), so the numbers are listed here and in docs/design-system.md, and
+ * styles.css must match:
+ *
+ *   1100px  viewport  the input rail sits beside the results (PLAN §9)
+ *    640px  viewport  phone: results first, inputs in a bottom sheet
+ */
+:root {
+  --gutter: 20px;
+  --rail: 360px;
+  /* The smallest thing a finger is asked to hit: Apple's 44pt, WCAG 2.5.5
+     AAA. Applied only to a coarse pointer. */
+  --tap: 44px;
+  /* Below 16px, iOS Safari zooms the page when a field takes focus and does
+     not zoom back out. */
+  --field-font-touch: 16px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+  }
+}

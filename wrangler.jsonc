@@ -1,0 +1,37 @@
+{
+  // Cloudflare Workers, with the built site as static assets. NOT Pages.
+  //
+  // Three settings here fail QUIETLY if omitted. Each has cost a shipped bug
+  // on a sibling tool; none of them announces itself in a spot check.
+  //
+  //  - `main`      without a script every request is served straight from
+  //                assets, so an unknown path falls through to index.html and
+  //                an API that was never deployed answers 200 text/html.
+  //  - `run_worker_first`  without it an asset request never reaches the
+  //                script, so security headers appear only on the 404 — which
+  //                passes a spot check of a bad URL and is wrong everywhere.
+  //  - `not_found_handling: "none"`  there is no client-side router here, so
+  //                the single-page-application setting would turn every typo
+  //                into a 200, and a missing bundle into HTML cached at a .js
+  //                URL for a year.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "thermal-demand-profile-studio",
+  "compatibility_date": "2026-09-01",
+  "main": "worker/index.ts",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "none",
+    "run_worker_first": true
+  },
+  // The tool's own address. BRAND.host moves with it.
+  "routes": [{ "pattern": "thermaldemand.peasestudio.com", "custom_domain": true }],
+  // Off: the custom domain is the only address. Leaving this true would
+  // switch workers.dev back on at every deploy.
+  "workers_dev": false,
+  // Required by `wrangler preview`, the deploy command Workers Builds runs on
+  // non-production branches. Empty: previews inherit everything above.
+  // Without it every branch build fails before deploying anything.
+  "previews": {},
+  "observability": { "enabled": true }
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thermal Demand Profile Studio · API and MCP</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2EFE7}
+a{color:#2F6E8A}a:hover{color:#0C2A24}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="background: #F2EFE7; color: #0C2A24; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.55; min-height: 100vh; box-sizing: border-box; padding: 20px">
+<div style="max-width: 1000px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #CBD3CB">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<a href="Main.dc.html" style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #5B6E66; text-decoration: none">‹ Thermal Demand Profile Studio</a>
+<h1 style="margin: 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 400; font-size: 30px">API and MCP</h1>
+<p style="margin: 0; font-size: 12px; color: #3C534B; max-width: 640px">Up to 10 buildings per request, 100 requests a day per key. CSV back, nothing else. Same engine as this page, so a run here and a run there give the same numbers.</p>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button style="min-height: 36px; padding: 0 14px; border: 1px solid #CBD3CB; border-radius: 6px; background: #FBF9F3; color: #0C2A24; font-size: 12px">Get a free API key</button>
+<button style="min-height: 36px; padding: 0 14px; border: 0; border-radius: 6px; background: #2F6E8A; color: #FFFFFF; font-size: 12px; font-weight: 600">Copy this page as a run</button>
+</div>
+</header>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+
+<section style="background: #FBF9F3; border: 1px solid #D8DED6; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<h2 style="margin: 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 400; font-size: 18px">1 · Send a batch</h2>
+<pre style="margin: 0; padding: 12px; background: #0C2A24; color: #E6EDE9; border-radius: 6px; font-size: 11.5px; line-height: 1.55; overflow-x: auto; white-space: pre">curl -X POST https://thermaldemand.peasestudio.com/api/v1/profiles \
+  -H "Authorization: Bearer $TDPS_KEY" \
+  -H "Content-Type: application/json" \
+  --compressed -o profiles.csv \
+  -d @batch.json</pre>
+<pre style="margin: 0; padding: 12px; background: #FFFFFF; border: 1px solid #E4E0D6; border-radius: 6px; font-size: 11.5px; line-height: 1.55; overflow-x: auto; white-space: pre">{ "units": "IP", "weather": "current",
+  "runs": [
+    { "id": "bos-office", "site": "Boston, MA",
+      "mix": { "office-large": 80,
+               "retail-standalone": 15,
+               "restaurant": 5 },
+      "gfa": 250000, "storeys": 12,
+      "wwr": 0.40, "form_factor": 0.62 },
+    { "id": "chi-hotel", "lat": 41.88, "lon": -87.63,
+      "mix": { "hotel": 100 }, "gfa": 180000,
+      "wwr": 0.30, "form_factor": 0.55,
+      "weather": { "year": 2024 } }
+    … up to 10
+  ] }</pre>
+<p style="margin: 0; font-size: 11px; color: #5B6E66">Anything left out takes the page's default. <a href="#">Full schema</a> · <a href="#">Building types</a></p>
+</section>
+
+<section style="background: #FBF9F3; border: 1px solid #D8DED6; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<h2 style="margin: 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 400; font-size: 18px">2 · Get CSV back</h2>
+<div role="group" aria-label="Response format" style="display: flex; gap: 4px"><button aria-pressed="true" style="min-height: 32px; padding: 0 12px; border: 1px solid #0C2A24; border-radius: 999px; background: #0C2A24; color: #FBF9F3; font-size: 11px">One long CSV</button><button aria-pressed="false" style="min-height: 32px; padding: 0 12px; border: 1px solid #CBD3CB; border-radius: 999px; background: #FFFFFF; color: #3C534B; font-size: 11px">Zip, one CSV per run</button></div>
+<pre style="margin: 0; padding: 12px; background: #FFFFFF; border: 1px solid #E4E0D6; border-radius: 6px; font-size: 11px; line-height: 1.55; overflow-x: auto; white-space: pre"># Thermal Demand Profile Studio engine 1.0.0 | IP
+# bos-office: Boston MA | Current (Open-Meteo 2016-2025)
+# chi-hotel: Chicago IL | Actual 2024
+run_id,hour,timestamp,dry_bulb_F,rh_pct,heating_kbtuh,
+  cooling_sensible_kbtuh,cooling_latent_kbtuh,
+  cooling_total_kbtuh,dhw_kbtuh,simultaneous_kbtuh,occupied
+bos-office,1,2026-01-01 00:00,18.3,62,412.5,…
+bos-office,2,2026-01-01 01:00,17.6,64,428.1,…
+…
+chi-hotel,8760,2024-12-31 23:00,24.1,71,301.9,…</pre>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 11px">
+<div style="padding: 8px; background: #F2EFE7; border-radius: 6px"><strong style="display: block; font-size: 15px; font-weight: 500">10</strong>runs per request</div>
+<div style="padding: 8px; background: #F2EFE7; border-radius: 6px"><strong style="display: block; font-size: 15px; font-weight: 500">8,760</strong>rows per run</div>
+<div style="padding: 8px; background: #F2EFE7; border-radius: 6px"><strong style="display: block; font-size: 15px; font-weight: 500">~3.4 MB</strong>raw at 10 runs; gzipped in transit</div>
+</div>
+<p style="margin: 0; font-size: 11px; color: #5B6E66">A run that fails is skipped and listed in a <code>#</code> line or <code>errors.csv</code>; the rest still return.</p>
+</section>
+
+<section style="background: #FBF9F3; border: 1px solid #D8DED6; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<h2 style="margin: 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 400; font-size: 18px">3 · Or ask an agent (MCP)</h2>
+<p style="margin: 0; font-size: 12px; color: #3C534B">Add the server to Claude or any MCP client:</p>
+<pre style="margin: 0; padding: 12px; background: #0C2A24; color: #E6EDE9; border-radius: 6px; font-size: 11.5px; overflow-x: auto; white-space: pre">https://thermaldemand.peasestudio.com/mcp</pre>
+<ul style="margin: 0; padding-left: 18px; font-size: 12px; color: #0C2A24; display: flex; flex-direction: column; gap: 4px">
+<li><code>generate_profiles</code> — the batch above; returns the CSV as a download plus a short summary per run</li>
+<li><code>list_building_types</code> — the 15 types and their defaults</li>
+<li><code>get_input_schema</code> — every field, unit and default</li>
+</ul>
+<p style="margin: 0; font-size: 11px; color: #5B6E66">Nothing is stored. A full batch is a few MB of CSV, which some agents may not handle.</p>
+</section>
+
+<section style="background: #FBF9F3; border: 1px solid #D8DED6; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0">
+<h2 style="margin: 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 400; font-size: 18px">Your key</h2>
+<div style="display: flex; gap: 8px; align-items: center"><code style="flex: 1; min-width: 0; padding: 8px 10px; background: #FFFFFF; border: 1px solid #E4E0D6; border-radius: 6px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">tdps_live_••••••••••••••••3f9a</code><button aria-label="Copy key" style="min-height: 36px; padding: 0 12px; border: 1px solid #CBD3CB; border-radius: 6px; background: #FFFFFF; color: #0C2A24; font-size: 12px">Copy</button></div>
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; font-size: 12px">
+<span style="color: #3C534B">Requests today</span><span>12 of 100</span>
+<span style="color: #3C534B">Runs today</span><span>104</span>
+<span style="color: #3C534B">Resets</span><span>00:00 UTC</span>
+<span style="color: #3C534B">Weather sites cached</span><span>37</span>
+</div>
+<p style="margin: 0; font-size: 11px; color: #5B6E66">Inputs are computed on and discarded. Weather © Open-Meteo (ERA5), CC BY 4.0.</p>
+</section>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
