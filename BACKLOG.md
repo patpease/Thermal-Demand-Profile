@@ -90,6 +90,19 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   tables.
 - Verified: typecheck, 156 tests, build.
 
+## CTS generated (owner, 15 Oct — before phase 04)
+
+- Six representative assemblies (4 walls, 2 roofs) in
+  `src/model/constructions.ts`; CTS by the harmonic layer-matrix method,
+  tabulated in `src/engine/rts/generated/cts.ts`, labelled the tool's.
+- Back-check: finite differences agree within 0.4 points at every hour (and
+  the gap halves with the time step); closed-form single slab; every series
+  sums to 1; the CTS centroid matches ISO 13786's lag to 0.01 h; mass lags
+  and damps as it should (metal panel 0.6 h, brick on block 10.4 h).
+- Still waiting on: RTF (solar, nonsolar) and the radiant splits, so cooling
+  still reports `awaiting-tables`. When the owner's Ch. 18 tables arrive,
+  compare their CTS with these for the nearest assembly.
+
 ## Findings for the owner (phase 03)
 
 - **The 8760's heating peak is above the design day**: 1,483 kW against

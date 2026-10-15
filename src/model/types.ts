@@ -7,6 +7,7 @@
  * reaches for one, so a run is a function of its input and nothing else, and
  * the browser and the Worker produce the same answer from the same JSON.
  */
+import type { RoofConstructionId, WallConstructionId } from './constructions.ts';
 
 export type BuildingTypeId =
   | 'single-family'
@@ -106,6 +107,9 @@ export interface Envelope {
   readonly slabEdgeF: number | null;
   readonly wallColour: SurfaceColour;
   readonly roofColour: SurfaceColour;
+  /** Which representative assembly's CTS the cooling design day uses. */
+  readonly wallConstruction: WallConstructionId;
+  readonly roofConstruction: RoofConstructionId;
 }
 
 export interface BuildingInput {

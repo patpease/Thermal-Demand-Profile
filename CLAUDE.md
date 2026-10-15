@@ -181,8 +181,16 @@ reaches for a default.
   solar.ts's `windowSolar` (the 8760's own), radiant parts through the RTF,
   periodic. Ground floors carry no cooling load. Components sum exactly.
 - **The Ch. 18 tables are not in the repo** (`tables.ts`, `RTS_TABLES =
-  null`): cooling reports `awaiting-tables` until the owner supplies them.
-  Tests run the method on SYNTHETIC series — arithmetic, not ASHRAE's numbers.
+  null`): cooling reports `awaiting-tables` until the owner supplies the RTF
+  and radiant splits. Tests run the method on SYNTHETIC series.
+- **CTS are generated here** (owner, 15 Oct, interim until the Ch. 18
+  tables): `cts.ts` computes periodic response factors of stated assemblies
+  (`model/constructions.ts`) by the layer-matrix harmonic method;
+  `npm run generate:cts` writes `generated/cts.ts`; `tests/cts.test.ts`
+  back-checks against an independent finite-difference solution (≤ 0.4
+  points every hour, converging with the time step), a closed-form slab, ISO
+  13786's lag, and Σ = 1. The envelope picks `wallConstruction` and
+  `roofConstruction`; supplied tables with their own `cts` override.
 
 ## Verifying a change
 

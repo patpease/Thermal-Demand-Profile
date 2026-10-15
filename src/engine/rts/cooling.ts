@@ -31,6 +31,7 @@ import { AZIMUTH, horizontalIrradiance, ISO_13790_F_W, SOL_AIR, sunPosition, ver
 import { AIR_HEAT_CAPACITY, INFILTRATION_DESIGN_PRESSURE_FACTOR, LATENT_FACTOR } from '../terms.ts';
 import { clearSky, designDryBulbs } from './clearSky.ts';
 import type { CoolingDay, DesignConditions } from './conditions.ts';
+import { CTS_SOURCE, GENERATED_CTS } from './generated/cts.ts';
 import { checkTables } from './tables.ts';
 import type { RtsTables, Series24 } from './tables.ts';
 
@@ -52,6 +53,7 @@ export interface CoolingDesign {
   /** The month with the highest total peak. */
   readonly worst: CoolingDesignDay;
   readonly tablesSource: string;
+  readonly ctsSource: string;
 }
 
 /** Periodic convolution of a 24-hour series with a 24-term time series. */
@@ -104,6 +106,8 @@ export function designCooling(
   const wallGross = ORIENTATIONS.reduce((a, o) => a + s.wallGross[o], 0);
   const infiltration = input.leakage75 * INFILTRATION_DESIGN_PRESSURE_FACTOR * (wallGross + s.roof);
   const rtf = tables.rtf[input.mass];
+  const cts = tables.cts ?? { wall: GENERATED_CTS.walls[e.wallConstruction].cts, roof: GENERATED_CTS.roofs[e.roofConstruction].cts };
+  const ctsSource = tables.cts ? tables.source : `${CTS_SOURCE}: ${GENERATED_CTS.walls[e.wallConstruction].label}; ${GENERATED_CTS.roofs[e.roofConstruction].label}`;
 
   const months = d.cooling.map((c): CoolingDesignDay => {
     const n = MONTH_START_DAY[c.month - 1]! + 21; // the 21st, day of year 1–365
@@ -136,9 +140,9 @@ export function designCooling(
     // Opaque conduction: the CTS applied to U·A·(t_e − t_rc), periodic.
     const wallGain = periodic(
       Array.from({ length: 24 }, (_, h) => ORIENTATIONS.reduce((a, o, k) => a + e.uWall * s.wallOpaque[o] * (wallSolAir[k]![h]! - trc), 0)),
-      tables.cts.wall,
+      cts.wall,
     );
-    const roofGain = periodic(roofSolAir.map((t) => e.uRoof * s.roof * (t - trc)), tables.cts.roof);
+    const roofGain = periodic(roofSolAir.map((t) => e.uRoof * s.roof * (t - trc)), cts.roof);
     const windowArea = ORIENTATIONS.reduce((a, o) => a + s.window[o], 0);
 
     const hours = Array.from({ length: 24 }, (_, h) => mixHour(input, h));
@@ -176,5 +180,5 @@ export function designCooling(
   });
 
   const worst = months.reduce((a, b) => (b.peak > a.peak ? b : a));
-  return { months, worst, tablesSource: tables.source };
+  return { months, worst, tablesSource: tables.source, ctsSource };
 }

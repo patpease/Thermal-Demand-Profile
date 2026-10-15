@@ -8,6 +8,10 @@
  * then `RTS_TABLES` is null, the cooling design day reports that it is
  * waiting for them, and the method is tested on synthetic tables that check
  * its arithmetic, not its numbers.
+ *
+ * The CTS part is no longer blocking: the tool generates its own from stated
+ * assemblies (`cts.ts`, `generated/cts.ts`) at the owner's request. RTF and
+ * the radiant splits still wait.
  */
 import type { MassClass } from '../../model/types.ts';
 
@@ -17,8 +21,12 @@ export type Series24 = readonly number[];
 export interface RtsTables {
   /** Where the numbers came from: edition and table. */
   readonly source: string;
-  /** CTS by construction, chosen by envelope weight. */
-  readonly cts: { readonly wall: Series24; readonly roof: Series24 };
+  /**
+   * CTS for the run's wall and roof. Optional: absent, the tool's own
+   * generated series for the envelope's chosen assemblies are used
+   * (`generated/cts.ts`, interim at the owner's request, 15 Oct 2026).
+   */
+  readonly cts?: { readonly wall: Series24; readonly roof: Series24 };
   /** RTF by zone construction class. */
   readonly rtf: Readonly<Record<MassClass, { readonly solar: Series24; readonly nonsolar: Series24 }>>;
   /** Radiant fraction of each heat gain, 0–1. */
@@ -47,8 +55,10 @@ export function checkTables(t: RtsTables): void {
     const sum = s.reduce((a, b) => a + b, 0);
     if (Math.abs(sum - 1) > 0.005) throw new TableError(`${name}: sums to ${sum.toFixed(3)}, not 1`);
   };
-  series('CTS wall', t.cts.wall);
-  series('CTS roof', t.cts.roof);
+  if (t.cts) {
+    series('CTS wall', t.cts.wall);
+    series('CTS roof', t.cts.roof);
+  }
   for (const [cls, r] of Object.entries(t.rtf)) {
     series(`RTF ${cls} solar`, r.solar);
     series(`RTF ${cls} nonsolar`, r.nonsolar);
