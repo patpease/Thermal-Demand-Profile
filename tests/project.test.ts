@@ -114,13 +114,17 @@ describe('climate zone by county (PNNL-33270, 2021 IECC / ASHRAE 169-2013)', () 
     expect(lookupCounty(COUNTY_ZONES, 'Massachusetts', 'Nowhere County')).toBeNull();
   });
 
-  it('keeps a zone published without its letter, and does not invent the letter', async () => {
+  it('carries the owner’s correction for Bristol city, Virginia: 4A', async () => {
     const { COUNTY_ZONES } = await import('../src/model/generated/countyZones.ts');
     const { lookupCounty } = await import('../src/model/countyZone.ts');
-    const bristol = lookupCounty(COUNTY_ZONES, 'Virginia', 'Bristol');
-    expect(bristol?.published).toBe('4');
-    expect(bristol?.moistureKnown).toBe(false);
-    expect(bristol?.zone).toBeNull();
+    expect(lookupCounty(COUNTY_ZONES, 'Virginia', 'Bristol')?.zone).toBe('4A');
+  });
+
+  it('does not invent a letter the source leaves out', async () => {
+    const { lookupCounty } = await import('../src/model/countyZone.ts');
+    const z = lookupCounty({ Virginia: 'bristol=4' }, 'Virginia', 'Bristol');
+    expect(z?.moistureKnown).toBe(false);
+    expect(z?.zone).toBeNull();
   });
 
   it('cites the county for the example', () => {

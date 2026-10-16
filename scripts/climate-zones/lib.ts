@@ -22,6 +22,16 @@ export interface CountyRow {
   readonly moisture: string;
 }
 
+/**
+ * Corrections the owner has made to the published file, by county FIPS. Each
+ * is applied by the extractor, printed on every run and recorded in
+ * data/climate-zones/SOURCE.md — the CSV is never edited by hand.
+ */
+export const OWNER_CORRECTIONS: Readonly<Record<string, { readonly moisture: string; readonly note: string }>> = {
+  // PNNL's file gives Bristol city zone 4 with no moisture letter.
+  '51520': { moisture: 'A', note: 'Bristol city, Virginia: moisture A (owner, 16 October 2026)' },
+};
+
 /** dBASE III: a 32-byte header, 32-byte field descriptors, fixed-width records. */
 export function readDbf(bytes: Uint8Array): Record<string, string>[] {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -55,11 +65,12 @@ export function readDbf(bytes: Uint8Array): Record<string, string>[] {
  * published) are dropped and counted; a missing moisture letter below zone 7
  * is kept as '' and reported, never filled.
  */
-export function countyRows(dbf: readonly Record<string, string>[]): { rows: CountyRow[]; dropped: string[]; noMoisture: string[]; stateFromFips: string[] } {
+export function countyRows(dbf: readonly Record<string, string>[]): { rows: CountyRow[]; dropped: string[]; noMoisture: string[]; stateFromFips: string[]; corrected: string[] } {
   const rows: CountyRow[] = [];
   const dropped: string[] = [];
   const noMoisture: string[] = [];
   const stateFromFips: string[] = [];
+  const corrected: string[] = [];
   // A row with no state name takes it from its FIPS state prefix, as every
   // other row with that prefix names it: a fact of the code, not a guess.
   const stateOf = new Map<string, string>();
@@ -77,13 +88,18 @@ export function countyRows(dbf: readonly Record<string, string>[]): { rows: Coun
       dropped.push(name);
       continue;
     }
-    const moisture = /^[ABC]$/.test(r['Moisture21'] ?? '') ? r['Moisture21']! : '';
+    let moisture = /^[ABC]$/.test(r['Moisture21'] ?? '') ? r['Moisture21']! : '';
+    const fix = OWNER_CORRECTIONS[fips];
+    if (fix) {
+      corrected.push(`${fix.note} (published: ${moisture || 'no letter'})`);
+      moisture = fix.moisture;
+    }
     if (!moisture && zone < 7) noMoisture.push(name);
     // The DBF names the county column "Country".
     rows.push({ fips, state, county: r['Country']!, zone, moisture });
   }
   rows.sort((a, b) => a.fips.localeCompare(b.fips));
-  return { rows, dropped, noMoisture, stateFromFips };
+  return { rows, dropped, noMoisture, stateFromFips, corrected };
 }
 
 const csvCell = (s: string) => (/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);

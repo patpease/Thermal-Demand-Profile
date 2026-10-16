@@ -22,8 +22,10 @@ of ANSI/ASHRAE Standard 169-2013 — for every US county, as PNNL publishes it.
 
 - 79 rows with no 2021 zone (Puerto Rico's municipios) are dropped.
 - Bristol, Virginia (51520) has no state name and no moisture letter. The
-  state is taken from its FIPS prefix; the letter is left blank, and the
-  tool asks the user for it rather than assuming one.
+  state is taken from its FIPS prefix. The letter is the owner's
+  correction, **A** (16 October 2026), applied by the extractor from
+  `OWNER_CORRECTIONS` in `scripts/climate-zones/lib.ts` and printed on every
+  run.
 - Six names occur twice within a state (Virginia's independent cities beside
   counties of the same name; Baltimore; St. Louis). Each pair has the same
   zone, so the lookup by name is unambiguous in this edition.
