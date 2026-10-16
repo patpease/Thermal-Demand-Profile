@@ -43,7 +43,12 @@ export function lastCompleteYear(today = new Date()): number {
  * its January and July offsets, which is right in both hemispheres and for
  * zones without DST. From heat-balance-studio.
  */
+const offsetCache = new Map<string, number>();
+
 export function standardOffsetSeconds(timeZone: string): number {
+  // Two Intl formatters per call cost a millisecond; a zone never moves.
+  const hit = offsetCache.get(timeZone);
+  if (hit !== undefined) return hit;
   const offsetAt = (iso: string): number => {
     const parts = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'longOffset' }).formatToParts(new Date(iso));
     const name = parts.find((p) => p.type === 'timeZoneName')?.value ?? 'GMT+00:00';
@@ -51,7 +56,9 @@ export function standardOffsetSeconds(timeZone: string): number {
     if (!m) return 0; // "GMT" alone is UTC.
     return (m[1] === '-' ? -1 : 1) * (Number(m[2]) * 3600 + Number(m[3]) * 60);
   };
-  return Math.min(offsetAt('2024-01-15T12:00:00Z'), offsetAt('2024-07-15T12:00:00Z'));
+  const offset = Math.min(offsetAt('2024-01-15T12:00:00Z'), offsetAt('2024-07-15T12:00:00Z'));
+  offsetCache.set(timeZone, offset);
+  return offset;
 }
 
 // -------------------------------------------------------------------- the year
@@ -127,34 +134,53 @@ export function yearFromArchive(json: unknown, options: ArchiveYearOptions): Wea
     if (!Array.isArray(s) || s.length !== time.length) throw new WeatherDataError(`The weather service returned no ${name}.`);
   }
 
-  const index = new Map<number, number>();
-  for (let k = 0; k < time.length; k++) {
-    const stamp = time[k];
-    if (typeof stamp === 'string') index.set(Date.parse(`${stamp}:00Z`) - applied * 1000, k);
+  // The archive answers one stamp per hour, in order. Parse the first and the
+  // last and check the count between them; then an hour's position is
+  // arithmetic, not 8,800 Date.parse calls — which alone were most of a free
+  // Worker's 10 ms of CPU.
+  const at = (k: number) => (typeof time[k] === 'string' ? Date.parse(`${time[k] as string}:00Z`) - applied * 1000 : NaN);
+  const t0 = at(0);
+  const tN = at(time.length - 1);
+  if (!Number.isFinite(t0) || tN - t0 !== (time.length - 1) * 3600_000) {
+    throw new WeatherDataError('The weather service returned hours that are not one apart.');
   }
+  const indexOf = (utc: number): number | undefined => {
+    const k = (utc - t0) / 3600_000;
+    return k >= 0 && k < time.length ? k : undefined;
+  };
 
   const offset = standardOffsetSeconds(timeZone);
   const startUtc = Date.UTC(options.year, 0, 1) - offset * 1000;
   const leap = isLeapYear(options.year);
 
-  const out = Object.fromEntries(SERIES.map((n) => [n, [] as number[]])) as Record<SeriesName, number[]>;
-  const read = (name: string, k: number | undefined): number => {
-    const v = k === undefined ? null : (hourly[name] as unknown[])[k];
-    return typeof v === 'number' && Number.isFinite(v) ? v : NaN;
-  };
-
+  // Each source series once, then a plain indexed loop: 8,760 hours × 8
+  // series is the whole cost of this function.
+  const columns: [SeriesName, unknown[], number][] = [
+    ['dryBulbC', hourly['temperature_2m'] as unknown[], 1],
+    ['dewPointC', hourly['dew_point_2m'] as unknown[], 1],
+    ['relativeHumidityPct', hourly['relative_humidity_2m'] as unknown[], 1],
+    ['pressurePa', hourly['surface_pressure'] as unknown[], 100], // hPa → Pa
+    ['ghiWm2', hourly['shortwave_radiation'] as unknown[], 1],
+    ['dniWm2', hourly['direct_normal_irradiance'] as unknown[], 1],
+    ['dhiWm2', hourly['diffuse_radiation'] as unknown[], 1],
+    ['windMs', hourly['wind_speed_10m'] as unknown[], 1],
+  ];
+  // Which archive row each hour reads, once; then one tight loop per series.
+  const rows = new Int32Array(HOURS_PER_YEAR);
   const total = leap ? 8784 : 8760;
-  for (let i = 0; i < total; i++) {
+  for (let i = 0, row = 0; i < total; i++) {
     if (leap && i >= 59 * 24 && i < 60 * 24) continue; // 29 February, local date
-    const k = index.get(startUtc + (i + 1) * 3600_000);
-    out.dryBulbC.push(read('temperature_2m', k));
-    out.dewPointC.push(read('dew_point_2m', k));
-    out.relativeHumidityPct.push(read('relative_humidity_2m', k));
-    out.pressurePa.push(read('surface_pressure', k) * 100); // hPa → Pa
-    out.ghiWm2.push(read('shortwave_radiation', k));
-    out.dniWm2.push(read('direct_normal_irradiance', k));
-    out.dhiWm2.push(read('diffuse_radiation', k));
-    out.windMs.push(read('wind_speed_10m', k));
+    rows[row++] = indexOf(startUtc + (i + 1) * 3600_000) ?? -1;
+  }
+  const out = {} as Record<SeriesName, number[]>;
+  for (const [name, src, scale] of columns) {
+    const series = new Array<number>(HOURS_PER_YEAR);
+    for (let h = 0; h < HOURS_PER_YEAR; h++) {
+      const k = rows[h]!;
+      const v = k < 0 ? null : src[k];
+      series[h] = typeof v === 'number' && Number.isFinite(v) ? v * scale : NaN;
+    }
+    out[name] = series;
   }
 
   // A dew point is completed from RH where only that is missing.
@@ -197,7 +223,19 @@ export function yearFromArchive(json: unknown, options: ArchiveYearOptions): Wea
  * the reanalysis's own precision, and it roughly halves the JSON.
  */
 export function roundForWire(year: WeatherYear): WeatherYear {
-  const r = (xs: readonly number[], step: number) => xs.map((x) => Math.round(x / step) * step).map((x) => Number(x.toFixed(2)));
+  // Divide by a power of ten rather than multiply by a step, so 0.1-steps
+  // print as 21.3, not 21.300000000000001; no toFixed in the loop (it was a
+  // third of the relay's CPU).
+  const r = (xs: readonly number[], step: number) => {
+    const out = new Array<number>(xs.length);
+    if (step < 1) {
+      const k = Math.round(1 / step);
+      for (let i = 0; i < xs.length; i++) out[i] = Math.round(xs[i]! * k) / k;
+    } else {
+      for (let i = 0; i < xs.length; i++) out[i] = Math.round(xs[i]! / step) * step;
+    }
+    return out;
+  };
   return {
     ...year,
     dryBulbC: r(year.dryBulbC, 0.1),

@@ -38,6 +38,8 @@ export const SOURCES = {
   'burch-2007': 'Burch and Christensen, Towards Development of an Algorithm for Mains Water Temperature, NREL (2007): the mains correlation EnergyPlus also uses.',
   'nlr-stock': 'ComStock™ 2025 Release 3 and ResStock™ 2025 Release 1, National Laboratory of the Rockies (NLR), with funding from the U.S. Department of Energy: annual thermal intensities, via Thermal Network Studio. CC BY 4.0.',
   'open-meteo': 'Open-Meteo.com, ERA5 reanalysis (Copernicus), CC BY 4.0: hourly weather years and the place search.',
+  'iso-15927-4': 'ISO 15927-4, Hygrothermal performance of buildings — Calculation and presentation of climatic data — Part 4: Hourly data for assessing the annual energy use for heating and cooling: typical-month selection.',
+  tmygen: 'Salehi, tmygen (MIT), github.com/shahabsalehi/Typical-Meteorological-Year-generation: the Finkelstein–Schafer distance and month-seam smoothing, ported.',
   'emu-passive': 'EMU Passive, Building form factor (emupassive.com/building-form-factor): envelope area ÷ floor area; here on gross floor area.',
 } as const;
 
@@ -106,6 +108,15 @@ export const LEARN: readonly LearnSection[] = [
       'Hot water is its own column and never part of space heating. The annual quantity is the building stock’s for the type and climate zone; the hour-by-hour shape is a daily draw profile, scaled day by day by how far the mains water must be lifted to the supply temperature.',
     ],
     sources: ['nlr-stock', 'burch-2007'],
+  },
+  {
+    id: 'weather',
+    title: 'Weather years',
+    paragraphs: [
+      'The default weather is a typical year built from the last ten whole years of ERA5 reanalysis. For each calendar month and each of dry bulb, global horizontal irradiance and relative humidity, every year’s daily means are scored against the ten-year distribution by the Finkelstein–Schafer statistic; the scores are ranked and the ranks summed, and of the three best the year whose monthly mean wind is nearest the ten-year mean is taken. Twelve real months are joined, and the eight hours either side of each join are interpolated — except irradiance, which a join at midnight would otherwise spread across the night.',
+      'An actual year, a dropped EPW (historic or a morphed future file) and any design-day file replace it, and every result is labelled with the weather it used.',
+    ],
+    sources: ['iso-15927-4', 'tmygen', 'open-meteo'],
   },
   {
     id: 'stock',

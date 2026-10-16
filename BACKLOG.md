@@ -10,7 +10,7 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 | 02 | Engine: geometry → five surfaces → UA; two-zone 5R1C with components; DHW; type-mix blend; golden case vs Thermal Network archetypes | **Done** — defaults partly open |
 | 03 | RTS design days: clear sky, CTS, RTF, ASHRAE heating, latent; golden case = Fundamentals Ch. 18 RTS example | **Built — cooling awaits the Ch. 18 tables and its golden case** |
 | 04 | Design and typical days, Simple/Detailed, metrics, Learn tab with scope and limitations | |
-| 05 | Current-weather TMY: 10-year composite, edge-cached | Next — needs ISO 15927-4 details |
+| 05 | Current-weather TMY: 10-year composite, edge-cached | **Done** — method gaps listed below |
 | 06 | Input rail: all groups, type mix editor, source chips, IP/SI | |
 | 07 | Charts: year + heat map, design, typical, frequency + HRC sizing, monthly; PNG/SVG export | |
 | 08 | CSV, share link, phone layout, "copy as API run" | |
@@ -89,6 +89,43 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   chosen. The golden case (Ch. 18's worked example within 1%) waits for the
   tables.
 - Verified: typecheck, 156 tests, build.
+
+## Phase 05 — done
+
+- `buildTypicalYear` (ISO 15927-4 selection on tmygen's FS core),
+  `fetchTypicalYear` in the browser over ten cached `/api/weather` years.
+- Live, Boston, 2016–2025 through `wrangler dev`: 2.4 s cold, one year from
+  cache in 0.1 s. Months chosen: Jan 2020, Feb 2022, Mar 2020, Apr 2021,
+  May 2016, Jun 2018, Jul 2018, Aug 2022, Sep 2022, Oct 2020, Nov 2017,
+  Dec 2020. Typical-year 99.6% −12.9 °C against the ten years' −14.4 °C;
+  0.4% 33.9 against 33.3. Monthly means within 2.2 K of the ten-year means
+  (January the furthest: FS matches the distribution, not the mean).
+- Relay CPU per year cut from ~25 ms to ~7 ms warm.
+- Verified: typecheck, 198 tests, build.
+
+## Findings for the owner (phase 05)
+
+- **tmygen is not ISO 15927-4**, and says so: it combines the FS scores by
+  a weighted sum (Salehi 2024, "simulation-response-optimized" weights) and
+  ships no weights; its tie-break is the standard deviation of daily wind
+  among the top k; and its seam smoothing interpolates irradiance across
+  the night. Used here: its FS distance and seam ramp only.
+- **Missing — needs the standard's text to confirm**: the rank-sum, the
+  three primary parameters (dry bulb, global irradiance, RH), the shortlist
+  of three and the monthly-mean-wind test, and the 8 h seam are as the
+  method is widely described, not checked against ISO 15927-4 itself. Also
+  unconfirmed: whether ISO ranks the FS sum or the FS mean (no difference
+  within one month), whether it smooths irradiance (here: no), and whether
+  RH or vapour pressure is the humidity parameter (here: RH).
+- **Free-plan CPU**: a cold relay request is ~28 ms of CPU, warm ~7 ms,
+  against 10 ms. Options: pass Open-Meteo's bytes through untouched and
+  parse in the browser (Worker CPU ≈ 0), or Workers Paid. Decide before
+  08b, where the engine itself (35–100 ms per run in Node) is the larger
+  problem.
+- **Open-Meteo's free tier** weights a year of eight hourly variables as
+  many calls; one ten-year build used up this sandbox's daily allowance.
+  The edge cache shares each year across users, but a launch needs either
+  fewer variables per call, a commercial key, or a second source.
 
 ## Phase 04 — done
 

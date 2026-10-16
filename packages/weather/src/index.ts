@@ -15,3 +15,4 @@ export * from './epw.ts';
 export * from './ddy.ts';
 export * from './openMeteo.ts';
 export * from './designConditions.ts';
+export * from './typicalYear.ts';

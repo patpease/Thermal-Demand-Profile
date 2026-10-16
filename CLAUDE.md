@@ -213,6 +213,20 @@ reaches for a default.
 - **Default assemblies** for the generated CTS by mass class:
   `CONSTRUCTION_BY_MASS` in `model/defaults.ts` (the tool's choice).
 
+## The current weather (phase 05)
+
+- **`buildTypicalYear`** (`packages/weather/src/typicalYear.ts`): ISO
+  15927-4 month selection — FS statistic per primary parameter (dry bulb,
+  GHI, RH) on daily means, ranks summed (ties share a rank), the best three
+  sent to the wind test; ±8 h seam interpolation of dry bulb, dew point,
+  pressure and wind, RH recomputed, irradiance never interpolated.
+- The FS distance and seam ramp are ported from **tmygen** (Salehi, MIT),
+  which ranks by a WEIGHTED FS sum (Salehi's research method, no weights
+  shipped) and smooths irradiance across the night; neither is used here.
+- **Built in the browser** (`src/climate/client.ts`): ten `/api/weather`
+  calls in parallel, each edge-cached; the Worker's free-plan 10 ms CPU will
+  not take ten years of archive in one invocation.
+
 ## Verifying a change
 
 ```bash
@@ -292,6 +306,19 @@ Found here:
 - **A fine grid search for τb/τd took 8 s a month.** Coarse-to-fine (three
   passes) gives the same answer in milliseconds. On Boston 2024 ERA5 the fit
   lands within 0.03 (τb) and 0.09 (τd) of the published DDY's July and August.
+- **tmygen interpolates irradiance across a month seam.** The seam is at
+  midnight, so ±8 h is 16:00–08:00 and a straight line puts sun on the
+  night. Irradiance is left as recorded here.
+- **Ranking tied candidates by input order favours the first year.** With
+  equal FS scores the earliest year took rank 1 on every tie and won. Ties
+  share a rank.
+- **The relay's per-year work was 25 ms of CPU on a cache miss** — over the
+  free plan's 10 ms. 8,800 `Date.parse` calls and a `toFixed` per value were
+  most of it; arithmetic indexing, a cached zone offset and column-major
+  loops bring it to ~7 ms warm (JSON parse and stringify are the rest). A
+  cold isolate is still ~28 ms: see BACKLOG.
+- **Open-Meteo counts a year of eight variables as many calls.** The
+  sandbox hit "Daily API request limit exceeded" after one ten-year build.
 - **ComStock reports zero hot water for standalone retail and warehouses.**
   The DHW default for those types is the stock's 0, shown as such.
 - **Open-Meteo's geocoder searches by name only.** "Boston, Massachusetts" is
