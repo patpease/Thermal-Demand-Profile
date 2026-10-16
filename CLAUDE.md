@@ -82,7 +82,8 @@ tests/              vitest. Node by default; a DOM test opts in with a docblock.
     CSV golden test.
 14. **Generated data is never edited by hand.** Edit the source, re-run the
     generator, commit both. `model/generated/gainPresets.ts` (`import:gains`,
-    Heat Balance Studio's sheets) and `stock.ts` (`import:stock`).
+    Heat Balance Studio's sheets), `stock.ts` (`import:stock`) and
+    `countyZones.ts` (`import:climate-zones`).
 
 ## The mark is a placeholder — tell the owner
 
@@ -353,9 +354,16 @@ Found here:
   keys). Typing over a field removes its key, so its chip turns "yours":
   the badge never outlives the number. `EXAMPLE_PROJECT` resolves to the
   test fixture exactly; `tests/project.test.ts` holds it.
-- **The zone is derived from degree days** and shown as such (moisture
-  letter the user's). It can disagree with the county's: Boston 2024 is
-  zone 4 by its own degree days.
+- **The zone is the county's where the county is known** (owner, 16 Oct):
+  PNNL-33270's 2021 IECC designations (ASHRAE 169-2013), vendored in
+  `data/climate-zones/` (`climate-zones:extract` from PNNL's .dbf,
+  `import:climate-zones` → `model/generated/countyZones.ts`, lazy-loaded),
+  matched on the geocoder's admin2 by `countyKey`. Open-Meteo says
+  "Suffolk", "City of Richmond"; PNNL says "Suffolk", "Richmond". Degree
+  days (`climateZone.ts`) stand in only without a county — and can
+  disagree: Boston 2024 is zone 4 by its own degree days, 5A by county.
+- **Default assumptions are chipped "default"** (owner, 16 Oct), never
+  "tool's choice": mass, airtightness, heat recovery, colours, DHW supply.
 - **R is 1/U through the `rValue` quantity**, both directions tested. A
   field shown as R stores U.
 - **The engine runs in a Web Worker** (`engine/worker.ts` over

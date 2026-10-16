@@ -200,7 +200,7 @@ function LocationGroup({ w }: { w: Workspace }) {
           onChange={(z) => w.chooseZone(z === '' ? null : z)}
           chip={<SourceChip source={resolution.sources['zone']} />}
         />
-        {project.zoneBasis === 'derived' && letters.length > 1 && (
+        {(project.zoneBasis === 'derived' || (project.zoneBasis === 'county' && w.countyZone?.moistureKnown === false)) && letters.length > 1 && (
           <div className="segmented segmented-small" role="group" aria-label={RAIL.zone}>
             {letters.map((l: Moisture) => (
               <button key={l} type="button" aria-pressed={w.moisture === l} onClick={() => w.setMoisture(l)}>
@@ -211,6 +211,13 @@ function LocationGroup({ w }: { w: Workspace }) {
         )}
       </div>
       {project.zoneBasis === 'derived' && w.derivedNumber !== null && <p className="note">{RAIL.zoneDerived(w.derivedNumber)}</p>}
+      {project.zoneBasis === 'county' && project.zoneCounty && (
+        <p className="note">
+          {w.countyZone?.moistureKnown === false
+            ? RAIL.zoneCountyNoLetter(project.zoneCounty, w.countyZone.published)
+            : RAIL.zoneCounty(project.zoneCounty, w.countyZone?.published ?? project.zone ?? '')}
+        </p>
+      )}
     </Group>
   );
 }

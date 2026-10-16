@@ -22,7 +22,9 @@
     "import:gains": "node scripts/import-gain-data.mjs",
     "import:stock": "node scripts/stock/import.ts",
     "stock:vendor": "node scripts/stock/vendor.ts ../thermal-network-studio",
-    "generate:cts": "node scripts/generate-cts.ts"
+    "generate:cts": "node scripts/generate-cts.ts",
+    "climate-zones:extract": "node scripts/climate-zones/extract.ts",
+    "import:climate-zones": "node scripts/climate-zones/import.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",

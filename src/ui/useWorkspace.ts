@@ -17,6 +17,8 @@ import type { GeocodePayload } from '../climate/relay';
 import type { ComputeResult } from '../engine/compute';
 import { degreeDays, thermalZone, zoneOf, zoneNumber } from '../model/climateZone';
 import type { Moisture } from '../model/climateZone';
+import { lookupCounty } from '../model/countyZone';
+import type { CountyZone } from '../model/countyZone';
 import { emptyProject, EXAMPLE_PROJECT, resolveProject } from '../model/project';
 import type { Project } from '../model/project';
 import type { BuildingInput } from '../model/types';
@@ -28,6 +30,8 @@ export interface Place {
   readonly longitude: number;
   /** How it was found: the search, typed coordinates, a weather file, the sample. */
   readonly kind: 'geocoded' | 'coordinates' | 'file' | 'sample';
+  /** A US match's state and county, for the published zone. */
+  readonly county: { readonly state: string; readonly name: string } | null;
 }
 
 export type WeatherMode = 'current' | 'actual' | 'file' | 'sample';
@@ -63,6 +67,7 @@ const placeOf = (m: GeocodeMatch): Place => ({
   latitude: m.latitude,
   longitude: m.longitude,
   kind: 'geocoded',
+  county: m.countryCode === 'US' && m.admin1 && m.admin2 ? { state: m.admin1, name: m.admin2 } : null,
 });
 
 export const RUN_DEBOUNCE_MS = 250;
@@ -105,7 +110,7 @@ export function useWorkspace(services: Services) {
     async (q: string) => {
       const coords = parseCoordinates(q);
       if (coords) {
-        setPlace({ label: q.trim(), ...coords, kind: 'coordinates' });
+        setPlace({ label: q.trim(), ...coords, kind: 'coordinates', county: null });
         setMatches([]);
         setSearch({ status: 'idle', message: null });
         if (mode === 'sample' || mode === 'file') setMode('current');
@@ -154,6 +159,7 @@ export function useWorkspace(services: Services) {
         latitude: parsed.year.site.latitude,
         longitude: parsed.year.site.longitude,
         kind: 'file',
+        county: null,
       });
   }, []);
 
@@ -214,19 +220,47 @@ export function useWorkspace(services: Services) {
     // weatherKey carries place, mode, year and file.
   }, [weatherKey, services]);
 
-  // The zone follows the weather unless the user chose it (or the example set it).
+  // The zone: the county's published zone where the county is known, else
+  // the weather's degree days — unless the user chose one.
+  const [countyZone, setCountyZone] = useState<CountyZone | null>(null);
+  const countyKey = place?.county ? `${place.county.state}|${place.county.name}` : '';
+  useEffect(() => {
+    let live = true;
+    if (!countyKey) {
+      setCountyZone(null);
+      return;
+    }
+    const [state, name] = countyKey.split('|') as [string, string];
+    // The table is ~36 kB: loaded once, when a US place is first found.
+    void import('../model/generated/countyZones').then(({ COUNTY_ZONES }) => live && setCountyZone(lookupCounty(COUNTY_ZONES, state, name)));
+    return () => {
+      live = false;
+    };
+  }, [countyKey]);
+
   const degree = useMemo(() => (weather.year ? degreeDays(weather.year.dryBulbC) : null), [weather.year]);
   const derivedNumber = degree ? thermalZone(degree) : null;
   useEffect(() => {
-    if (derivedNumber === null) return;
-    setProject((p) => (p.zoneBasis === 'chosen' || p.zoneBasis === 'example' ? p : { ...p, zone: zoneOf(derivedNumber, moisture), zoneBasis: 'derived' }));
-  }, [derivedNumber, moisture]);
+    setProject((p) => {
+      if (p.zoneBasis === 'chosen' || p.zoneBasis === 'example') return p;
+      if (countyZone) {
+        const zone = countyZone.zone ?? zoneOf(Number.parseInt(countyZone.published, 10), moisture);
+        const label = `${countyZone.county}, ${countyZone.state}`;
+        return p.zone === zone && p.zoneBasis === 'county' && p.zoneCounty === label ? p : { ...p, zone, zoneBasis: 'county', zoneCounty: label };
+      }
+      // The example's county stays until a place without one replaces it.
+      if (p.zoneBasis === 'county' && countyKey) return p;
+      if (derivedNumber === null) return p.zoneBasis === 'county' ? { ...p, zone: null, zoneBasis: null, zoneCounty: null } : p;
+      return { ...p, zone: zoneOf(derivedNumber, moisture), zoneBasis: 'derived', zoneCounty: null };
+    });
+  }, [countyZone, countyKey, derivedNumber, moisture]);
 
   const chooseZone = useCallback((zone: Project['zone']) => {
     setProject((p) => ({
       ...p,
       zone,
       zoneBasis: 'chosen',
+      zoneCounty: null,
       example: p.example.filter((k) => k !== 'zone'),
     }));
     if (zone) setMoisture((/[ABC]$/.exec(zone)?.[0] as Moisture | undefined) ?? 'A');
@@ -290,6 +324,7 @@ export function useWorkspace(services: Services) {
       latitude: 42.36,
       longitude: -71.06,
       kind: 'sample',
+      county: { state: 'Massachusetts', name: 'Suffolk County' },
     });
     setMatches([]);
     setMoisture('A');
@@ -325,6 +360,7 @@ export function useWorkspace(services: Services) {
     weather,
     degree,
     derivedNumber,
+    countyZone,
     moisture,
     setMoisture,
     chooseZone,

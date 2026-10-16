@@ -86,7 +86,7 @@ describe('the place search', () => {
   });
 
   it('ranks by country code too, stably', () => {
-    const m = (admin1: string, countryCode: string) => ({ admin1, countryCode, country: '', name: 'x', label: admin1, latitude: 0, longitude: 0, elevation: 0, timeZone: 'UTC' });
+    const m = (admin1: string, countryCode: string) => ({ admin1, admin2: '', countryCode, country: '', name: 'x', label: admin1, latitude: 0, longitude: 0, elevation: 0, timeZone: 'UTC' });
     expect(rankMatches([m('A', 'GB'), m('B', 'US'), m('C', 'US')], ['US']).map((x) => x.admin1)).toEqual(['B', 'C', 'A']);
   });
 

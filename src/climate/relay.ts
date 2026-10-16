@@ -33,6 +33,8 @@ export const PATHS = {
 
 /** Bump to invalidate every cached answer when a derivation changes. */
 export const RELAY_VERSION = '1';
+/** Geocode answers alone: 2 carries the US county (admin2) for the published zone. */
+export const GEOCODE_VERSION = '2';
 
 const DAY = 86400;
 /**
@@ -76,7 +78,7 @@ export function geocodeQuery(params: URLSearchParams): string | RelayResult {
 }
 
 export function geocodeCacheKey(q: string): string {
-  return `geocode|${RELAY_VERSION}|${q.toLowerCase()}`;
+  return `geocode|${RELAY_VERSION}.${GEOCODE_VERSION}|${q.toLowerCase()}`;
 }
 
 /**

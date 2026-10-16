@@ -98,3 +98,43 @@ describe('climate zone from degree days', () => {
     expect(zoneOf(1, 'B')).toBe('1A');
   });
 });
+
+describe('climate zone by county (PNNL-33270, 2021 IECC / ASHRAE 169-2013)', () => {
+  it('finds Boston’s county as the geocoder names it', async () => {
+    const { COUNTY_ZONES } = await import('../src/model/generated/countyZones.ts');
+    const { lookupCounty } = await import('../src/model/countyZone.ts');
+    expect(lookupCounty(COUNTY_ZONES, 'Massachusetts', 'Suffolk County')?.zone).toBe('5A');
+    expect(lookupCounty(COUNTY_ZONES, 'Massachusetts', 'Suffolk')?.zone).toBe('5A'); // Open-Meteo's admin2
+    expect(lookupCounty(COUNTY_ZONES, 'Virginia', 'City of Richmond')?.zone).toBe('4A');
+    expect(lookupCounty(COUNTY_ZONES, 'Nevada', 'Carson City')?.zone).toBe('4B');
+    expect(lookupCounty(COUNTY_ZONES, 'New York', 'Suffolk County')?.zone).toBe('4A');
+    expect(lookupCounty(COUNTY_ZONES, 'Missouri', 'Saint Louis County')?.zone).toBe('4A');
+    expect(lookupCounty(COUNTY_ZONES, 'Louisiana', 'Orleans Parish')?.zone).toBe('2A');
+    expect(lookupCounty(COUNTY_ZONES, 'Alaska', 'North Slope Borough')?.zone).toBe('8');
+    expect(lookupCounty(COUNTY_ZONES, 'Massachusetts', 'Nowhere County')).toBeNull();
+  });
+
+  it('keeps a zone published without its letter, and does not invent the letter', async () => {
+    const { COUNTY_ZONES } = await import('../src/model/generated/countyZones.ts');
+    const { lookupCounty } = await import('../src/model/countyZone.ts');
+    const bristol = lookupCounty(COUNTY_ZONES, 'Virginia', 'Bristol');
+    expect(bristol?.published).toBe('4');
+    expect(bristol?.moistureKnown).toBe(false);
+    expect(bristol?.zone).toBeNull();
+  });
+
+  it('cites the county for the example', () => {
+    expect(resolveProject(EXAMPLE_PROJECT).sources['zone']?.kind).toBe('cited');
+  });
+
+  it('is generated from the committed CSV, unchanged', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { resolve } = await import('node:path');
+    const { parseCsv, renderTable } = await import('../scripts/climate-zones/lib.ts');
+    const rows = parseCsv(readFileSync(resolve(import.meta.dirname, '../data/climate-zones/counties.csv'), 'utf8'));
+    expect(rows.length).toBe(3141);
+    const committed = readFileSync(resolve(import.meta.dirname, '../src/model/generated/countyZones.ts'), 'utf8');
+    const body = renderTable(rows, '').source;
+    expect(committed.endsWith(body.slice(body.indexOf('/** State')))).toBe(true);
+  });
+});

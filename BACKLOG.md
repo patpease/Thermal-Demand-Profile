@@ -12,6 +12,7 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 | 04 | Design and typical days, Simple/Detailed, metrics, Learn tab with scope and limitations | |
 | 05 | Current-weather TMY: 10-year composite, edge-cached | **Done** — method gaps listed below |
 | 06 | Input rail: all groups, type mix editor, source chips, IP/SI | **Done** — envelope waits on cited defaults |
+| 06c | Envelope defaults by vintage / code basis: U wall, window, roof, ground and SHGC, with the vintage selector on the rail (owner, 16 Oct: a later phase; needs the cited source, proposed PNNL's prototype scorecards) | |
 | 07 | Charts: year + heat map, design, typical, frequency + HRC sizing, monthly; PNG/SVG export | |
 | 08 | CSV, share link, phone layout, "copy as API run" | |
 | 08b | API and MCP: engine in Worker, service-binding fan-out, keys + Durable Object counter, `/mcp`, CPU-budget CI test, browser = Worker golden test | |
@@ -115,16 +116,14 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 ## Findings for the owner (phase 06)
 
 - **A derived zone can miss the published one.** Boston 2024 has 2,930
-  HDD18, which is zone 4; Boston is 5A by county. A single warm year (or a
-  warming typical year) moves the zone, and the DHW default and stock band
-  with it. The zone is prefilled as "derived — check it" and can be chosen.
-  A county → zone table (ASHRAE 169 Annex) would settle US sites.
-- **Zone thresholds 4–8 and 1/2 are this tool's reading** of ASHRAE 169's
-  thermal criteria (HDD18 3000/4000/5000/7000; CDD10 5000/3500); only the
-  zone 3 row was checked against the table. Please confirm.
-- **Tool's choices now shown as such**: mass Medium, airtightness Typical,
-  no heat recovery, dark surfaces, DHW supply 60 °C (it shapes the daily
-  mains scaling only; the annual is the stock's).
+  HDD18, which is zone 4; Boston is 5A by county. **Resolved (owner, 16
+  Oct):** a US site now takes its county's published zone — PNNL-33270's
+  2021 IECC designations (ASHRAE 169-2013), `data/climate-zones/` — looked
+  up from the geocoder's county. Degree days stand in only where the
+  county is not known (coordinates, an EPW, outside the US).
+- **Default assumptions, chipped "default"** (owner, 16 Oct: good
+  assumptions): mass Medium, airtightness Typical, no heat recovery, dark
+  surfaces, DHW supply 60 °C (it shapes the daily mains scaling only).
 - **Floor-to-floor and storeys have no default** (PLAN §4 says "largest
   type in mix"; no cited value per type). Required for now.
 - **Vintage / code basis** is not on the rail: it has nothing to select
@@ -231,6 +230,15 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   choice; worth the owner's eye when the charts show it (phase 07).
 
 ## Open items — need the owner, not a guess
+
+- **Confirm the degree-day zone thresholds** against ASHRAE 169's thermal
+  criteria table (owner, 16 Oct: the definition is the standard's). Coded:
+  zone 1 CDD10 > 5000, 2 > 3500, then by HDD18 ≤ 2000 / 3000 / 4000 / 5000 /
+  7000 for 3–7, else 8 (`model/climateZone.ts`). Only zone 3's row was
+  checked. Used only where the county is not known.
+- **Point-in-county lookup** for coordinates and EPW sites: PNNL's
+  shapefile carries the county polygons (`ClimateZones.shp`); today such a
+  site falls back to degree days.
 
 - **ASHRAE CTS and RTF tables** (Fundamentals Ch. 18 representative tables)
   for phase 03. To be supplied if they cannot be sourced citeably.

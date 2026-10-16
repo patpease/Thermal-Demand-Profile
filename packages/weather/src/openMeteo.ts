@@ -265,6 +265,8 @@ export interface GeocodeMatch {
   readonly label: string;
   readonly name: string;
   readonly admin1: string;
+  /** The county in the US ("Suffolk County"); empty where the geocoder gives none. */
+  readonly admin2: string;
   readonly country: string;
   readonly countryCode: string;
   readonly latitude: number;
@@ -299,6 +301,7 @@ export function matchesFromGeocode(response: unknown): GeocodeMatch[] {
       label: [name, admin1, country].filter(Boolean).join(', '),
       name,
       admin1,
+      admin2: str('admin2'),
       country,
       countryCode: str('country_code'),
       latitude: r['latitude'] as number,

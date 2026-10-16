@@ -16,6 +16,7 @@
  * No React: the share link (phase 08) and the API (08b) resolve the same way.
  */
 import type { RoofConstructionId, WallConstructionId } from './constructions.ts';
+import { COUNTY_SOURCE } from './countyZone.ts';
 import { CONSTRUCTION_BY_MASS, HEAT_RECOVERY, LEAKAGE_GRADES, leakage75, typeDefaults } from './defaults.ts';
 import type { BuildingInput, BuildingTypeId, MassClass, SurfaceColour, TypeParams } from './types.ts';
 import type { ClimateZone } from './zones.ts';
@@ -52,7 +53,13 @@ export interface Project {
    */
   readonly example: readonly string[];
   readonly zone: ClimateZone | null;
-  readonly zoneBasis: 'derived' | 'chosen' | 'example' | null;
+  /**
+   * Where the zone came from: the county's published zone, the weather's
+   * degree days, the user, or the example. The county wins over degree days.
+   */
+  readonly zoneBasis: 'county' | 'derived' | 'chosen' | 'example' | null;
+  /** "Suffolk County, Massachusetts" when the zone is the county's. */
+  readonly zoneCounty: string | null;
   readonly mix: readonly MixEntry[];
   readonly geometry: {
     readonly gfa: number | null;
@@ -85,8 +92,8 @@ export interface Project {
 export const MAX_TYPES = 5;
 
 /**
- * Values the tool chooses where no source sets one. Each is shown with the
- * "tool's choice" chip and listed on BACKLOG for the owner.
+ * Default assumptions where no published value sets one (owner, 16 Oct
+ * 2026: good assumptions, chipped "default"). Each is listed on BACKLOG.
  */
 export const TOOL_CHOICES = {
   mass: 'medium' as MassClass,
@@ -107,6 +114,7 @@ export function emptyProject(id: BuildingTypeId = 'office-large'): Project {
     example: [],
     zone: null,
     zoneBasis: null,
+    zoneCounty: null,
     mix: [{ id, pct: 100, overrides: {} }],
     geometry: {
       gfa: null,
@@ -135,7 +143,6 @@ export function emptyProject(id: BuildingTypeId = 'office-large'): Project {
 }
 
 const EXAMPLE_KEYS: readonly string[] = [
-  'zone',
   'mix.0.latentPerPerson',
   'geometry.gfa',
   'geometry.storeys',
@@ -171,7 +178,9 @@ export const EXAMPLE_PROJECT: Project = {
   ...emptyProject('office-large'),
   example: EXAMPLE_KEYS,
   zone: '5A',
-  zoneBasis: 'example',
+  // Boston's own: Suffolk County is 5A (PNNL-33270), so the example's zone is cited.
+  zoneBasis: 'county',
+  zoneCounty: 'Suffolk County, Massachusetts',
   mix: [{ id: 'office-large', pct: 100, overrides: { latentPerPerson: 55 } }],
   geometry: {
     gfa: 23_226,
@@ -279,7 +288,7 @@ export function resolveType(entry: MixEntry, zone: ClimateZone, isExample: (k: O
 export const EXAMPLE_TEXT = 'The example building’s value: illustrative, not a default.';
 export const USER_TEXT = 'Entered by you.';
 export const MISSING_TEXT = 'No published source is in the tool yet. Enter a value.';
-const TOOL_TEXT = 'This tool’s choice: no published default exists. Change it to suit the building.';
+const TOOL_TEXT = 'Default assumption: no published value sets it. Change it to suit the building.';
 
 export function resolveProject(project: Project): Resolution {
   const sources: Record<string, FieldSource> = {};
@@ -307,10 +316,12 @@ export function resolveProject(project: Project): Resolution {
     blocking.push('zone');
   } else {
     sources['zone'] =
-      project.zoneBasis === 'derived'
+      project.zoneBasis === 'county'
+        ? { kind: 'cited', text: `${COUNTY_SOURCE}: ${project.zoneCounty ?? ''}.` }
+        : project.zoneBasis === 'derived'
         ? {
             kind: 'derived',
-            text: 'From the weather year’s degree days (ASHRAE 169 thermal criteria); the moisture letter is assumed. Check it.',
+            text: 'From the weather year’s degree days by ASHRAE 169’s thermal criteria, where the county is not known; the moisture letter is assumed. Check it.',
           }
         : project.zoneBasis === 'example'
           ? { kind: 'example', text: EXAMPLE_TEXT }
@@ -378,7 +389,7 @@ export function resolveProject(project: Project): Resolution {
   choice('envelope.wallColour', e.wallColour === TOOL_CHOICES.colour);
   choice('envelope.roofColour', e.roofColour === TOOL_CHOICES.colour);
   const byMass = CONSTRUCTION_BY_MASS[project.mass];
-  const byMassText = 'This tool’s choice by mass class: the representative assembly whose generated CTS the cooling design day uses.';
+  const byMassText = 'Default assumption by mass class: the representative assembly whose generated CTS the cooling design day uses.';
   choice('envelope.wallConstruction', e.wallConstruction === null, byMassText);
   choice('envelope.roofConstruction', e.roofConstruction === null, byMassText);
 
@@ -386,15 +397,15 @@ export function resolveProject(project: Project): Resolution {
   choice(
     'airtightness',
     project.airtightness === TOOL_CHOICES.airtightness,
-    `This tool’s choice of grade; the grade’s rate is ${LEAKAGE_GRADES[project.airtightness].source} (PNNL-18898).`,
+    `Default assumption for the grade; the grade’s rate is ${LEAKAGE_GRADES[project.airtightness].source} (PNNL-18898).`,
   );
   choice(
     'heatRecovery',
     project.heatRecovery === TOOL_CHOICES.heatRecovery,
-    'This tool’s choice: no recovery unless one is named. Device effectiveness: IBPSA-USA BEMP table, mid-range.',
+    'Default assumption: no recovery unless one is named. Device effectiveness: IBPSA-USA BEMP table, mid-range.',
   );
   choice('mass', project.mass === TOOL_CHOICES.mass);
-  choice('dhwSupplyC', project.dhwSupplyC === null, 'This tool’s choice. It shapes the day-to-day mains scaling only; the annual hot water is the stock’s.');
+  choice('dhwSupplyC', project.dhwSupplyC === null, 'Default assumption. It shapes the day-to-day mains scaling only; the annual hot water is the stock’s.');
 
   const input: BuildingInput | null =
     blocking.length > 0 || mixProblem !== null || !project.zone
