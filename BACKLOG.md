@@ -15,7 +15,7 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 | 06c | Envelope defaults by vintage / code basis: U wall, window, roof, ground and SHGC, with the vintage selector on the rail (owner, 16 Oct: a later phase; needs the cited source, proposed PNNL's prototype scorecards) | |
 | 07 | Charts: year + heat map, design, typical, frequency + HRC sizing, monthly; PNG/SVG export | **Done** — the mark in exports is the placeholder |
 | 08 | CSV, share link, phone layout, "copy as API run" | **Done** |
-| 08b | API and MCP: engine in Worker, service-binding fan-out, keys + Durable Object counter, `/mcp`, CPU-budget CI test, browser = Worker golden test | |
+| 08b | API and MCP: engine in Worker, service-binding fan-out, keys + Durable Object counter, `/mcp`, CPU-budget CI test, browser = Worker golden test | **Done** — free-plan CPU knowingly over (owner) |
 | 09 | Future weather: morphed EPW path, labelled | |
 | 10 | Validation and launch: EnergyPlus spot checks, custom domain | Blocked on the real mark |
 
@@ -90,6 +90,50 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   chosen. The golden case (Ch. 18's worked example within 1%) waits for the
   tables.
 - Verified: typecheck, 156 tests, build.
+
+## Phase 08b — done
+
+- Routes: `POST /api/v1/profiles` (long CSV with run_id, gzip; `?format=zip`
+  with summary.csv and errors.csv; `?components=1`), `GET /api/v1/schema`,
+  `GET /api/v1/building-types`, `POST /api/v1/keys`, `GET /api/v1/usage`,
+  `/mcp` (generate_profiles, list_building_types, get_input_schema).
+- Keys in a SQLite Durable Object per key, 100/day, 429 with reset; 5 keys
+  per IP per day. Fan-out over the SELF service binding with `RUN_TOKEN`.
+- The API page at /developers: key panel with usage, a live request with a
+  CSV preview, curl, MCP setup, tools, every run field, limits.
+- Golden test browser = Worker, byte-identical (IP, SI, components).
+- `npm run budget` and `.github/workflows/ci.yml`.
+- Verified: typecheck, 290 tests, build; `wrangler dev`: DO and SELF bound
+  and connected, a three-run batch fanned out (X-Run-Mode: fan-out) in
+  1.5 s with one run reported missing its fields, the ZIP opens with
+  `unzip`, MCP initialize / tools/list / tools/call from curl, the API page
+  minted a key and ran a request, both themes and 390 px, no console or CSP
+  errors.
+
+## Before the API is deployed (owner)
+
+- **`wrangler secret put RUN_TOKEN`** (any long random string): without it
+  the runs execute in the request's own invocation — which, on the free
+  plan, exceeds the CPU limit anyway.
+- **Workers Paid** for the CPU (one run ~235 ms; free allows 10 ms). Owner
+  decision, 16 Oct 2026: after first community feedback.
+- **The Durable Object migration** runs on the first deploy; nothing to
+  create by hand.
+
+## Findings for the owner (phase 08b)
+
+- **Keys live in a Durable Object, not KV**: the plan said hashed keys in KV
+  plus a DO counter; one DO per key holds both, with no namespace to
+  provision. Say if KV is wanted for another reason.
+- **The plan's sample request is refused** for missing floor_to_floor,
+  U-values and SHGC: no published defaults exist (rule 8). The API page's
+  sample carries them. Envelope defaults by vintage (06c) would let it run.
+- **A site by coordinates gets the degree-day zone**, not its county's
+  (Chicago 4A vs Cook County 5A). The point-in-county lookup (open item)
+  fixes it; a run can always name `climate_zone`.
+- **The placeholder mark** is on the API page header.
+- **The geocoder's first match is taken** for a site name in the API and
+  reported in the CSV with the count of other matches; lat/lon choose.
 
 ## Phase 08 — done
 

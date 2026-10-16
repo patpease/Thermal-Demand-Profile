@@ -7,24 +7,21 @@
  * The API itself is phase 08b; its schema starts from this shape, and a test
  * there will run this output. Until then this is the contract's first draft.
  */
+import { GAIN_FIELDS } from '../api/fields.ts';
 import { fromDisplay, toDisplay } from '../model/units.ts';
 import type { Quantity, UnitSystem } from '../model/units.ts';
 import type { OverrideKey, Place, Project, WeatherMode } from '../model/project.ts';
 
-const OVERRIDE_FIELDS: Record<OverrideKey, { name: string; q: Quantity | null }> = {
-  areaPerPerson: { name: 'area_per_person', q: 'area' },
-  sensiblePerPerson: { name: 'sensible_per_person', q: 'power' },
-  latentPerPerson: { name: 'latent_per_person', q: 'power' },
-  lighting: { name: 'lighting_density', q: 'powerDensity' },
-  equipment: { name: 'equipment_density', q: 'powerDensity' },
-  dhwKWhPerM2: { name: 'dhw_annual_intensity', q: 'energyIntensity' },
-  heatOccupied: { name: 'heating_setpoint', q: 'temperature' },
-  coolOccupied: { name: 'cooling_setpoint', q: 'temperature' },
-  heatSetback: { name: 'heating_setback', q: 'temperature' },
-  coolSetback: { name: 'cooling_setback', q: 'temperature' },
-};
+const OVERRIDE_FIELDS: Record<OverrideKey, { name: string; q: Quantity | null }> = Object.fromEntries(
+  Object.entries(GAIN_FIELDS).map(([k, f]) => [k, { name: f.name, q: f.quantity }]),
+) as Record<OverrideKey, { name: string; q: Quantity | null }>;
 
-const sig = (v: number) => Number(v.toPrecision(6));
+/**
+ * Full precision, deliberately: the copied run must reproduce the page to
+ * the byte (rule 13, tests/golden-api.test.ts). Six figures moved one hour
+ * of the example by 0.001 kBtu/h.
+ */
+const sig = (v: number) => v;
 
 export interface ApiRunRequest {
   readonly units: UnitSystem;

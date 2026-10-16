@@ -12,6 +12,7 @@ import { profileCsv } from '../engine/csv';
 import { apiRun } from '../io/apiRun';
 import { download, slug } from '../io/download';
 import { shareUrl } from '../io/share';
+import { shortSite } from '../model/project';
 import type { UnitSystem } from '../model/units';
 import type { Workspace } from './useWorkspace';
 
@@ -45,7 +46,7 @@ export function useActions(w: Workspace, units: UnitSystem, notify: (n: Notice) 
   const exportCsv = (components: boolean) => {
     const r = w.run;
     if (!r.result || !r.input || !r.weather) return;
-    const site = w.place?.label.split(',').slice(0, 2).join(',').trim();
+    const site = w.place ? shortSite(w.place.label) : undefined;
     const text = profileCsv(r.input, r.weather, r.result.profile, r.result.design, r.result.metrics, { units, components, ...(site ? { site } : {}) });
     download(new Blob([text], { type: 'text/csv;charset=utf-8' }), `thermal-demand-${slug(site ?? r.weather.site.label)}-${units.toLowerCase()}${components ? '-components' : ''}.csv`);
   };

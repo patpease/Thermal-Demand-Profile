@@ -5,14 +5,17 @@
  * /api/* to the relay (`src/climate/relay.ts`), holds the ONE function in this
  * runtime that can reach the network (pinned to an exact host list), puts the
  * security headers on everything, and caches successes at the edge. The API
- * and MCP routes arrive in phase 08b.
+ * and MCP routes (phase 08b) are `api.ts`; they reach the relay in-process,
+ * through the same cache and the same pinned fetch.
  */
 import { isAllowedHost } from '@peasestudio/weather';
 
 import { geocodeCacheKey, geocodeQuery, handleGeocode, handleWeather, isRelayResult, parseWeatherRequest, PATHS, weatherCacheKey } from '../src/climate/relay';
 import type { Fetcher, RelayResult } from '../src/climate/relay';
+import { handleApi } from './api';
+import type { ApiEnv } from './api';
 
-export interface Env {
+export interface Env extends ApiEnv {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
 }
 
@@ -109,6 +112,24 @@ export async function handle(
   const fetcher = options.fetcher ?? pinnedFetch;
   const cache = options.cache ?? null;
   const waitUntil = options.waitUntil ?? (() => {});
+
+  if (url.pathname.startsWith('/api/v1/') || url.pathname === '/mcp') {
+    // The relay as the browser reaches it, but in-process: edge-cached, and
+    // every upstream fetch counted against the request's subrequest budget.
+    let fetches = 0;
+    const counted: Fetcher = (u) => {
+      fetches++;
+      return fetcher(u);
+    };
+    const relay = async (path: string) => {
+      const r = await handle(new Request(`https://relay.invalid${path}`), env, { fetcher: counted, cache, waitUntil });
+      const body = (await r.json()) as { message?: string };
+      if (!r.ok) throw new Error(body.message ?? `The weather relay answered ${r.status}.`);
+      return body;
+    };
+    const api = await handleApi(request, env, { headers: HEADERS, relay, fetches: () => fetches });
+    if (api) return api;
+  }
 
   if (url.pathname.startsWith('/api/') || url.pathname === '/mcp') {
     const p = url.searchParams;

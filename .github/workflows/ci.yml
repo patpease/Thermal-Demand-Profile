@@ -1,0 +1,26 @@
+# Typecheck, the suite, the build, and the API's CPU budget (PLAN §8).
+#
+# The budget step REPORTS one run + CSV against the free plan's 8 ms and
+# fails only past a regression guard: the owner's decision (16 Oct 2026) is
+# to keep the engine as it is for the proof of concept and move to Workers
+# Paid after first feedback.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run budget -- --fail-above 1500

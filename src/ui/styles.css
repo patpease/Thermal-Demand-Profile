@@ -1161,6 +1161,85 @@ button, input, select {
   color: var(--muted);
 }
 
+/* ------------------------------------------------------------ API page */
+
+.api-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 980px;
+}
+
+.api-lead {
+  color: var(--body);
+  max-width: 80ch;
+}
+
+.api-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.api-key {
+  flex: 1 1 22em;
+  width: auto;
+  text-align: left;
+  font-size: 13px;
+}
+
+.api-code {
+  margin: 0;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--page);
+  color: var(--ink);
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+textarea.api-code {
+  resize: vertical;
+}
+
+.api-preview {
+  max-height: 320px;
+}
+
+.api-h3 {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 500;
+  margin: 8px 0 0;
+}
+
+.api-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--body);
+  font-size: 12px;
+}
+
+.api-list li + li {
+  margin-top: 6px;
+}
+
+.api-table th[scope='row'] {
+  white-space: nowrap;
+}
+
+.api-table td {
+  text-align: left;
+}
+
 /* ------------------------------------------------- actions and notices */
 
 .menu {

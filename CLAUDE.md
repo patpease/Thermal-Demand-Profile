@@ -35,7 +35,10 @@ src/io/             share link, "copy as API run", download. (The CSV formatter
 src/config/         branding.ts, copy.ts (every sentence the tool says).
 src/education/      the Learn tab: methods, citations, scope and limitations.
 src/brand/          the mark, drawn once; `npm run brand:icons` writes favicons.
-worker/             index.ts (adapter) and handler.ts (the judgement).
+src/api/            the API: fields, request parser, schema, batch runner,
+                    long CSV and ZIP, keys, MCP. Pure.
+worker/             index.ts (adapter), handler.ts (the judgement), api.ts
+                    (who may ask, how often), keyCounter.ts (the Durable Object).
 tests/              vitest. Node by default; a DOM test opts in with a docblock.
 ```
 
@@ -439,6 +442,44 @@ Found here:
   charts' hit layers. `docs/design-system.md` has the rules.
 - **The clipboard can refuse**; the text is then shown to copy by hand
   (`NoticeBar`), never lost.
+
+## The API and MCP (phase 08b, `src/api/` + `worker/api.ts`)
+
+- **One field table** (`api/fields.ts`) feeds the parser, the JSON Schema,
+  the API page's field list and "copy this page as an API run". Values
+  arrive in the request's `units`; a field left out is MISSING and the run
+  says so in API names — the plan's own sample request is refused for
+  lacking floor-to-floor, U-values and SHGC, by design (rule 8).
+- **The runner** (`api/runner.ts`) reaches the relay in-process through
+  the same edge cache and the same client code the browser uses, once per
+  distinct site and source; upstream fetches are counted against
+  `WEATHER_FETCH_BUDGET` (38 of the free plan's 50 subrequests). Cache API
+  calls are not subrequests. The zone is the page's: given, else the
+  county's (a US site found by name), else degree days. A site given only
+  as coordinates has no county: Chicago by lat/lon derives 4A, where Cook
+  County is 5A (BACKLOG: point-in-county).
+- **Rule 13 holds** (`tests/golden-api.test.ts`): the page's export and the
+  API's CSV for the same building are the same bytes, IP and SI, with and
+  without components. It caught "copy as API run" rounding to six figures
+  (one hour moved 0.001 kBtu/h); the copied run is full precision now.
+- **Fan-out**: each run is POSTed to `/api/v1/_run` through the SELF
+  service binding (its own invocation) when `RUN_TOKEN` is set (a secret;
+  `.dev.vars` locally, gitignored); otherwise in-process. `X-Run-Mode`
+  says which. Without the token the route is a 404.
+- **Keys**: `tdp_` + 32 characters, shown once, SHA-256 names a SQLite
+  Durable Object per key (`worker/keyCounter.ts`, logic in `api/keys.ts`)
+  holding the daily count — no KV namespace to create by hand (the plan
+  said KV). 100 a day, 429 with `Retry-After` and the 00:00 UTC reset; 5
+  new keys a day per IP.
+- **MCP** (`api/mcp.ts`): stateless JSON-RPC over POST, answers
+  application/json; GET is 405. `generate_profiles` needs the key and
+  counts; its CSV is an inline `text/csv` resource.
+- **The API page** is a second Vite page, `developers.html` → `/developers`.
+- **CPU**: one run + CSV is ~235 ms in Node against the free plan's 8 ms
+  (`npm run budget`). Owner, 16 Oct 2026: as is for the proof of concept,
+  Workers Paid after first feedback. CI reports it and fails only past a
+  1,500 ms regression guard. On the free plan the deployed API will hit
+  the CPU limit.
 
 ## Where the detail lives
 

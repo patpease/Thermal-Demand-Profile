@@ -26,8 +26,8 @@ describe('the Worker', () => {
     }
   });
 
-  it('answers an unknown /api/ path, and /mcp before it exists, with a real 404, not the shell', async () => {
-    for (const path of ['/api/nothing', '/api/v1/profiles', '/mcp', '/api/geocode/extra']) {
+  it('answers an unknown /api/ path with a real 404, not the shell', async () => {
+    for (const path of ['/api/nothing', '/api/v1/nothing', '/api/v1/_run', '/api/geocode/extra']) {
       const response = await handle(get(path), assets(200, '<html>'));
       expect(response.status, path).toBe(404);
       expect(response.headers.get('Content-Type'), path).toContain('application/json');

@@ -119,7 +119,13 @@ export function App({ services = browserServices }: { services?: Services }) {
           {!phone && (
             <>
               {shareButton}
-              <MenuButton label={ACTIONS.api} items={[{ label: ACTIONS.apiRun, onSelect: () => void actions.copyApiRun() }]} />
+              <MenuButton
+                label={ACTIONS.api}
+                items={[
+                  { label: ACTIONS.apiRun, onSelect: () => void actions.copyApiRun() },
+                  { label: ACTIONS.apiPage, onSelect: () => window.location.assign('/developers') },
+                ]}
+              />
               <MenuButton className="btn btn-primary" label={ACTIONS.export} disabled={!actions.ready} title={actions.ready ? undefined : ACTIONS.needRun} items={exportItems} />
             </>
           )}

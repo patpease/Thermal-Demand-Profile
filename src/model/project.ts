@@ -102,6 +102,9 @@ export interface Place {
 
 export type WeatherMode = 'current' | 'actual' | 'file' | 'sample';
 
+/** "Boston, Massachusetts, United States" → "Boston, Massachusetts": how a place is named on exports and in the CSV. */
+export const shortSite = (label: string) => label.split(',').slice(0, 2).join(',').trim();
+
 export const MAX_TYPES = 5;
 
 /**

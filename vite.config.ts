@@ -45,5 +45,6 @@ export default defineConfig({
   // is serving a different tool.
   server: { port: 5187, strictPort: true },
   preview: { port: 4187, strictPort: true },
-  build: { target: 'es2022', sourcemap: true },
+  // Two pages: the tool, and the API page at /developers (served as developers.html).
+  build: { target: 'es2022', sourcemap: true, rollupOptions: { input: { main: 'index.html', developers: 'developers.html' } } },
 });

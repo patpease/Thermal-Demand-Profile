@@ -33,5 +33,15 @@
   // non-production branches. Empty: previews inherit everything above.
   // Without it every branch build fails before deploying anything.
   "previews": {},
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Phase 08b. API keys and their daily count: one SQLite-backed Durable
+  // Object per key (src/api/keys.ts). Created by the migration on deploy;
+  // nothing to make by hand.
+  "durable_objects": { "bindings": [{ "name": "KEYS", "class_name": "ApiKeyCounter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["ApiKeyCounter"] }],
+  // One invocation per run (PLAN §8): the Worker calls itself. The internal
+  // route also needs the RUN_TOKEN secret (`wrangler secret put RUN_TOKEN`;
+  // locally, .dev.vars). Without it the runs execute in the request's own
+  // invocation.
+  "services": [{ "binding": "SELF", "service": "thermal-demand-profile-studio" }]
 }
