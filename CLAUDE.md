@@ -207,7 +207,7 @@ reaches for a default.
   DHW); stock check.
 - **Chart data** (`engine/series.ts`, `typical.ts`): design-day and
   typical-day stacks, Simple (totals) and Detailed (terms + latent), layers
-  summing to totals. The charts that draw them are phase 07.
+  summing to totals. Drawn by `src/charts/` (phase 07).
 - **Learn** (`education/learn.ts`, `ui/LearnPanel.tsx`): the method, every
   source, and the scope and limitations (here only, rule 9); with a run, this
   building's envelope, heating terms, and design vs coincident peaks.
@@ -373,6 +373,34 @@ Found here:
 - **The sample year ships gzipped** at `public/sample/`; the loader
   decompresses only when the bytes are still gzip, as a server may already
   have undone it.
+
+## The charts (phase 07, `src/charts/`)
+
+- **`data.ts` is pure** (tested in `tests/charts.test.ts`): daily peaks,
+  the heat map's class per hour, monthly totals, the sampled duration curve,
+  clean ticks, and `groupLayers` — Detailed stacks fold the terms into at
+  most six ordered groups (envelope, air, solar, internal, between zones,
+  latent) that sum to the total.
+- **Chart colours are `--chart-*` tokens, not the UI's series tokens.** The
+  UI's cooling blue and simultaneous green were ΔE 7.4 apart (floor 15);
+  the chart set was searched in OKLCH and validated all-pairs with the
+  dataviz validator in both themes. Detailed layers take `--chart-heat-1…6`
+  / `--chart-cool-1…6`, validated as ordinal ramps, steps spread by layer
+  count (`layerPaint`). Opacity steps over one hue FAILED as a ramp; do not
+  go back to them. Tiles' top rules use the chart tokens too.
+- **Charts:** the year (mirrored daily peaks + the 8,760-hour heat map in
+  fifteen paths), design days (Simple/Detailed; cooling's own panel says it
+  waits for the tables), typical days (12 small multiples, one shared
+  scale, weekday/weekend, Detailed mirrors cooling up and heating down),
+  load frequency with the HRC slider, monthly columns, the summary table.
+  Each card has a hover tooltip, a hidden table, and PNG/SVG export.
+- **Exports** (`exportChart.ts`): a desk-width, light-theme copy off
+  screen; computed styles written as SVG presentation attributes (never
+  `style="…"`, refused by the CSP); IBM Plex as data URIs; one footer line
+  with the mark, app, host and month — no scope text (rule 9). Verified in
+  Chromium under `wrangler dev`; jsdom cannot.
+- **Rebuilding under a running `wrangler dev`** reloads it mid-build and it
+  serves 404 for `/` until restarted. Stop it (by PID), build, start it.
 
 ## The phone layout
 

@@ -35,8 +35,8 @@ export const TABS = {
 
 export type TabId = Exclude<keyof typeof TABS, 'label'>;
 
-/** What an unbuilt tab says until its phase lands. */
-export const TAB_PENDING = 'This view arrives with the charts.';
+/** What a results tab says before there is a run. */
+export const TAB_PENDING = 'The charts appear here once the inputs are complete.';
 
 export const LEARN_COPY = {
   heading: 'Method, sources, scope and limitations',
@@ -225,4 +225,119 @@ export const TILES = {
   failed: (why: string) => `The run stopped: ${why}`,
   missingList: (items: string) => `Still needed: ${items}.`,
   ranOn: (weather: string, ms: string) => `${weather} · ${ms} ms`,
+} as const;
+
+export const CHARTS = {
+  savePng: 'Save PNG',
+  saveSvg: 'Save SVG',
+  saving: 'Saving…',
+  nothingToExport: 'Nothing to export.',
+  exportFailed: 'The chart could not be saved.',
+  simple: 'Simple',
+  detailed: 'Detailed',
+  view: 'View',
+  weekday: 'Weekday',
+  weekend: 'Weekend',
+  dayType: 'Day type',
+  heating: 'Heating',
+  cooling: 'Cooling',
+  simultaneous: 'Simultaneous',
+  dhw: 'Hot water',
+  dhwDashed: 'Hot water (dashed)',
+  total: 'Total',
+  hour: 'Hour',
+  day: 'Day',
+  month: 'Month',
+  hours: 'h',
+  groups: {
+    envelope: 'Envelope',
+    air: 'Air and outdoor air',
+    solar: 'Solar',
+    internal: 'People, lighting, equipment',
+    interzone: 'Between zones',
+    latent: 'Latent',
+  },
+
+  year: 'The year: daily peak heating below the line, cooling above',
+  yearSubtitle: 'Each day’s highest hour. Simultaneous load is the heat a recovery chiller could move from cooling to heating that day.',
+  yearTable: 'Monthly peak of the daily peaks',
+  heatMap: 'Every hour of the year',
+  heatMapNote: 'Days across, hours down (midnight at the top). Heating where it is the larger load, cooling where cooling is, simultaneous where both run; darker is a larger share of that kind’s own peak.',
+  hourOf: (hour: number) => `${String(hour).padStart(2, '0')}:00–${String(hour + 1).padStart(2, '0')}:00`,
+  none: 'No load',
+
+  designDays: 'Design days',
+  designSubtitle: (heating: string, cooling: string) => `Heating: ${heating} · Cooling: ${cooling}`,
+  designHeatingBasis: (db: string) => `ASHRAE steady state at the 99.6% dry bulb, ${db}`,
+  designCoolingBasis: (month: string, db: string) => `RTS, worst month (${month}), 0.4% at ${db}`,
+  designCoolingAwaiting: 'RTS, awaiting the ASHRAE Ch. 18 RTF tables',
+  designCoolingWaits: 'The cooling design day waits for ASHRAE’s Ch. 18 RTF tables. The 8760 above is complete.',
+  designHeatingPanel: 'Heating design day',
+  designCoolingPanel: 'Cooling design day',
+  designTable: 'Design-day load by hour',
+
+  typical: 'Typical days by month',
+  typicalSubtitle: (peak: string) => `Hour-of-day mean of each month · shared scale, peak ${peak}`,
+  typicalDetailedSubtitle: (peak: string) => `Hour-of-day mean of each month: cooling stacked above the line, heating below · shared scale, peak ${peak}`,
+  typicalTable: (day: string) => `Typical ${day}: mean load by month and hour`,
+
+  frequency: 'Load frequency · HRC sizing',
+  frequencySide: 'Curve',
+  frequencySubtitle: {
+    heating: 'Space heating, sorted high to low.',
+    cooling: 'Total cooling, sorted high to low.',
+    simultaneous: 'Simultaneous load, sorted high to low. Shaded: the heat a recovery chiller of this size would move.',
+  },
+  hrcCapacity: 'HRC capacity',
+  hrcFull: 'at full capacity',
+  hrcEflh: 'equivalent full load',
+  hrcRecovered: 'recovered per year',
+  hrcSuggested: (v: string) => `Suggested: ${v}, the largest capacity × full-load hours under the curve.`,
+  hrcUseSuggested: 'Use the suggested size',
+  hrcNone: 'No hour of this year needs heating and cooling at once, so there is nothing for a recovery chiller to move.',
+  hoursWithLoad: (n: string) => `${n} h with load`,
+  frequencyTable: 'Load duration, every 10th percentile of the hours with load',
+
+  monthly: 'Monthly',
+  monthlySubtitle: 'Thermal energy per month: space heating, total cooling, hot water.',
+  monthlyTable: 'Energy by month',
+
+  summary: 'Summary',
+  exportSubtitle: (example: boolean, mix: string, place: string, weather: string) => [example ? 'Example values' : '', mix, place, weather].filter(Boolean).join(' · '),
+  copyTable: 'Copy table',
+  copied: 'Copied',
+  metric: 'Metric',
+  note: 'Note',
+} as const;
+
+export const SUMMARY = {
+  designPeak: 'Design-day peak',
+  designPeakNote: 'sizing peak · ASHRAE heating 99.6%, RTS cooling 0.4%',
+  awaiting: 'awaiting tables',
+  coincident: 'Coincident peak',
+  coincidentNote: (heat: string, cool: string) => `highest hour in the 8760 · ${heat} / ${cool}`,
+  intensity: 'Peak intensity',
+  intensityNote: (basis: string) => `${basis}, per gross floor area`,
+  basisDesign: 'design day',
+  basisMixed: 'heating design day; cooling coincident',
+  annual: 'Annual load',
+  annualNote: 'thermal, not fuel',
+  hours: 'Hours with load',
+  hoursNote: 'of 8,760',
+  eflh: 'Full-load equivalent hours',
+  eflhNote: 'annual ÷ sizing peak',
+  simultaneous: 'Simultaneous',
+  simultaneousNote: 'heat-recovery chiller opportunity',
+  dhw: 'Domestic hot water peak',
+  dhwNote: (annual: string) => `one peak for the year · ${annual}/yr`,
+  process: 'Process cooling',
+  processNote: 'v2',
+  hrc: 'Suggested HRC',
+  hrcNote: (full: string, eflh: string) => `${full} h at full capacity, ${eflh} h equivalent`,
+  balance: 'Load balance',
+  balanceNote: 'share of annual thermal load; heating includes hot water',
+  stock: 'Stock check',
+  stockNote: (h: string, c: string) => `ComStock/ResStock band across vintages: heating ${h}, cooling ${c} (sensible) · flagged, never applied`,
+  verdict: { below: 'below the stock band', inside: 'inside the stock band', above: 'above the stock band', 'no-band': 'no band for this mix and zone' },
+  noStock: 'No stock band outside the US zones the stock covers.',
 } as const;

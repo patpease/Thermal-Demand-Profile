@@ -98,3 +98,30 @@ describe('the input rail', () => {
     expect(container.textContent?.toLowerCase()).not.toContain('balance point');
   }, 20_000);
 });
+
+describe('the results tabs (phase 07)', () => {
+  it('draws every chart on Overview and each on its own tab', async () => {
+    render(<App services={services} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Try an example' }));
+    await screen.findByRole('figure', { name: /The year/ }, { timeout: 10_000 });
+    for (const name of [/The year/, /Design days/, /Load frequency/, /Typical days/]) expect(screen.getByRole('figure', { name })).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Summary' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('tab', { name: 'Monthly' }));
+    expect(screen.getByRole('figure', { name: 'Monthly' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('tab', { name: 'Design days' }));
+    const design = screen.getByRole('figure', { name: 'Design days' });
+    fireEvent.click(within(design).getByRole('button', { name: 'Detailed' }));
+    expect(design.textContent).toContain('Heating: Envelope');
+    // Every chart carries its table; the cooling design day says it waits.
+    expect(design.querySelector('table')).toBeTruthy();
+    expect(design.textContent).toContain('waits for ASHRAE');
+  }, 20_000);
+
+  it('keeps scope and limitations off every chart', async () => {
+    const { container } = render(<App services={services} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Try an example' }));
+    await screen.findByRole('figure', { name: /The year/ }, { timeout: 10_000 });
+    const charts = [...container.querySelectorAll('figure')].map((f) => f.textContent ?? '').join(' ').toLowerCase();
+    for (const word of ['not a', 'compliance', 'early-stage', 'limitation']) expect(charts).not.toContain(word);
+  }, 20_000);
+});

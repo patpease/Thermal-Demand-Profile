@@ -13,7 +13,7 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 | 05 | Current-weather TMY: 10-year composite, edge-cached | **Done** — method gaps listed below |
 | 06 | Input rail: all groups, type mix editor, source chips, IP/SI | **Done** — envelope waits on cited defaults |
 | 06c | Envelope defaults by vintage / code basis: U wall, window, roof, ground and SHGC, with the vintage selector on the rail (owner, 16 Oct: a later phase; needs the cited source, proposed PNNL's prototype scorecards) | |
-| 07 | Charts: year + heat map, design, typical, frequency + HRC sizing, monthly; PNG/SVG export | |
+| 07 | Charts: year + heat map, design, typical, frequency + HRC sizing, monthly; PNG/SVG export | **Done** — the mark in exports is the placeholder |
 | 08 | CSV, share link, phone layout, "copy as API run" | |
 | 08b | API and MCP: engine in Worker, service-binding fan-out, keys + Durable Object counter, `/mcp`, CPU-budget CI test, browser = Worker golden test | |
 | 09 | Future weather: morphed EPW path, labelled | |
@@ -90,6 +90,27 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   chosen. The golden case (Ch. 18's worked example within 1%) waits for the
   tables.
 - Verified: typecheck, 156 tests, build.
+
+## Phase 07 — done
+
+- `src/charts/`: the year with its heat map, design days, typical days,
+  load frequency with HRC sizing, monthly, and the summary table; Overview
+  gathers them as the mockup does, each tab shows one. Hover tooltips, a
+  hidden table per chart, PNG and SVG export.
+- Chart palette re-stepped and validated (`--chart-*`, both themes); the
+  Detailed layers are validated ordinal ramps.
+- Exports carry the **placeholder mark** in their footer line.
+- Verified: typecheck, 233 tests, build; `wrangler dev` at 1440 and 390 px,
+  both themes, every export downloaded, no console or CSP errors.
+
+## Findings for the owner (phase 07)
+
+- **The placeholder mark is now in every chart export** (PNG and SVG footer).
+- **The cooling design-day panel is empty** until the Ch. 18 RTF tables
+  arrive; it says so in the chart. Peak cooling's tile shows "—".
+- **Simultaneous load on the example is small** (514 h, 8.5 tons): the HRC
+  curve occupies the first ~6% of the hours axis. The axis stays the full
+  8,760 h so the share of the year reads true.
 
 ## Phase 06 — done
 

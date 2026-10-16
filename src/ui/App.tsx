@@ -12,6 +12,7 @@ import { DEFAULT_UNITS } from '../model/units';
 import type { UnitSystem } from '../model/units';
 import { fieldLabel, InputRail } from './InputRail';
 import { LearnPanel } from './LearnPanel';
+import { Results } from './Results';
 import { Mark } from './Mark';
 import { browserServices } from './services';
 import type { Services } from './services';
@@ -105,9 +106,11 @@ export function App({ services = browserServices }: { services?: Services }) {
               </button>
             ))}
           </div>
-          <div className="tab-panel" role="tabpanel" id="tab-panel" aria-labelledby={`tab-${tab}`}>
+          <div className={tab !== 'learn' && w.run.result ? 'tab-panel tab-panel-results' : 'tab-panel'} role="tabpanel" id="tab-panel" aria-labelledby={`tab-${tab}`}>
             {tab === 'learn' ? (
               <LearnPanel units={units} building={w.run.result && w.run.input ? { input: w.run.input, ...w.run.result } : undefined} />
+            ) : w.run.result ? (
+              <Results tab={tab} w={w} units={units} />
             ) : (
               <p className="empty">{TAB_PENDING}</p>
             )}

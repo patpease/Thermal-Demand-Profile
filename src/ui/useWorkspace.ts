@@ -49,6 +49,8 @@ export interface RunState {
   readonly result: ComputeResult | null;
   /** The input the result was computed from (the rail may have moved on since). */
   readonly input: BuildingInput | null;
+  /** The weather year it ran on. */
+  readonly weather: WeatherYear | null;
   readonly ms: number | null;
   readonly message: string | null;
 }
@@ -98,6 +100,7 @@ export function useWorkspace(services: Services) {
     status: 'idle',
     result: null,
     input: null,
+    weather: null,
     ms: null,
     message: null,
   });
@@ -283,6 +286,7 @@ export function useWorkspace(services: Services) {
         status: 'idle',
         result: null,
         input: null,
+        weather: null,
         ms: null,
         message: null,
       });
@@ -300,13 +304,14 @@ export function useWorkspace(services: Services) {
           epw: mode === 'file' ? (epw?.file.designConditions ?? null) : null,
         })
         .then(
-          ({ result, ms }) => id === latest.current && setRun({ status: 'done', result, input, ms, message: null }),
+          ({ result, ms }) => id === latest.current && setRun({ status: 'done', result, input, weather: year, ms, message: null }),
           (err: unknown) =>
             id === latest.current &&
             setRun({
               status: 'error',
               result: null,
               input: null,
+              weather: null,
               ms: null,
               message: err instanceof Error ? err.message : String(err),
             }),

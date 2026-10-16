@@ -31,6 +31,21 @@
  * tests/tokens.test.ts measures each against --panel. --sim is 4.27:1 on
  * --page, so it is never text there.
  *
+ * `--chart-heat/cool/sim/dhw` are the CHART marks (phase 07), and the tiles'
+ * top rules so a tile and its chart agree. The UI's series pair failed the
+ * dataviz validator as a set: cooling blue and simultaneous green were ΔE 7.4
+ * apart under normal vision (floor 15). Re-stepped by a search over OKLCH and
+ * validated all-pairs (16 Oct 2026): light, against --panel, passes every
+ * check (worst CVD ΔE 10.1, normal 17.9); dark passes with the CVD WARN at
+ * 7.8 (heat ↔ DHW, deutan), legal with secondary encoding — every chart has a
+ * legend and DHW is drawn dashed. Text never wears them.
+ *
+ * `--chart-heat-1…6` and `--chart-cool-1…6` are the Detailed stacks' ordered
+ * layers (envelope, air, solar, internal, between zones, latent): one hue per
+ * side, six lightness steps from OKLCH, validated as ordinal ramps (monotone,
+ * visible steps, faint end ≥ 2:1 on the panel). Step 1 contrasts most with
+ * the surface in each theme, so it is darkest in light and lightest in dark.
+ *
  * `--dhw` is the mockup's ochre, #B07A12, and it is a MARK only: 3.54:1 on the
  * panel. Text takes `--dhw-ink`, #8A5F0E — the mockup's own darker ochre,
  * 5.36:1. Dark needs no split; both are the same.
@@ -61,6 +76,23 @@
   --dhw: #B07A12;
   --dhw-ink: #8A5F0E;
   --placeholder: #CBD3CB;
+
+  --chart-heat: #992E01;
+  --chart-cool: #26679E;
+  --chart-sim: #029E72;
+  --chart-dhw: #B77610;
+  --chart-heat-1: #641B01;
+  --chart-heat-2: #882A05;
+  --chart-heat-3: #A93D18;
+  --chart-heat-4: #C65734;
+  --chart-heat-5: #E3724E;
+  --chart-heat-6: #FE8E6B;
+  --chart-cool-1: #01355B;
+  --chart-cool-2: #084C7F;
+  --chart-cool-3: #1A66A2;
+  --chart-cool-4: #3980BF;
+  --chart-cool-5: #549BDC;
+  --chart-cool-6: #70B7FA;
 
   --mark-tile: #0C2A24;
   --mark-heat: #C8775C;
@@ -95,6 +127,23 @@
     --dhw-ink: #D9A443;
     --placeholder: #4A525A;
 
+    --chart-heat: #C25430;
+    --chart-cool: #3F7FB8;
+    --chart-sim: #029E72;
+    --chart-dhw: #AB9017;
+    --chart-heat-1: #FDC1AE;
+    --chart-heat-2: #FE9D7E;
+    --chart-heat-3: #F17E5A;
+    --chart-heat-4: #D86844;
+    --chart-heat-5: #BF512E;
+    --chart-heat-6: #A73B15;
+    --chart-cool-1: #ADD6FD;
+    --chart-cool-2: #7BBFFF;
+    --chart-cool-3: #60A7E8;
+    --chart-cool-4: #488FCF;
+    --chart-cool-5: #3078B6;
+    --chart-cool-6: #13619D;
+
     --mark-tile: #FBF9F3;
     --mark-heat: #A8462E;
     --mark-cool: #2F6E8A;
@@ -127,6 +176,23 @@
   --dhw: #D9A443;
   --dhw-ink: #D9A443;
   --placeholder: #4A525A;
+
+  --chart-heat: #C25430;
+  --chart-cool: #3F7FB8;
+  --chart-sim: #029E72;
+  --chart-dhw: #AB9017;
+  --chart-heat-1: #FDC1AE;
+  --chart-heat-2: #FE9D7E;
+  --chart-heat-3: #F17E5A;
+  --chart-heat-4: #D86844;
+  --chart-heat-5: #BF512E;
+  --chart-heat-6: #A73B15;
+  --chart-cool-1: #ADD6FD;
+  --chart-cool-2: #7BBFFF;
+  --chart-cool-3: #60A7E8;
+  --chart-cool-4: #488FCF;
+  --chart-cool-5: #3078B6;
+  --chart-cool-6: #13619D;
 
   --mark-tile: #FBF9F3;
   --mark-heat: #A8462E;

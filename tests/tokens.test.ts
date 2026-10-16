@@ -126,7 +126,7 @@ describe('contrast, measured rather than judged', () => {
 
   it('series marks clear WCAG non-text contrast (3:1) on the panel', () => {
     for (const [name, map] of themes) {
-      for (const series of ['--heat', '--cool', '--sim', '--dhw']) {
+      for (const series of ['--heat', '--cool', '--sim', '--dhw', '--chart-heat', '--chart-cool', '--chart-sim', '--chart-dhw']) {
         expect(contrast(map.get(series)!, map.get('--panel')!), `${name} ${series}`).toBeGreaterThanOrEqual(3);
       }
     }
@@ -157,7 +157,7 @@ describe('heat and cool', () => {
   it('the accent is never a series hue: at least 40 degrees from every one (owner, 15 Oct 2026)', () => {
     for (const [name, map] of themes) {
       const accent = hue(map.get('--accent')!);
-      for (const series of ['--heat', '--cool', '--sim', '--dhw']) {
+      for (const series of ['--heat', '--cool', '--sim', '--dhw', '--chart-heat', '--chart-cool', '--chart-sim', '--chart-dhw']) {
         const d = Math.abs(accent - hue(map.get(series)!));
         expect(Math.min(d, 360 - d), `${name} accent vs ${series}`).toBeGreaterThanOrEqual(40);
       }
