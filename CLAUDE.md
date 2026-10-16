@@ -216,9 +216,11 @@ reaches for a default.
 ## The current weather (phase 05)
 
 - **`buildTypicalYear`** (`packages/weather/src/typicalYear.ts`): ISO
-  15927-4 month selection — FS statistic per primary parameter (dry bulb,
-  GHI, RH) on daily means, ranks summed (ties share a rank), the best three
-  sent to the wind test; ±8 h seam interpolation of dry bulb, dew point,
+  15927-4 month selection — FS = Σ|J/(n+1) − K/(N+1)| (Eqs. 1–2, read from
+  the standard's own preview) per primary parameter (dry bulb, GHI, RH) on
+  daily means, ranks summed (ties share a rank), the best three sent to the
+  monthly-mean wind test (the rank and wind steps as Libralato et al. 2019
+  and Kalamees and Kurnitski 2006 describe them); ±8 h seam interpolation of dry bulb, dew point,
   pressure and wind, RH recomputed, irradiance never interpolated.
 - The FS distance and seam ramp are ported from **tmygen** (Salehi, MIT),
   which ranks by a WEIGHTED FS sum (Salehi's research method, no weights
@@ -306,6 +308,11 @@ Found here:
 - **A fine grid search for τb/τd took 8 s a month.** Coarse-to-fine (three
   passes) gives the same answer in milliseconds. On Boston 2024 ERA5 the fit
   lands within 0.03 (τb) and 0.09 (τd) of the published DDY's July and August.
+- **Three FS formulations circulate; only one is the standard's.** tmygen
+  uses K/N and J/n, statflow (Salehi's alternative, reviewed 16 Oct) uses
+  (K − 0.5)/N; ISO 15927-4 Eqs. 1–2 are K/(N+1) and J/(n+1). statflow's
+  `calculate_HDY` also does not run: it passes the variable list as the
+  statistic, every month raises, and each is skipped.
 - **tmygen interpolates irradiance across a month seam.** The seam is at
   midnight, so ±8 h is 16:00–08:00 and a straight line puts sun on the
   night. Irradiance is left as recorded here.

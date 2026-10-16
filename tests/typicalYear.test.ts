@@ -16,9 +16,12 @@ const variant = (label: string, dt: number, wind = 1): WeatherYear => ({
   windMs: base.windMs.map((v) => v * wind),
 });
 
-describe('Finkelstein–Schafer distance (ported from tmygen)', () => {
-  it('evaluates the two empirical CDFs at the sample’s values — tmygen’s own test case', () => {
-    expect(fsDistance([1, 2], [0, 1, 2, 3])).toBe(0.125);
+describe('Finkelstein–Schafer statistic (ISO 15927-4 Eqs. 1–2)', () => {
+  it('uses J/(n+1) and K/(N+1), summed over the days', () => {
+    // Sample 1, 2 → F = 1/3, 2/3. In the long-term set {0,1,2,3} their ranks
+    // are 2 and 3 → Φ = 2/5, 3/5. FS = |1/3 − 2/5| + |2/3 − 3/5| = 2/15.
+    // (tmygen's K/N form gave 0.125 for the same case.)
+    expect(fsDistance([1, 2], [0, 1, 2, 3])).toBeCloseTo(2 / 15, 12);
   });
 
   it('is zero for a sample identical to its reference, and grows as the sample drifts', () => {

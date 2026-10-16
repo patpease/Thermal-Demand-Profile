@@ -110,13 +110,18 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   ships no weights; its tie-break is the standard deviation of daily wind
   among the top k; and its seam smoothing interpolates irradiance across
   the night. Used here: its FS distance and seam ramp only.
-- **Missing — needs the standard's text to confirm**: the rank-sum, the
-  three primary parameters (dry bulb, global irradiance, RH), the shortlist
-  of three and the monthly-mean-wind test, and the 8 h seam are as the
-  method is widely described, not checked against ISO 15927-4 itself. Also
-  unconfirmed: whether ISO ranks the FS sum or the FS mean (no difference
-  within one month), whether it smooths irradiance (here: no), and whether
-  RH or vapour pressure is the humidity parameter (here: RH).
+- **Confirmed (16 Oct, owner's option 1)**: from the standard's published
+  preview — primary parameters dry bulb, solar radiation and humidity (RH,
+  absolute humidity, vapour pressure or dew point all permitted), wind
+  secondary, at least 10 years, and the CDFs Φ = K/(N+1), F = J/(n+1) (now
+  used; tmygen's K/N replaced). From two papers implementing it (Libralato
+  et al. 2019; Kalamees & Kurnitski 2006) — FS summed over days, a rank per
+  parameter, ranks summed, three lowest to the monthly-mean wind test: as
+  built. statflow reviewed and not adopted (does not run as published).
+- **Still unconfirmed**: the 8 h seam length and which parameters are
+  smoothed (the preview ends before that clause; the papers say only
+  "linear interpolation"). Irradiance stays unsmoothed — interpolating it
+  across a midnight seam would put sun in the night.
 - **Free-plan CPU**: a cold relay request is ~28 ms of CPU, warm ~7 ms,
   against 10 ms. Options: pass Open-Meteo's bytes through untouched and
   parse in the browser (Worker CPU ≈ 0), or Workers Paid. Decide before

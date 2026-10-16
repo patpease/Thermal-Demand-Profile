@@ -18,11 +18,14 @@
  *   4. The twelve months are concatenated; for 8 hours either side of each
  *      junction the values are joined by linear interpolation.
  *
- * The Finkelstein–Schafer distance and the seam ramp are ported from
- * `tmygen` (Shahab Salehi, MIT, github.com/shahabsalehi/Typical-Meteorological-
- * Year-generation, commit a56d7da), which selects by a WEIGHTED sum of FS
- * values instead (Salehi's research method); steps 2–3 here are ISO's rank
- * sum and wind test, not tmygen's. Two departures from tmygen, both fixes:
+ * The seam ramp and the shape of the FS code come from `tmygen` (Shahab
+ * Salehi, MIT, github.com/shahabsalehi/Typical-Meteorological-Year-generation,
+ * commit a56d7da), which selects by a WEIGHTED sum of FS values instead
+ * (Salehi's research method). Here the CDFs are the standard's (Eqs. 1–2,
+ * K/(N+1) and J/(n+1)), and steps 2–3 are its rank sum and wind test as
+ * Libralato et al. (2019) and Kalamees and Kurnitski (2006) describe them.
+ * statflow's `calculate_HDY` was reviewed (16 Oct 2026) and not used: it
+ * does not run as published. Two departures from tmygen, both fixes:
  *
  *   - Irradiance is NOT interpolated across a seam. A month boundary is at
  *     midnight, so ±8 h runs from 16:00 to 08:00: a straight line between the
@@ -44,17 +47,26 @@ export const SEAM_HOURS = 8;
 export const SEAM_SERIES: readonly SeriesName[] = ['dryBulbC', 'dewPointC', 'pressurePa', 'windMs'];
 
 /**
- * Finkelstein–Schafer distance: the mean absolute gap between a sample's
- * empirical CDF and the reference CDF, both evaluated at each sample value
- * (tmygen's `_fs_distance`). ISO writes it as a sum over the days; for one
- * calendar month every candidate has the same number of days, so the ranking
- * is the same.
+ * Finkelstein–Schafer statistic, as ISO 15927-4:2005 §5.3.1 defines it:
+ *
+ *   Φ(p, m, i) = K(i) / (N + 1)   the long-term CDF: K the rank of the value
+ *                                  among the calendar month's daily means in
+ *                                  every year, N how many there are (Eq. 1)
+ *   F(p, y, m, i) = J(i) / (n + 1) the year's own CDF: J its rank within that
+ *                                  month and year, n the days (Eq. 2)
+ *   FS = Σᵢ |F − Φ|               summed over the month's days
+ *
+ * Equations 1 and 2 are read from the standard's own published preview; the
+ * sum is as Libralato et al. (IBPSA BS2019) and Kalamees and Kurnitski (Proc.
+ * Estonian Acad. Sci. Eng., 2006) give it. tmygen (ported in phase 05) used
+ * K/N and J/n and a mean; within one month the ranking rarely differs, but
+ * this is the standard's form. A value tied with others in the long-term set
+ * takes the highest rank among them (the count of values ≤ it).
  */
 export function fsDistance(sample: readonly number[], reference: readonly number[]): number {
   if (sample.length === 0 || reference.length === 0) throw new RangeError('fsDistance: empty input');
   const s = [...sample].sort((a, b) => a - b);
   const r = [...reference].sort((a, b) => a - b);
-  // P(X ≤ x), ties included: the count of values ≤ x.
   const countAtMost = (sorted: number[], x: number) => {
     let lo = 0;
     let hi = sorted.length;
@@ -65,9 +77,11 @@ export function fsDistance(sample: readonly number[], reference: readonly number
     }
     return lo;
   };
+  const n = s.length;
+  const N = r.length;
   let sum = 0;
-  for (const x of s) sum += Math.abs(countAtMost(s, x) / s.length - countAtMost(r, x) / r.length);
-  return sum / s.length;
+  for (let i = 0; i < n; i++) sum += Math.abs((i + 1) / (n + 1) - countAtMost(r, s[i]!) / (N + 1));
+  return sum;
 }
 
 /** Daily means of one series over one month of one year. */
