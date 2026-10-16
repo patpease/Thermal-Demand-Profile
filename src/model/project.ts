@@ -89,6 +89,19 @@ export interface Project {
   readonly dhwSupplyC: number | null;
 }
 
+/** Where the building is. */
+export interface Place {
+  readonly label: string;
+  readonly latitude: number;
+  readonly longitude: number;
+  /** How it was found: the search, typed coordinates, a weather file, the sample. */
+  readonly kind: 'geocoded' | 'coordinates' | 'file' | 'sample';
+  /** A US match's state and county, for the published zone. */
+  readonly county: { readonly state: string; readonly name: string } | null;
+}
+
+export type WeatherMode = 'current' | 'actual' | 'file' | 'sample';
+
 export const MAX_TYPES = 5;
 
 /**
@@ -142,7 +155,7 @@ export function emptyProject(id: BuildingTypeId = 'office-large'): Project {
   };
 }
 
-const EXAMPLE_KEYS: readonly string[] = [
+export const EXAMPLE_KEYS: readonly string[] = [
   'mix.0.latentPerPerson',
   'geometry.gfa',
   'geometry.storeys',

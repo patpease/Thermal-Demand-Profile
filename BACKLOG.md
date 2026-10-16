@@ -14,7 +14,7 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 | 06 | Input rail: all groups, type mix editor, source chips, IP/SI | **Done** — envelope waits on cited defaults |
 | 06c | Envelope defaults by vintage / code basis: U wall, window, roof, ground and SHGC, with the vintage selector on the rail (owner, 16 Oct: a later phase; needs the cited source, proposed PNNL's prototype scorecards) | |
 | 07 | Charts: year + heat map, design, typical, frequency + HRC sizing, monthly; PNG/SVG export | **Done** — the mark in exports is the placeholder |
-| 08 | CSV, share link, phone layout, "copy as API run" | |
+| 08 | CSV, share link, phone layout, "copy as API run" | **Done** |
 | 08b | API and MCP: engine in Worker, service-binding fan-out, keys + Durable Object counter, `/mcp`, CPU-budget CI test, browser = Worker golden test | |
 | 09 | Future weather: morphed EPW path, labelled | |
 | 10 | Validation and launch: EnergyPlus spot checks, custom domain | Blocked on the real mark |
@@ -90,6 +90,30 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   chosen. The golden case (Ch. 18's worked example within 1%) waits for the
   tables.
 - Verified: typecheck, 156 tests, build.
+
+## Phase 08 — done
+
+- `engine/csv.ts`: the 8760 CSV, totals or with every load term; the
+  header's Export menu and the phone bar download it.
+- `io/share.ts`: the share link; opening one restores the building, place,
+  weather choice and units, and says so. A weather file is asked for.
+- `io/apiRun.ts`: "Copy this page as an API run" under the header's API.
+- Phone: summary card, stepped input sheet, sticky Share / Export bar.
+- Bristol city, Virginia: moisture A (owner's correction, in the extractor).
+- Verified: typecheck, 262 tests, build; `wrangler dev` at 1440 and 390 px,
+  both themes: both CSVs downloaded, the share link (525 characters)
+  reopened the same tiles, the API run copied, no console or CSP errors.
+
+## Findings for the owner (phase 08)
+
+- **The placeholder mark** is in the phone header and the share link's page
+  (the same page; no link-preview image is made).
+- **A run is ~200 ms of CPU in Node** (the 8760 plus the design days, mostly
+  the design days' τ fit and RTS). PLAN §8's budget is 8 ms for a run and
+  its CSV on the free plan: the CPU decision is needed before 08b.
+- **Not built yet from phase 07's list**: the frequency chart's BINS (the
+  plan asks for bins + the duration curve; only the curve is drawn), and
+  the year chart's drag-to-zoom and click-a-day.
 
 ## Phase 07 — done
 

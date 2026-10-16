@@ -6,7 +6,7 @@
  * computes a default itself: what a field shows is what `resolveProject`
  * and `resolveType` say, so the chip and the number cannot disagree.
  */
-import { useId, useState } from 'react';
+import { createContext, Fragment, useContext, useId, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import { lastCompleteYear, FIRST_ARCHIVE_YEAR } from '@peasestudio/weather';
@@ -66,9 +66,14 @@ function GroupStatus({ keys, sources, required }: { keys: readonly string[]; sou
   return <span className={missing > 0 ? 'group-status group-status-missing' : 'group-status'}>{text}</span>;
 }
 
+/** In the phone's stepped sheet a group is the whole screen: never collapsed. */
+const Stepped = createContext(false);
+
 function Group(props: { n: number; title: string; status: ReactNode; children: ReactNode; collapsible?: boolean; defaultOpen?: boolean }) {
   const id = useId();
+  const stepped = useContext(Stepped);
   const [open, setOpen] = useState(props.defaultOpen ?? true);
+  const collapsible = props.collapsible && !stepped;
   const heading = (
     <>
       <span className="group-title">
@@ -79,7 +84,7 @@ function Group(props: { n: number; title: string; status: ReactNode; children: R
   );
   return (
     <section className="rail-group" aria-labelledby={id}>
-      {props.collapsible ? (
+      {collapsible ? (
         <h2 className="group-head" id={id}>
           <button type="button" className="group-toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
             {heading}
@@ -90,7 +95,7 @@ function Group(props: { n: number; title: string; status: ReactNode; children: R
           {heading}
         </h2>
       )}
-      {(!props.collapsible || open) && <div className="group-body">{props.children}</div>}
+      {(!collapsible || open) && <div className="group-body">{props.children}</div>}
     </section>
   );
 }
@@ -811,9 +816,44 @@ function WeatherGroup({ w, units }: { w: Workspace; units: UnitSystem }) {
   );
 }
 
-export function InputRail({ w, units }: { w: Workspace; units: UnitSystem }) {
+export const STEPS = [
+  { id: 'location', label: RAIL.steps.location },
+  { id: 'building', label: RAIL.steps.building },
+  { id: 'geometry', label: RAIL.steps.geometry },
+  { id: 'envelope', label: RAIL.steps.envelope },
+  { id: 'gains', label: RAIL.steps.gains },
+  { id: 'weather', label: RAIL.steps.weather },
+] as const;
+
+/** Whether a step has everything it needs: no missing value, the mix adds up, a place and its weather. */
+export function stepDone(w: Workspace, i: number): boolean {
+  const id = STEPS[i]!.id;
+  if (id === 'location') return w.place !== null && w.project.zone !== null;
+  if (id === 'building') return w.resolution.mixProblem === null;
+  if (id === 'weather') return w.weather.status === 'ready';
+  return !groupKeys(id, w.project).some((k) => w.resolution.blocking.includes(k));
+}
+
+function groupAt(i: number, w: Workspace, units: UnitSystem) {
+  switch (STEPS[i]!.id) {
+    case 'location':
+      return <LocationGroup w={w} />;
+    case 'building':
+      return <BuildingGroup w={w} units={units} />;
+    case 'geometry':
+      return <GeometryGroup w={w} units={units} />;
+    case 'envelope':
+      return <EnvelopeGroup w={w} units={units} />;
+    case 'gains':
+      return <GainsGroup w={w} units={units} />;
+    case 'weather':
+      return <WeatherGroup w={w} units={units} />;
+  }
+}
+
+function RailActions({ w }: { w: Workspace }) {
   return (
-    <aside className="rail" aria-label={RAIL.label}>
+    <>
       <div className="rail-actions">
         <button type="button" className="btn" onClick={w.loadExample}>
           {RAIL.example}
@@ -823,12 +863,28 @@ export function InputRail({ w, units }: { w: Workspace; units: UnitSystem }) {
         </button>
       </div>
       {w.project.example.length > 0 && <p className="note">{RAIL.exampleNote}</p>}
-      <LocationGroup w={w} />
-      <BuildingGroup w={w} units={units} />
-      <GeometryGroup w={w} units={units} />
-      <EnvelopeGroup w={w} units={units} />
-      <GainsGroup w={w} units={units} />
-      <WeatherGroup w={w} units={units} />
+    </>
+  );
+}
+
+/** The rail: every group on a desk; one group, `step`, in the phone's sheet. */
+export function InputRail({ w, units, step }: { w: Workspace; units: UnitSystem; step?: number }) {
+  if (step !== undefined) {
+    return (
+      <Stepped.Provider value={true}>
+        <div className="rail rail-stepped">
+          {step === 0 && <RailActions w={w} />}
+          {groupAt(step, w, units)}
+        </div>
+      </Stepped.Provider>
+    );
+  }
+  return (
+    <aside className="rail" aria-label={RAIL.label}>
+      <RailActions w={w} />
+      {STEPS.map((_, i) => (
+        <Fragment key={i}>{groupAt(i, w, units)}</Fragment>
+      ))}
     </aside>
   );
 }

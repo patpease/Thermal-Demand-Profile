@@ -30,7 +30,8 @@ src/climate/        relay.ts: ALL relay judgement. The Worker and the Vite dev
                     server are adapters over it.
 src/charts/         hand-drawn SVG, no chart library (D11).
 src/ui/             App, rail, tiles, tabs, tokens.css, theme, the mark.
-src/io/             share link, CSV export, PNG/SVG export, "copy as API run".
+src/io/             share link, "copy as API run", download. (The CSV formatter
+                    is engine/csv.ts; chart export is charts/exportChart.ts.)
 src/config/         branding.ts, copy.ts (every sentence the tool says).
 src/education/      the Learn tab: methods, citations, scope and limitations.
 src/brand/          the mark, drawn once; `npm run brand:icons` writes favicons.
@@ -402,12 +403,32 @@ Found here:
 - **Rebuilding under a running `wrangler dev`** reloads it mid-build and it
   serves 404 for `/` until restarted. Stop it (by PID), build, start it.
 
-## The phone layout
+## CSV, share link, API run, phone (phase 08)
 
-Under 640px: results first (the tiles sit above the rail from phase 06), 2-column tiles, pill tabs, inputs in a bottom sheet
-(stepped groups, 44px targets, 16px fields), a sticky Share / Export CSV bar,
-`touch-action: pan-y` on scrubbable charts. `docs/design-system.md` has the
-rules.
+- **`engine/csv.ts` is the one CSV formatter** — the Worker will call it in
+  08b and a golden test will hold the bytes equal (rule 13). A function of
+  its arguments only: no clock, no locale. `#` lines name tool, engine,
+  mix, site, weather, units, inputs, design days and annual totals; columns
+  are the plan's, unit in every name; timestamps are each interval's START,
+  local standard time, "MM-DD HH:00" (a typical year has no single year).
+  `f3`/`f1` are the hot-loop formatters, tested equal to `fixed()`. Totals:
+  ~6 ms in Node; with the 24 component columns ~36 ms (browser only).
+- **The share link** (`io/share.ts`) is compact JSON, base64url, in `#s=`:
+  short keys, numbers to six figures, coordinates to 1e-5°, the example's
+  fields as a bitmask over `EXAMPLE_KEYS`. Exact version or null; every
+  field validated; a weather file travels by NAME only and the opener is
+  asked for it. The example's link is 525 characters.
+- **"Copy this page as an API run"** (`io/apiRun.ts`) writes PLAN §8's
+  request body in the units on screen, leaving out what the page has not
+  been given. It is the 08b schema's first draft.
+- **Phone (< 640 px, `usePhone`)**: no rail; a summary card with Inputs
+  opens `InputSheet` — a modal bottom sheet, one group per step (the rail
+  renders one group when given `step`), pills that tick when a step is
+  complete, Back/Next, See results; 44 px targets, 16 px fields. Share and
+  Export sit in a sticky bar, not the header. `touch-action: pan-y` on the
+  charts' hit layers. `docs/design-system.md` has the rules.
+- **The clipboard can refuse**; the text is then shown to copy by hand
+  (`NoticeBar`), never lost.
 
 ## Where the detail lives
 

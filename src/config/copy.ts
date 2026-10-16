@@ -10,9 +10,6 @@ export const HEADER = {
   tagline: 'Hourly heating, cooling and hot water demand for a year.',
   units: 'Units',
   theme: 'Toggle theme',
-  share: 'Share link',
-  api: 'API',
-  exportCsv: 'Export 8760 CSV',
 } as const;
 
 export const FOOTER = {
@@ -92,6 +89,8 @@ export const SOURCE_CHIPS = {
 
 export const RAIL = {
   label: 'Inputs',
+  /** The phone sheet's step names: short, so Back and Next fit one line. */
+  steps: { location: 'Location', building: 'Building', geometry: 'Geometry', envelope: 'Envelope', gains: 'Gains', weather: 'Weather' },
   required: 'required',
   missing: (n: number) => `${n} missing`,
   defaults: (n: number) => (n === 1 ? '1 default' : `${n} defaults`),
@@ -340,4 +339,27 @@ export const SUMMARY = {
   stockNote: (h: string, c: string) => `ComStock/ResStock band across vintages: heating ${h}, cooling ${c} (sensible) · flagged, never applied`,
   verdict: { below: 'below the stock band', inside: 'inside the stock band', above: 'above the stock band', 'no-band': 'no band for this mix and zone' },
   noStock: 'No stock band outside the US zones the stock covers.',
+} as const;
+
+export const ACTIONS = {
+  share: 'Share link',
+  shareCopied: 'Link copied',
+  api: 'API',
+  apiRun: 'Copy this page as an API run',
+  apiCopied: 'API run copied',
+  export: 'Export 8760 CSV',
+  exportShort: 'Export CSV',
+  exportTotals: 'Totals',
+  exportComponents: 'Totals and every load term',
+  copyFallback: 'Copy this text:',
+  close: 'Close',
+  needRun: 'Available once the inputs are complete.',
+  sharedOpened: 'Opened from a share link.',
+  sharedFile: (name: string) => `This link was made with a weather file, ${name}. Drop it on the Weather group to run; files never travel in a link.`,
+  sharedRefused: 'This share link could not be read: it is damaged or from a newer version of the tool.',
+  inputs: 'Inputs',
+  seeResults: 'See results',
+  back: (name: string) => `‹ ${name}`,
+  next: (name: string) => `${name} ›`,
+  step: (n: number, of: number) => `Step ${n} of ${of}`,
 } as const;

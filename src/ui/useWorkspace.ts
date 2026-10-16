@@ -15,26 +15,17 @@ import { fetchTypicalYear, fetchYear } from '../climate/client';
 import { PATHS } from '../climate/relay';
 import type { GeocodePayload } from '../climate/relay';
 import type { ComputeResult } from '../engine/compute';
+import type { SharedState } from '../io/share';
 import { degreeDays, thermalZone, zoneOf, zoneNumber } from '../model/climateZone';
 import type { Moisture } from '../model/climateZone';
 import { lookupCounty } from '../model/countyZone';
 import type { CountyZone } from '../model/countyZone';
 import { emptyProject, EXAMPLE_PROJECT, resolveProject } from '../model/project';
-import type { Project } from '../model/project';
+import type { Place, Project, WeatherMode } from '../model/project';
 import type { BuildingInput } from '../model/types';
 import type { Engine, Services } from './services';
 
-export interface Place {
-  readonly label: string;
-  readonly latitude: number;
-  readonly longitude: number;
-  /** How it was found: the search, typed coordinates, a weather file, the sample. */
-  readonly kind: 'geocoded' | 'coordinates' | 'file' | 'sample';
-  /** A US match's state and county, for the published zone. */
-  readonly county: { readonly state: string; readonly name: string } | null;
-}
-
-export type WeatherMode = 'current' | 'actual' | 'file' | 'sample';
+export type { Place, WeatherMode } from '../model/project';
 
 export interface WeatherState {
   readonly status: 'idle' | 'loading' | 'ready' | 'error';
@@ -336,6 +327,17 @@ export function useWorkspace(services: Services) {
     setMode('sample');
   }, []);
 
+  /** A share link's state, in place of whatever was here. */
+  const applyShared = useCallback((s: SharedState) => {
+    setProject(s.project);
+    setPlace(s.place);
+    setMatches([]);
+    setEpw(null);
+    setDdy(null);
+    if (s.weather.year !== null) setActualYear(s.weather.year);
+    setMode(s.weather.mode);
+  }, []);
+
   const clear = useCallback(() => {
     setProject(emptyProject());
     setPlace(null);
@@ -345,7 +347,16 @@ export function useWorkspace(services: Services) {
     setMode('current');
   }, []);
 
+  const shared = (units: SharedState['units']): SharedState => ({
+    project,
+    place,
+    weather: { mode, year: mode === 'actual' ? actualYear : null, file: mode === 'file' ? (epw?.name ?? null) : null },
+    units,
+  });
+
   return {
+    applyShared,
+    shared,
     project,
     setProject,
     resolution,

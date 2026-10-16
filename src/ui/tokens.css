@@ -76,6 +76,7 @@
   --dhw: #B07A12;
   --dhw-ink: #8A5F0E;
   --placeholder: #CBD3CB;
+  --scrim: rgb(12 42 36 / 0.55);
 
   --chart-heat: #992E01;
   --chart-cool: #26679E;
@@ -126,6 +127,7 @@
     --dhw: #D9A443;
     --dhw-ink: #D9A443;
     --placeholder: #4A525A;
+    --scrim: rgb(0 0 0 / 0.6);
 
     --chart-heat: #C25430;
     --chart-cool: #3F7FB8;
@@ -176,6 +178,7 @@
   --dhw: #D9A443;
   --dhw-ink: #D9A443;
   --placeholder: #4A525A;
+  --scrim: rgb(0 0 0 / 0.6);
 
   --chart-heat: #C25430;
   --chart-cool: #3F7FB8;
