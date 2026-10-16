@@ -400,6 +400,16 @@ Found here:
   `style="…"`, refused by the CSP); IBM Plex as data URIs; one footer line
   with the mark, app, host and month — no scope text (rule 9). Verified in
   Chromium under `wrangler dev`; jsdom cannot.
+- **The year zooms and opens a day** (`data.ts`: `zoomWindow`,
+  `dayDetail`): drag across it for a window of days (clamped to the year,
+  at least two days; at 31 days or fewer it draws every hour, not each
+  day's peak); a press under 6 px is a click and opens that day below
+  (hourly lines, outdoor range, peaks, energy, its own hidden table). The
+  plot's hit layer is a focusable slider: arrows choose a day, Enter opens
+  it, Escape resets. The export draws the window showing and names it.
+- **Frequency bins** (`loadBins`) sit under the duration curve, in the same
+  SVG so they export with it: hours with load by tenth of the curve's own
+  peak; every hour lands in exactly one bin.
 - **Rebuilding under a running `wrangler dev`** reloads it mid-build and it
   serves 404 for `/` until restarted. Stop it (by PID), build, start it.
 

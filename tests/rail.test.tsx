@@ -125,3 +125,41 @@ describe('the results tabs (phase 07)', () => {
     for (const word of ['not a', 'compliance', 'early-stage', 'limitation']) expect(charts).not.toContain(word);
   }, 20_000);
 });
+
+describe('the year chart and the bins (phase 07 follow-up)', () => {
+  const open = async () => {
+    render(<App services={services} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Try an example' }));
+    return screen.findByRole('figure', { name: /The year/ }, { timeout: 10_000 });
+  };
+
+  it('opens a day by keyboard, and closes it', async () => {
+    const year = await open();
+    const plot = within(year).getByRole('slider');
+    plot.focus();
+    for (let k = 0; k < 20; k++) fireEvent.keyDown(plot, { key: 'ArrowRight' });
+    fireEvent.keyDown(plot, { key: 'Enter' });
+    expect(within(year).getByRole('heading', { name: /Jan 21 · / })).toBeTruthy();
+    expect(within(year).getByText(/^Outdoor .* to /)).toBeTruthy();
+    fireEvent.click(within(year).getByRole('button', { name: 'Close the day' }));
+    expect(within(year).queryByRole('heading', { name: /Jan 21/ })).toBeNull();
+  }, 20_000);
+
+  it('zooms to a week from the open day, draws its hours, and resets', async () => {
+    const year = await open();
+    const plot = within(year).getByRole('slider');
+    fireEvent.keyDown(plot, { key: 'Enter' });
+    fireEvent.click(within(year).getByRole('button', { name: 'Zoom to this week' }));
+    expect(year.textContent).toMatch(/Showing Jan 1 – Jan \d+ · Every hour of these days/);
+    fireEvent.click(within(year).getByRole('button', { name: 'Show the whole year' }));
+    expect(year.textContent).not.toMatch(/Showing/);
+  }, 20_000);
+
+  it('bins the hours with load under the duration curve, and tables them', async () => {
+    await open();
+    const freq = screen.getByRole('figure', { name: /Load frequency/ });
+    expect(freq.textContent).toContain('Hours by share of peak');
+    const rows = [...freq.querySelectorAll('table tbody tr')].map((r) => r.textContent ?? '');
+    expect(rows.filter((r) => r.includes('% of peak'))).toHaveLength(10);
+  }, 20_000);
+});

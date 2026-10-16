@@ -944,11 +944,45 @@ button, input, select {
 .chart-svg .dot { stroke: var(--panel); stroke-width: 2; }
 .chart-svg .hit { fill: transparent; cursor: crosshair; touch-action: pan-y; }
 .chart-svg .tick { fill: var(--muted); font-size: 11px; }
+/* The year's selection: a drag is the accent (selection, rule 10), the open day an ink outline. */
+.chart-svg .zoom-band { fill: var(--accent-wash); fill-opacity: 0.6; stroke: var(--accent); stroke-width: 1; }
+.chart-svg .day-mark { fill: none; stroke: var(--ink); stroke-width: 1; }
+.chart-svg .hit:focus { outline: none; }
+.chart-svg .hit:focus-visible { stroke: var(--accent); stroke-width: 2; }
 .chart-svg .panel-title,
 .chart-svg .mini-title { fill: var(--body); font-size: 11px; letter-spacing: 0.04em; }
 .chart-svg .mini-frame { fill: none; stroke: var(--border); stroke-width: 1; }
 .chart-svg .placeholder-box { fill: var(--page); stroke: var(--border-strong); stroke-width: 1; }
 .chart-svg .placeholder-text { fill: var(--body); font-size: 12px; }
+
+.day-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--page);
+}
+
+.day-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.day-svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+.day-svg .tick { fill: var(--muted); font-size: 11px; }
+.day-svg .grid { stroke: var(--grid); stroke-width: 1; }
+.day-svg .axis { stroke: var(--border-strong); stroke-width: 1; }
+.day-svg .line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.day-svg .dash { stroke-dasharray: 4 3; }
 
 .hrc {
   display: flex;

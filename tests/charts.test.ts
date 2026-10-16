@@ -123,3 +123,33 @@ describe('chart exports', () => {
     for (const word of ['not a', 'compliance', 'early-stage', 'limitation']) expect(svg.toLowerCase()).not.toContain(word);
   });
 });
+
+describe('frequency bins and the zoomed year (phase 07 follow-up)', () => {
+  it('counts every hour with load in exactly one bin of its share of the peak', async () => {
+    const { loadBins } = await import('../src/charts/data');
+    for (const s of [p.heating, p.coolingTotal, p.simultaneous]) {
+      const { peak, bins } = loadBins(s);
+      expect(bins).toHaveLength(10);
+      expect(bins.reduce((a, b) => a + b.hours, 0)).toBe(Array.from(s).filter((v) => v > 1).length);
+      expect(peak).toBeCloseTo(Math.max(...s), 9);
+      // The peak hour itself sits in the last bin, never past it.
+      expect(bins[9]!.hours).toBeGreaterThan(0);
+    }
+    expect(loadBins(new Float64Array(24)).bins.every((b) => b.hours === 0)).toBe(true);
+  });
+
+  it('widens a click-sized drag to two days and keeps a window inside the year', async () => {
+    const { zoomWindow } = await import('../src/charts/data');
+    expect(zoomWindow(40.2, 40.6)).toEqual({ from: 40, to: 42 });
+    expect(zoomWindow(100, 30)).toEqual({ from: 30, to: 100 });
+    expect(zoomWindow(-5, 0.5)).toEqual({ from: 0, to: 2 });
+    expect(zoomWindow(364.6, 364.9)).toEqual({ from: 363, to: 365 });
+  });
+
+  it('a day’s detail is the profile’s own hours, and its energy their sum', async () => {
+    const { dayDetail } = await import('../src/charts/data');
+    const d = dayDetail(p, 20);
+    expect(d.heating).toEqual(Array.from(p.heating.slice(480, 504)));
+    expect(d.energy.dhw).toBeCloseTo(sum(p.dhw.slice(480, 504)), 6);
+  });
+});

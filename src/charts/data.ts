@@ -175,3 +175,81 @@ export function dayLabel(day: number): string {
   while (MONTH_START_DAY[m]! > day) m--;
   return `${MONTH_LABELS[m]} ${day - MONTH_START_DAY[m]! + 1}`;
 }
+
+// ------------------------------------------------------------------ bins
+
+export interface LoadBin {
+  /** Share of the series' own peak, 0–1: the bin is [from, to), the last one closed. */
+  readonly from: number;
+  readonly to: number;
+  /** Hours with load whose value falls in the bin. */
+  readonly hours: number;
+}
+
+/**
+ * The frequency bins (PLAN §7: "bins + duration curve"): the hours with load
+ * counted by their share of the series' peak, in `n` equal bins. Every hour
+ * with load lands in exactly one bin, so the bins sum to the hours with load.
+ */
+export function loadBins(series: ArrayLike<number>, n = 10, floor = 1): { peak: number; bins: LoadBin[] } {
+  let peak = 0;
+  for (let i = 0; i < series.length; i++) if (series[i]! > peak) peak = series[i]!;
+  const counts = new Array<number>(n).fill(0);
+  if (peak > floor) {
+    for (let i = 0; i < series.length; i++) {
+      const v = series[i]!;
+      if (v > floor) counts[Math.min(n - 1, Math.floor((v / peak) * n))]!++;
+    }
+  }
+  return { peak, bins: counts.map((hours, k) => ({ from: k / n, to: (k + 1) / n, hours })) };
+}
+
+// ------------------------------------------------------- the year, zoomed
+
+/** A window of whole days, [from, to). The full year is { from: 0, to: 365 }. */
+export interface DayWindow {
+  readonly from: number;
+  readonly to: number;
+}
+
+export const FULL_YEAR: DayWindow = { from: 0, to: 365 };
+/** At or under this many days the year chart draws every hour, not each day's peak. */
+export const HOURLY_BELOW_DAYS = 31;
+/** The narrowest zoom: two days. */
+export const MIN_WINDOW_DAYS = 2;
+
+/** A dragged span of days, widened to the minimum and kept inside the year. */
+export function zoomWindow(a: number, b: number): DayWindow {
+  const clamp = (v: number) => Math.max(0, Math.min(365, v));
+  let from = Math.floor(clamp(Math.min(a, b)));
+  let to = Math.ceil(clamp(Math.max(a, b)));
+  if (to - from < MIN_WINDOW_DAYS) {
+    const mid = (from + to) / 2;
+    from = Math.round(mid - MIN_WINDOW_DAYS / 2);
+    to = from + MIN_WINDOW_DAYS;
+  }
+  if (from < 0) ((to -= from), (from = 0));
+  if (to > 365) ((from -= to - 365), (to = 365));
+  return { from: Math.max(0, from), to: Math.min(365, to) };
+}
+
+/** One day, hour by hour, W: what the day panel draws. */
+export interface DayDetail {
+  readonly day: number;
+  readonly heating: readonly number[];
+  readonly cooling: readonly number[];
+  readonly simultaneous: readonly number[];
+  readonly dhw: readonly number[];
+  /** Wh over the day. */
+  readonly energy: { readonly heating: number; readonly cooling: number; readonly dhw: number; readonly simultaneous: number };
+}
+
+export function dayDetail(p: Profile, day: number): DayDetail {
+  const slice = (s: ArrayLike<number>) => Array.from({ length: 24 }, (_, h) => s[day * 24 + h]!);
+  const heating = slice(p.heating);
+  const cooling = slice(p.coolingTotal);
+  const simultaneous = slice(p.simultaneous);
+  const dhw = slice(p.dhw);
+  const sum = (a: readonly number[]) => a.reduce((x, y) => x + y, 0);
+  return { day, heating, cooling, simultaneous, dhw, energy: { heating: sum(heating), cooling: sum(cooling), dhw: sum(dhw), simultaneous: sum(simultaneous) } };
+}

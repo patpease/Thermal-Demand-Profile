@@ -23,7 +23,7 @@ export function Results({ tab, w, units }: { tab: Exclude<TabId, 'learn'>; w: Wo
   const mix = w.project.mix.map((m) => `${buildingType(m.id).label} ${Math.round(m.pct)}%`).join(' / ');
   const subtitle = CHARTS.exportSubtitle(w.project.example.length > 0, mix, w.place?.label.split(',').slice(0, 2).join(',') ?? weather.site.label, weather.label);
   const coolingDesign = r.design.cooling !== null;
-  const year = <YearChart profile={r.profile} units={units} exportSubtitle={subtitle} />;
+  const year = <YearChart profile={r.profile} units={units} firstWeekday={weather.firstWeekday} dryBulbC={weather.dryBulbC} exportSubtitle={subtitle} />;
   const design = <DesignDayChart design={r.design} profile={r.profile} units={units} exportSubtitle={subtitle} />;
   const frequency = <FrequencyChart profile={r.profile} units={units} exportSubtitle={subtitle} />;
   const typical = <TypicalDays profile={r.profile} firstWeekday={weather.firstWeekday} units={units} exportSubtitle={subtitle} />;

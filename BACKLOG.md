@@ -111,9 +111,9 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 - **A run is ~200 ms of CPU in Node** (the 8760 plus the design days, mostly
   the design days' τ fit and RTS). PLAN §8's budget is 8 ms for a run and
   its CSV on the free plan: the CPU decision is needed before 08b.
-- **Not built yet from phase 07's list**: the frequency chart's BINS (the
-  plan asks for bins + the duration curve; only the curve is drawn), and
-  the year chart's drag-to-zoom and click-a-day.
+- **Phase 07's two missing items — done (owner, 16 Oct)**: the frequency
+  chart's bins under the duration curve, and the year chart's drag-to-zoom
+  (hourly at a month or less) and click-a-day panel, with a keyboard path.
 
 ## Phase 07 — done
 

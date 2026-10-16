@@ -13,8 +13,8 @@ import { hrcAt, suggestHrc } from '../engine/hrc';
 import type { Profile } from '../engine/run';
 import { LABELS, toDisplay, withUnit } from '../model/units';
 import type { Quantity, UnitSystem } from '../model/units';
-import { bandPath, ChartCard, linePath, useTooltip } from './ChartCard';
-import { niceTicks, sampledCurve } from './data';
+import { bandPath, ChartCard, columnPath, linePath, useTooltip } from './ChartCard';
+import { loadBins, niceTicks, sampledCurve } from './data';
 import { Segmented } from './DesignDayChart';
 import { COMPACT_BELOW } from './useWidth';
 
@@ -32,6 +32,7 @@ export function FrequencyChart({ profile, units, exportSubtitle }: { profile: Pr
   const [curve, setCurve] = useState<Curve>('simultaneous');
   const series = curve === 'heating' ? profile.heating : curve === 'cooling' ? profile.coolingTotal : profile.simultaneous;
   const sampled = useMemo(() => sampledCurve(series, 600), [series]);
+  const bins = useMemo(() => loadBins(series), [series]);
   const suggested = useMemo(() => suggestHrc(profile.simultaneous), [profile]);
   const simPeak = useMemo(() => Math.max(0, ...profile.simultaneous), [profile]);
   const [capacity, setCapacity] = useState<number | null>(null);
@@ -49,6 +50,12 @@ export function FrequencyChart({ profile, units, exportSubtitle }: { profile: Pr
     return [`${k * 10}%`, `${i.toLocaleString('en-US')} ${C.hours}`, withUnit(q, v.value, units)];
   });
 
+  const pct = (v: number) => Math.round(v * 100);
+  const binRows = bins.bins.map((b) => [
+    C.binRange(pct(b.from), pct(b.to)),
+    `${b.hours.toLocaleString('en-US')} ${C.hours}`,
+    C.binLoads(withUnit(q, b.from * bins.peak, units), withUnit(q, b.to * bins.peak, units)),
+  ]);
   const empty = curve === 'simultaneous' && !suggested;
   return (
     <ChartCard
@@ -57,7 +64,7 @@ export function FrequencyChart({ profile, units, exportSubtitle }: { profile: Pr
       subtitle={C.frequencySubtitle[curve]}
       exportSubtitle={exportSubtitle}
       controls={<Segmented label={C.frequencySide} value={curve} options={OPTIONS} onChange={setCurve} />}
-      table={{ caption: C.frequencyTable, head: ['', C.hour, LABELS[units][q]], rows: sampled.hours ? deciles : [] }}
+      table={{ caption: C.frequencyTable, head: ['', C.hour, LABELS[units][q]], rows: sampled.hours ? [...deciles, ...binRows] : [] }}
       below={
         curve === 'simultaneous' && suggested && point ? (
           <div className="hrc">
@@ -119,7 +126,14 @@ export function FrequencyChart({ profile, units, exportSubtitle }: { profile: Pr
         const plotW = width - AXIS - 8;
         const ph = compact ? 180 : 220;
         const y0 = 30;
-        const height = y0 + ph + 30;
+        const binsTitle = y0 + ph + 48;
+        const binsTop = binsTitle + 28;
+        const bh = compact ? 90 : 110;
+        const height = binsTop + bh + 44;
+        const binTicks = niceTicks(Math.max(1, ...bins.bins.map((b) => b.hours)), 2);
+        const binTop = binTicks[binTicks.length - 1]!;
+        const slot = plotW / bins.bins.length;
+        const barW = Math.min(24, slot - 6);
         const x = (hour: number) => AXIS + (hour / HOURS_PER_YEAR) * plotW;
         const y = (w: number) => y0 + ph - (toDisplay(q, Math.max(0, w), units) / top) * ph;
         const xs = sampled.values.map((p) => x(p.hour));
@@ -188,6 +202,55 @@ export function FrequencyChart({ profile, units, exportSubtitle }: { profile: Pr
                 ),
               )}
               <rect className="hit" x={AXIS} y={y0} width={plotW} height={ph} onPointerMove={onMove} onPointerLeave={hide} />
+              <text className="panel-title" x={0} y={binsTitle}>
+                {C.binsTitle}
+              </text>
+              {binTicks.map((t) => (
+                <g key={`b${t}`}>
+                  <line className="grid" x1={AXIS} x2={width - 8} y1={binsTop + bh - (t / binTop) * bh} y2={binsTop + bh - (t / binTop) * bh} />
+                  <text className="tick" x={AXIS - 6} y={binsTop + bh - (t / binTop) * bh + 4} textAnchor="end">
+                    {t.toLocaleString('en-US')}
+                  </text>
+                </g>
+              ))}
+              {bins.bins.map((b, k) => (
+                <g key={k}>
+                  <path className={`fill-${role}`} d={columnPath(AXIS + k * slot + (slot - barW) / 2, binsTop + bh, barW, (b.hours / binTop) * bh)} />
+                  <rect
+                    className="hit"
+                    x={AXIS + k * slot}
+                    y={binsTop}
+                    width={slot}
+                    height={bh}
+                    onPointerMove={(e) => {
+                      const svg = e.currentTarget.ownerSVGElement!.getBoundingClientRect();
+                      show({
+                        x: e.clientX - svg.left,
+                        y: e.clientY - svg.top,
+                        flip: e.clientX - svg.left > width / 2,
+                        title: C.binRange(pct(b.from), pct(b.to)),
+                        lines: [
+                          {
+                            value: `${b.hours.toLocaleString('en-US')} ${C.hours}`,
+                            label: C.binLoads(withUnit(q, b.from * bins.peak, units), withUnit(q, b.to * bins.peak, units)),
+                            role,
+                          },
+                        ],
+                      });
+                    }}
+                    onPointerLeave={hide}
+                  />
+                </g>
+              ))}
+              <line className="axis" x1={AXIS} x2={width - 8} y1={binsTop + bh} y2={binsTop + bh} />
+              {[0, 50, 100].map((v) => (
+                <text key={v} className="tick" x={AXIS + (v / 100) * plotW} y={binsTop + bh + 16} textAnchor={v === 0 ? 'start' : v === 100 ? 'end' : 'middle'}>
+                  {`${v}%`}
+                </text>
+              ))}
+              <text className="tick" x={AXIS + plotW / 2} y={binsTop + bh + 32} textAnchor="middle">
+                {C.binsAxis}
+              </text>
             </svg>
             {tip}
           </div>
