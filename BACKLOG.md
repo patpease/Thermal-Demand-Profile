@@ -16,7 +16,7 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 | 07 | Charts: year + heat map, design, typical, frequency + HRC sizing, monthly; PNG/SVG export | **Done** — the mark in exports is the placeholder |
 | 08 | CSV, share link, phone layout, "copy as API run" | **Done** |
 | 08b | API and MCP: engine in Worker, service-binding fan-out, keys + Durable Object counter, `/mcp`, CPU-budget CI test, browser = Worker golden test | **Done** — free-plan CPU knowingly over (owner) |
-| 09 | Future weather: morphed EPW path, labelled | |
+| 09 | Future weather: morphed EPW path, labelled | **Moved to v2** (owner, 16 Oct 2026) — a dropped EPW, future or not, already runs; v2 adds the scenario and horizon labels |
 | 10 | Validation and launch: EnergyPlus spot checks, custom domain | Blocked on the real mark |
 
 ## Phase 00 — done
@@ -364,6 +364,9 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 
 ## Deferred (not v1, PLAN §12)
 
-Process loads (v2) · built-in future-weather morph · per-type result columns ·
+Process loads (v2) · **future weather, phase 09** (owner, 16 Oct 2026: v2):
+the morphed-EPW path labelled with scenario and horizon (a dropped EPW
+already runs, labelled by its own header) · built-in future-weather morph ·
+per-type result columns ·
 paid plan / batch cap 50 · R2-stored result links · commercial Open-Meteo
 licence.
