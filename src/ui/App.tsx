@@ -1,23 +1,46 @@
 /**
- * The shell: header, the results tabs, footer. Laid out after
- * docs/mockups/png/desktop-workbench.png. The input rail (phase 06) and the
- * charts (phase 07) fill the workbench; Learn is live from phase 04.
+ * The shell: header, the input rail, the headline tiles and the results
+ * tabs, footer. Laid out after docs/mockups/png/desktop-workbench.png. The
+ * charts (phase 07) fill the tabs; Learn is live from phase 04.
  */
 import { useState } from 'react';
 
 import { BRAND } from '../config/branding';
-import { FOOTER, HEADER, TAB_PENDING, TABS } from '../config/copy';
+import { FOOTER, HEADER, RAIL, TAB_PENDING, TABS, TILES } from '../config/copy';
 import type { TabId } from '../config/copy';
 import { DEFAULT_UNITS } from '../model/units';
 import type { UnitSystem } from '../model/units';
+import { fieldLabel, InputRail } from './InputRail';
 import { LearnPanel } from './LearnPanel';
 import { Mark } from './Mark';
+import { browserServices } from './services';
+import type { Services } from './services';
 import { ThemeIcon } from './ThemeIcon';
+import { Tiles } from './Tiles';
 import { useTheme } from './theme';
+import { useWorkspace } from './useWorkspace';
+import type { Workspace } from './useWorkspace';
 
 const TAB_ORDER: readonly TabId[] = ['overview', 'year', 'design', 'typical', 'frequency', 'monthly', 'table', 'learn'];
 
-export function App() {
+/** What the results say while there is nothing to show yet. */
+function RunStatus({ w }: { w: Workspace }) {
+  const { run, resolution, project, weather } = w;
+  if (run.status === 'error') return <p className="run-status">{TILES.failed(run.message ?? '')}</p>;
+  if (run.status === 'running' && !run.result) return <p className="run-status">{TILES.running}</p>;
+  if (run.status === 'done') return null;
+  const needed = resolution.blocking.map((k) => fieldLabel(k, project));
+  return (
+    <p className="run-status">
+      {TILES.waiting}
+      {needed.length > 0 && ` ${TILES.missingList(needed.join(', '))}`}
+      {weather.status !== 'ready' && weather.status !== 'loading' && ` ${RAIL.needLocation}`}
+    </p>
+  );
+}
+
+export function App({ services = browserServices }: { services?: Services }) {
+  const w = useWorkspace(services);
   // Default display is IP (PLAN D5). Canonical SI underneath, always.
   const [units, setUnits] = useState<UnitSystem>(DEFAULT_UNITS);
   const [tab, setTab] = useState<TabId>('overview');
@@ -60,27 +83,37 @@ export function App() {
         </div>
       </header>
 
-      <main className="workbench">
-        <div className="tabs" role="tablist" aria-label={TABS.label}>
-          {TAB_ORDER.map((id) => (
-            <button
-              key={id}
-              type="button"
-              role="tab"
-              id={`tab-${id}`}
-              aria-selected={tab === id}
-              aria-controls="tab-panel"
-              className="tab"
-              onClick={() => setTab(id)}
-            >
-              {TABS[id]}
-            </button>
-          ))}
-        </div>
-        <div className="tab-panel" role="tabpanel" id="tab-panel" aria-labelledby={`tab-${tab}`}>
-          {tab === 'learn' ? <LearnPanel units={units} /> : <p className="empty">{TAB_PENDING}</p>}
-        </div>
-      </main>
+      <div className="workbench">
+        <InputRail w={w} units={units} />
+        <main className="results">
+          {w.run.result ? <Tiles m={w.run.result.metrics} coolingDesign={w.run.result.design.cooling !== null} units={units} /> : null}
+          <RunStatus w={w} />
+          {w.run.result && w.run.ms !== null && w.weather.year && <p className="run-meta">{TILES.ranOn(w.weather.year.label, w.run.ms.toFixed(0))}</p>}
+          <div className="tabs" role="tablist" aria-label={TABS.label}>
+            {TAB_ORDER.map((id) => (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                id={`tab-${id}`}
+                aria-selected={tab === id}
+                aria-controls="tab-panel"
+                className="tab"
+                onClick={() => setTab(id)}
+              >
+                {TABS[id]}
+              </button>
+            ))}
+          </div>
+          <div className="tab-panel" role="tabpanel" id="tab-panel" aria-labelledby={`tab-${tab}`}>
+            {tab === 'learn' ? (
+              <LearnPanel units={units} building={w.run.result && w.run.input ? { input: w.run.input, ...w.run.result } : undefined} />
+            ) : (
+              <p className="empty">{TAB_PENDING}</p>
+            )}
+          </div>
+        </main>
+      </div>
 
       <footer className="app-footer">
         <a

@@ -11,7 +11,7 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 | 03 | RTS design days: clear sky, CTS, RTF, ASHRAE heating, latent; golden case = Fundamentals Ch. 18 RTS example | **Built — cooling awaits the Ch. 18 tables and its golden case** |
 | 04 | Design and typical days, Simple/Detailed, metrics, Learn tab with scope and limitations | |
 | 05 | Current-weather TMY: 10-year composite, edge-cached | **Done** — method gaps listed below |
-| 06 | Input rail: all groups, type mix editor, source chips, IP/SI | |
+| 06 | Input rail: all groups, type mix editor, source chips, IP/SI | **Done** — envelope waits on cited defaults |
 | 07 | Charts: year + heat map, design, typical, frequency + HRC sizing, monthly; PNG/SVG export | |
 | 08 | CSV, share link, phone layout, "copy as API run" | |
 | 08b | API and MCP: engine in Worker, service-binding fan-out, keys + Durable Object counter, `/mcp`, CPU-budget CI test, browser = Worker golden test | |
@@ -89,6 +89,48 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   chosen. The golden case (Ch. 18's worked example within 1%) waits for the
   tables.
 - Verified: typecheck, 156 tests, build.
+
+## Phase 06 — done
+
+- `model/project.ts`: the rail's `Project` (SI, nulls for anything not
+  given) and `resolveProject` → a `BuildingInput` or the blocking list, with
+  a source per field. `EXAMPLE_PROJECT` resolves to exactly the Boston
+  office fixture (tested). An edited field drops its "example" chip.
+- `model/climateZone.ts`: HDD18/CDD10 → the ASHRAE 169 thermal number; the
+  moisture letter is the user's (no precipitation in any weather year).
+- `engine/compute.ts` (run + design days + metrics) in a Web Worker
+  (`engine/worker.ts`), 250 ms debounce, stale answers dropped.
+- Rail: location (search, match, alternatives, lat/lon), type mix (1–5,
+  sum 100, no repeats), geometry with the envelope breakdown, envelope and
+  air (U or R, SHGC, F-factor, colours, mass, assemblies, airtightness,
+  heat recovery), gains/DHW/setpoints per type with reset, weather
+  (current, actual year, EPW/DDY drop). Eight headline tiles.
+- "Try an example" runs on the bundled Boston 2024 year
+  (`public/sample/`), with no network call.
+- Units: `power`, `powerDensity` (W/ft²), `linearConductance`, `rValue`.
+- Verified: typecheck, 215 tests, build; `wrangler dev` at 1440 and 390 px,
+  both themes, no console or CSP errors. A worker run of the example takes
+  156–233 ms (8760 plus design days, dev build of wrangler's runtime).
+
+## Findings for the owner (phase 06)
+
+- **A derived zone can miss the published one.** Boston 2024 has 2,930
+  HDD18, which is zone 4; Boston is 5A by county. A single warm year (or a
+  warming typical year) moves the zone, and the DHW default and stock band
+  with it. The zone is prefilled as "derived — check it" and can be chosen.
+  A county → zone table (ASHRAE 169 Annex) would settle US sites.
+- **Zone thresholds 4–8 and 1/2 are this tool's reading** of ASHRAE 169's
+  thermal criteria (HDD18 3000/4000/5000/7000; CDD10 5000/3500); only the
+  zone 3 row was checked against the table. Please confirm.
+- **Tool's choices now shown as such**: mass Medium, airtightness Typical,
+  no heat recovery, dark surfaces, DHW supply 60 °C (it shapes the daily
+  mains scaling only; the annual is the stock's).
+- **Floor-to-floor and storeys have no default** (PLAN §4 says "largest
+  type in mix"; no cited value per type). Required for now.
+- **Vintage / code basis** is not on the rail: it has nothing to select
+  until envelope defaults by vintage exist.
+- **WWR per orientation** is in the engine but the rail takes one overall
+  value.
 
 ## Phase 05 — done
 

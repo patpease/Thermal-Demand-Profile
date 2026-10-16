@@ -1,0 +1,456 @@
+/**
+ * What the input rail holds, and how it becomes a `BuildingInput` (phase 06).
+ *
+ * A `Project` is canonical SI with every value the user has not given held
+ * as null. `resolveProject` fills what has a source — the type's cited gains,
+ * the stock's DHW, the archetype's control, the square plan — and lists the
+ * rest. A value is either sourced, the user's, or MISSING (rule 8): never a
+ * plausible number. Blocking gaps (floor area, U-values …) hold the run;
+ * non-blocking ones (latent per person) enter as 0 and are shown missing, as
+ * `typeDefaults` already does.
+ *
+ * Every field's source is reported under a stable key so the rail can put a
+ * chip beside it, and an edited value drops its chip: a typed-over default is
+ * no longer the standard's number (Heat Balance Studio's editGains rule).
+ *
+ * No React: the share link (phase 08) and the API (08b) resolve the same way.
+ */
+import type { RoofConstructionId, WallConstructionId } from './constructions.ts';
+import { CONSTRUCTION_BY_MASS, HEAT_RECOVERY, LEAKAGE_GRADES, leakage75, typeDefaults } from './defaults.ts';
+import type { BuildingInput, BuildingTypeId, MassClass, SurfaceColour, TypeParams } from './types.ts';
+import type { ClimateZone } from './zones.ts';
+
+export type LeakageGrade = keyof typeof LEAKAGE_GRADES;
+export type HeatRecoveryKind = keyof typeof HEAT_RECOVERY;
+
+/** Per-type values the user typed over a default. Canonical SI. */
+export interface TypeOverrides {
+  readonly areaPerPerson?: number;
+  readonly sensiblePerPerson?: number;
+  readonly latentPerPerson?: number;
+  readonly lighting?: number;
+  readonly equipment?: number;
+  readonly dhwKWhPerM2?: number;
+  readonly heatOccupied?: number;
+  readonly coolOccupied?: number;
+  readonly heatSetback?: number;
+  readonly coolSetback?: number;
+}
+export type OverrideKey = keyof TypeOverrides;
+
+export interface MixEntry {
+  readonly id: BuildingTypeId;
+  /** % of gross floor area, 0–100. */
+  readonly pct: number;
+  readonly overrides: TypeOverrides;
+}
+
+export interface Project {
+  /**
+   * Field keys still holding the example's value, so their chips say so.
+   * Editing a field takes its key out: the badge never outlives the number.
+   */
+  readonly example: readonly string[];
+  readonly zone: ClimateZone | null;
+  readonly zoneBasis: 'derived' | 'chosen' | 'example' | null;
+  readonly mix: readonly MixEntry[];
+  readonly geometry: {
+    readonly gfa: number | null;
+    readonly storeys: number | null;
+    readonly floorToFloor: number | null;
+    readonly wwr: number | null;
+    /** Null: the square plan's. */
+    readonly formFactor: number | null;
+  };
+  readonly envelope: {
+    readonly uWall: number | null;
+    readonly uWindow: number | null;
+    readonly uRoof: number | null;
+    readonly uGround: number | null;
+    readonly shgc: number | null;
+    readonly slabEdgeF: number | null;
+    readonly wallColour: SurfaceColour;
+    readonly roofColour: SurfaceColour;
+    /** Null: by mass class (CONSTRUCTION_BY_MASS). */
+    readonly wallConstruction: WallConstructionId | null;
+    readonly roofConstruction: RoofConstructionId | null;
+  };
+  readonly airtightness: LeakageGrade;
+  readonly heatRecovery: HeatRecoveryKind;
+  readonly mass: MassClass;
+  /** °C. Null: the tool's 60 °C. */
+  readonly dhwSupplyC: number | null;
+}
+
+export const MAX_TYPES = 5;
+
+/**
+ * Values the tool chooses where no source sets one. Each is shown with the
+ * "tool's choice" chip and listed on BACKLOG for the owner.
+ */
+export const TOOL_CHOICES = {
+  mass: 'medium' as MassClass,
+  airtightness: 'typical' as LeakageGrade,
+  heatRecovery: 'none' as HeatRecoveryKind,
+  /** Shapes the daily mains scaling only; the annual DHW is the stock's. */
+  dhwSupplyC: 60,
+  colour: 'dark' as SurfaceColour,
+} as const;
+
+/** PLAN §5: 50% RH held indoors in cooling. */
+export const INDOOR_RH = 50;
+/** Owner, 15 October 2026: outdoor air delivered at 55 °F. */
+export const SUPPLY_AIR_C = ((55 - 32) * 5) / 9;
+
+export function emptyProject(id: BuildingTypeId = 'office-large'): Project {
+  return {
+    example: [],
+    zone: null,
+    zoneBasis: null,
+    mix: [{ id, pct: 100, overrides: {} }],
+    geometry: {
+      gfa: null,
+      storeys: null,
+      floorToFloor: null,
+      wwr: null,
+      formFactor: null,
+    },
+    envelope: {
+      uWall: null,
+      uWindow: null,
+      uRoof: null,
+      uGround: null,
+      shgc: null,
+      slabEdgeF: null,
+      wallColour: TOOL_CHOICES.colour,
+      roofColour: TOOL_CHOICES.colour,
+      wallConstruction: null,
+      roofConstruction: null,
+    },
+    airtightness: TOOL_CHOICES.airtightness,
+    heatRecovery: TOOL_CHOICES.heatRecovery,
+    mass: TOOL_CHOICES.mass,
+    dhwSupplyC: null,
+  };
+}
+
+const EXAMPLE_KEYS: readonly string[] = [
+  'zone',
+  'mix.0.latentPerPerson',
+  'geometry.gfa',
+  'geometry.storeys',
+  'geometry.floorToFloor',
+  'geometry.wwr',
+  'geometry.formFactor',
+  'envelope.uWall',
+  'envelope.uWindow',
+  'envelope.uRoof',
+  'envelope.uGround',
+  'envelope.shgc',
+  'envelope.wallColour',
+  'envelope.roofColour',
+  'envelope.wallConstruction',
+  'envelope.roofConstruction',
+  'airtightness',
+  'heatRecovery',
+  'mass',
+  'dhwSupplyC',
+];
+
+/** A project with one field changed by the user: that field is no longer the example's. */
+export function edited(project: Project, key: string): Project['example'] {
+  return project.example.filter((k) => k !== key);
+}
+
+/**
+ * The example: the mockup's Boston office, as tests/helpers/fixtures.ts
+ * states it. ILLUSTRATIVE values, not defaults — every chip says "example".
+ * tests/project.test.ts holds it equal to the fixture.
+ */
+export const EXAMPLE_PROJECT: Project = {
+  ...emptyProject('office-large'),
+  example: EXAMPLE_KEYS,
+  zone: '5A',
+  zoneBasis: 'example',
+  mix: [{ id: 'office-large', pct: 100, overrides: { latentPerPerson: 55 } }],
+  geometry: {
+    gfa: 23_226,
+    storeys: 12,
+    floorToFloor: 3.96,
+    wwr: 0.4,
+    formFactor: 0.62,
+  },
+  envelope: {
+    uWall: 0.36,
+    uWindow: 2.0,
+    uRoof: 0.18,
+    uGround: 0.5,
+    shgc: 0.38,
+    slabEdgeF: null,
+    wallColour: 'dark',
+    roofColour: 'dark',
+    wallConstruction: 'precast-concrete',
+    roofConstruction: 'metal-deck',
+  },
+  dhwSupplyC: 60,
+};
+
+export type SourceKind = 'cited' | 'archetype' | 'derived' | 'tool' | 'example' | 'user' | 'missing';
+
+export interface FieldSource {
+  readonly kind: SourceKind;
+  /** The full citation or reason, for the chip's title. */
+  readonly text: string;
+}
+
+export interface Resolution {
+  /** Null while a blocking value is missing or the mix does not add up. */
+  readonly input: BuildingInput | null;
+  /** Field key → where its value came from. */
+  readonly sources: Readonly<Record<string, FieldSource>>;
+  /** Keys with no value. */
+  readonly missing: readonly string[];
+  /** The subset of `missing` that holds the run. */
+  readonly blocking: readonly string[];
+  /** Why the mix cannot run, if it cannot. */
+  readonly mixProblem: 'sum' | 'duplicate' | 'count' | null;
+  /** The square plan's form factor, when GFA, storeys and height are known. */
+  readonly squarePlan: number | null;
+}
+
+/** The square plan's form factor (geometry.ts's, restated to keep model/ free of engine/). */
+export function squarePlan(gfa: number, storeys: number, floorToFloor: number): number {
+  const footprint = gfa / storeys;
+  return (2 * footprint + 4 * Math.sqrt(footprint) * storeys * floorToFloor) / gfa;
+}
+
+const OVERRIDE_PATH: Record<OverrideKey, string> = {
+  areaPerPerson: 'occupancy.areaPerPerson',
+  sensiblePerPerson: 'occupancy.sensiblePerPerson',
+  latentPerPerson: 'occupancy.latentPerPerson',
+  lighting: 'lighting.density',
+  equipment: 'equipment.density',
+  dhwKWhPerM2: 'dhw.annualKWhPerM2',
+  heatOccupied: 'control',
+  coolOccupied: 'control',
+  heatSetback: 'control',
+  coolSetback: 'control',
+};
+
+const kindOf = (path: string): SourceKind => (path === 'control' || path === 'weekend' || path === 'dhw.profile' ? 'archetype' : 'cited');
+
+/** The type's resolved parameters with the user's overrides applied, and each field's source. */
+export function resolveType(entry: MixEntry, zone: ClimateZone, isExample: (k: OverrideKey) => boolean = () => false) {
+  const d = typeDefaults(entry.id, zone, entry.pct / 100);
+  const o = entry.overrides;
+  const p = d.params;
+  const params: TypeParams = {
+    ...p,
+    occupancy: {
+      ...p.occupancy,
+      areaPerPerson: o.areaPerPerson ?? p.occupancy.areaPerPerson,
+      sensiblePerPerson: o.sensiblePerPerson ?? p.occupancy.sensiblePerPerson,
+      latentPerPerson: o.latentPerPerson ?? p.occupancy.latentPerPerson,
+    },
+    lighting: { ...p.lighting, density: o.lighting ?? p.lighting.density },
+    equipment: { ...p.equipment, density: o.equipment ?? p.equipment.density },
+    control: {
+      ...p.control,
+      heatOccupied: o.heatOccupied ?? p.control.heatOccupied,
+      coolOccupied: o.coolOccupied ?? p.control.coolOccupied,
+      heatSetback: o.heatSetback ?? p.control.heatSetback,
+      coolSetback: o.coolSetback ?? p.control.coolSetback,
+    },
+    dhw: { ...p.dhw, annualKWhPerM2: o.dhwKWhPerM2 ?? p.dhw.annualKWhPerM2 },
+  };
+  const sources: Record<OverrideKey, FieldSource> = {} as Record<OverrideKey, FieldSource>;
+  const missing: OverrideKey[] = [];
+  for (const k of Object.keys(OVERRIDE_PATH) as OverrideKey[]) {
+    const path = OVERRIDE_PATH[k];
+    if (o[k] !== undefined) sources[k] = isExample(k) ? { kind: 'example', text: EXAMPLE_TEXT } : { kind: 'user', text: USER_TEXT };
+    else if (d.missing.includes(path)) {
+      sources[k] = { kind: 'missing', text: MISSING_TEXT };
+      missing.push(k);
+    } else sources[k] = { kind: kindOf(path), text: d.sources[path] ?? '' };
+  }
+  return { params, sources, missing };
+}
+
+export const EXAMPLE_TEXT = 'The example building’s value: illustrative, not a default.';
+export const USER_TEXT = 'Entered by you.';
+export const MISSING_TEXT = 'No published source is in the tool yet. Enter a value.';
+const TOOL_TEXT = 'This tool’s choice: no published default exists. Change it to suit the building.';
+
+export function resolveProject(project: Project): Resolution {
+  const sources: Record<string, FieldSource> = {};
+  const missing: string[] = [];
+  const blocking: string[] = [];
+  const ex = new Set(project.example);
+  const given = (key: string, v: number | null, block = true): number => {
+    if (v === null) {
+      sources[key] = { kind: 'missing', text: MISSING_TEXT };
+      missing.push(key);
+      if (block) blocking.push(key);
+      return 0;
+    }
+    sources[key] = ex.has(key) ? { kind: 'example', text: EXAMPLE_TEXT } : { kind: 'user', text: USER_TEXT };
+    return v;
+  };
+  const choice = (key: string, isDefault: boolean, text = TOOL_TEXT) => {
+    sources[key] = ex.has(key) ? { kind: 'example', text: EXAMPLE_TEXT } : isDefault ? { kind: 'tool', text } : { kind: 'user', text: USER_TEXT };
+  };
+
+  // Zone: the DHW default and the stock check need it.
+  if (project.zone === null) {
+    sources['zone'] = { kind: 'missing', text: MISSING_TEXT };
+    missing.push('zone');
+    blocking.push('zone');
+  } else {
+    sources['zone'] =
+      project.zoneBasis === 'derived'
+        ? {
+            kind: 'derived',
+            text: 'From the weather year’s degree days (ASHRAE 169 thermal criteria); the moisture letter is assumed. Check it.',
+          }
+        : project.zoneBasis === 'example'
+          ? { kind: 'example', text: EXAMPLE_TEXT }
+          : { kind: 'user', text: USER_TEXT };
+  }
+
+  // Mix.
+  const pctSum = project.mix.reduce((a, m) => a + m.pct, 0);
+  const ids = new Set(project.mix.map((m) => m.id));
+  const mixProblem =
+    project.mix.length < 1 || project.mix.length > MAX_TYPES
+      ? 'count'
+      : ids.size !== project.mix.length
+        ? 'duplicate'
+        : Math.abs(pctSum - 100) > 1e-6 || project.mix.some((m) => !(m.pct > 0))
+          ? 'sum'
+          : null;
+  const mix: TypeParams[] = [];
+  if (project.zone) {
+    project.mix.forEach((m, i) => {
+      const r = resolveType(m, project.zone!, (k) => ex.has(`mix.${i}.${k}`));
+      mix.push(r.params);
+      for (const [k, s] of Object.entries(r.sources)) sources[`mix.${i}.${k}`] = s;
+      for (const k of r.missing) missing.push(`mix.${i}.${k}`);
+    });
+  }
+
+  // Geometry.
+  const g = project.geometry;
+  const gfa = given('geometry.gfa', g.gfa);
+  const storeys = given('geometry.storeys', g.storeys);
+  const floorToFloor = given('geometry.floorToFloor', g.floorToFloor);
+  const wwr = given('geometry.wwr', g.wwr);
+  const plan = g.gfa && g.storeys && g.floorToFloor ? squarePlan(g.gfa, g.storeys, g.floorToFloor) : null;
+  let formFactor = 0;
+  if (g.formFactor !== null) formFactor = given('geometry.formFactor', g.formFactor);
+  else if (plan !== null) {
+    formFactor = plan;
+    sources['geometry.formFactor'] = {
+      kind: 'derived',
+      text: 'A square plan at this floor area, storey count and height (PLAN §4).',
+    };
+  } else {
+    sources['geometry.formFactor'] = {
+      kind: 'derived',
+      text: 'A square plan, once floor area, storeys and height are given.',
+    };
+    blocking.push('geometry.formFactor');
+  }
+
+  // Envelope: no cited default by vintage yet (BACKLOG) — every U and the SHGC is the user's.
+  const e = project.envelope;
+  const uWall = given('envelope.uWall', e.uWall);
+  const uWindow = given('envelope.uWindow', e.uWindow);
+  const uRoof = given('envelope.uRoof', e.uRoof);
+  const uGround = given('envelope.uGround', e.uGround);
+  const shgc = given('envelope.shgc', e.shgc);
+  sources['envelope.slabEdgeF'] =
+    e.slabEdgeF === null
+      ? {
+          kind: 'derived',
+          text: 'Not given: the heating design day takes the slab as U·A to the ground temperature, and says so.',
+        }
+      : { kind: 'user', text: USER_TEXT };
+  choice('envelope.wallColour', e.wallColour === TOOL_CHOICES.colour);
+  choice('envelope.roofColour', e.roofColour === TOOL_CHOICES.colour);
+  const byMass = CONSTRUCTION_BY_MASS[project.mass];
+  const byMassText = 'This tool’s choice by mass class: the representative assembly whose generated CTS the cooling design day uses.';
+  choice('envelope.wallConstruction', e.wallConstruction === null, byMassText);
+  choice('envelope.roofConstruction', e.roofConstruction === null, byMassText);
+
+  // Air, mass, DHW supply.
+  choice(
+    'airtightness',
+    project.airtightness === TOOL_CHOICES.airtightness,
+    `This tool’s choice of grade; the grade’s rate is ${LEAKAGE_GRADES[project.airtightness].source} (PNNL-18898).`,
+  );
+  choice(
+    'heatRecovery',
+    project.heatRecovery === TOOL_CHOICES.heatRecovery,
+    'This tool’s choice: no recovery unless one is named. Device effectiveness: IBPSA-USA BEMP table, mid-range.',
+  );
+  choice('mass', project.mass === TOOL_CHOICES.mass);
+  choice('dhwSupplyC', project.dhwSupplyC === null, 'This tool’s choice. It shapes the day-to-day mains scaling only; the annual hot water is the stock’s.');
+
+  const input: BuildingInput | null =
+    blocking.length > 0 || mixProblem !== null || !project.zone
+      ? null
+      : {
+          mix,
+          geometry: { gfa, storeys, floorToFloor, wwr, formFactor },
+          envelope: {
+            uWall,
+            uWindow,
+            uRoof,
+            uGround,
+            shgc,
+            slabEdgeF: e.slabEdgeF,
+            wallColour: e.wallColour,
+            roofColour: e.roofColour,
+            wallConstruction: e.wallConstruction ?? byMass.wall,
+            roofConstruction: e.roofConstruction ?? byMass.roof,
+          },
+          leakage75: leakage75(project.airtightness),
+          heatRecovery: HEAT_RECOVERY[project.heatRecovery],
+          mass: project.mass,
+          indoorRh: INDOOR_RH,
+          dhwSupplyC: project.dhwSupplyC ?? TOOL_CHOICES.dhwSupplyC,
+          supplyAirC: SUPPLY_AIR_C,
+        };
+  return { input, sources, missing, blocking, mixProblem, squarePlan: plan };
+}
+
+/** Field keys in one rail group, for its "n defaults · n missing" line. */
+export function groupKeys(group: 'location' | 'building' | 'geometry' | 'envelope' | 'gains', project: Project): string[] {
+  const types = project.mix.flatMap((_, i) => (Object.keys(OVERRIDE_PATH) as OverrideKey[]).map((k) => `mix.${i}.${k}`));
+  switch (group) {
+    case 'location':
+      return ['zone'];
+    case 'building':
+      return [];
+    case 'geometry':
+      return ['geometry.gfa', 'geometry.storeys', 'geometry.floorToFloor', 'geometry.wwr', 'geometry.formFactor'];
+    case 'envelope':
+      return [
+        'envelope.uWall',
+        'envelope.uWindow',
+        'envelope.uRoof',
+        'envelope.uGround',
+        'envelope.shgc',
+        'envelope.slabEdgeF',
+        'envelope.wallColour',
+        'envelope.roofColour',
+        'envelope.wallConstruction',
+        'envelope.roofConstruction',
+        'airtightness',
+        'heatRecovery',
+        'mass',
+      ];
+    case 'gains':
+      return [...types, 'dhwSupplyC'];
+  }
+}

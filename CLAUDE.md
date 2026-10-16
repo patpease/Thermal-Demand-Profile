@@ -339,9 +339,36 @@ Found here:
   (reading 'edgesOut')`, npm 10's peer-set resolver on vitest's optional peers).
   The lockfile was seeded from Heat Balance Studio's; keep it committed.
 
+## The input rail (phase 06)
+
+- **`model/project.ts` is the rail's state**: canonical SI, null for
+  anything not given. `resolveProject` gives a `BuildingInput` or the
+  blocking list, and a `FieldSource` per field key (`geometry.gfa`,
+  `mix.0.lighting` …) that the chip prints. The rail never computes a
+  default itself; what it shows is what the resolver says.
+- **Blocking vs missing**: floor area, storeys, height, WWR, the four U and
+  the SHGC, the zone, and a mix summing to 100 hold the run. Latent per
+  person is missing but enters as 0 (`typeDefaults`). Nothing is guessed.
+- **The example is labelled per field** (`project.example` is a list of
+  keys). Typing over a field removes its key, so its chip turns "yours":
+  the badge never outlives the number. `EXAMPLE_PROJECT` resolves to the
+  test fixture exactly; `tests/project.test.ts` holds it.
+- **The zone is derived from degree days** and shown as such (moisture
+  letter the user's). It can disagree with the county's: Boston 2024 is
+  zone 4 by its own degree days.
+- **R is 1/U through the `rValue` quantity**, both directions tested. A
+  field shown as R stores U.
+- **The engine runs in a Web Worker** (`engine/worker.ts` over
+  `engine/compute.ts`); `services.ts` falls back to the main thread where
+  there is no Worker (jsdom). `App` takes `services`, so a DOM test hands
+  it the fixture year and no network.
+- **The sample year ships gzipped** at `public/sample/`; the loader
+  decompresses only when the bytes are still gzip, as a server may already
+  have undone it.
+
 ## The phone layout
 
-Under 640px: results first, 2-column tiles, pill tabs, inputs in a bottom sheet
+Under 640px: results first (the tiles sit above the rail from phase 06), 2-column tiles, pill tabs, inputs in a bottom sheet
 (stepped groups, 44px targets, 16px fields), a sticky Share / Export CSV bar,
 `touch-action: pan-y` on scrubbable charts. `docs/design-system.md` has the
 rules.

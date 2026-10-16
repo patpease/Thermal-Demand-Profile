@@ -41,7 +41,15 @@ export type Quantity =
   /** m³/s → cfm | L/s. */
   | 'airflow'
   /** W/K → Btu/h·°F | W/K. */
-  | 'conductance';
+  | 'conductance'
+  /** W → Btu/h | W: a person's heat. */
+  | 'power'
+  /** W/m² → W/ft² | W/m²: lighting and equipment densities, as codes print them. */
+  | 'powerDensity'
+  /** W/m·K → Btu/h·ft·°F | W/m·K: a slab edge's F-factor. */
+  | 'linearConductance'
+  /** m²K/W → h·ft²·°F/Btu | m²K/W: thermal resistance, 1/U. */
+  | 'rValue';
 
 /** Watts in one Btu/h (International Table Btu). */
 export const W_PER_BTUH = 0.29307107;
@@ -70,6 +78,10 @@ export const LABELS: Record<UnitSystem, Record<Quantity, string>> = {
     uValue: 'Btu/h·ft²·°F',
     airflow: 'cfm',
     conductance: 'Btu/h·°F',
+    power: 'Btu/h',
+    powerDensity: 'W/ft²',
+    linearConductance: 'Btu/h·ft·°F',
+    rValue: 'h·ft²·°F/Btu',
   },
   SI: {
     temperature: '°C',
@@ -85,6 +97,10 @@ export const LABELS: Record<UnitSystem, Record<Quantity, string>> = {
     uValue: 'W/m²K',
     airflow: 'L/s',
     conductance: 'W/K',
+    power: 'W',
+    powerDensity: 'W/m²',
+    linearConductance: 'W/m·K',
+    rValue: 'm²K/W',
   },
 };
 
@@ -131,6 +147,14 @@ export function toDisplay(q: Quantity, si: number, units: UnitSystem): number {
       return si / M3S_PER_CFM;
     case 'conductance':
       return (si / W_PER_BTUH) / 1.8;
+    case 'power':
+      return si / W_PER_BTUH;
+    case 'powerDensity':
+      return si * M2_PER_FT2;
+    case 'linearConductance':
+      return (si * M_PER_FT) / W_PER_BTUH / 1.8;
+    case 'rValue':
+      return si * W_M2K_PER_IP_U;
   }
 }
 
@@ -176,6 +200,14 @@ export function fromDisplay(q: Quantity, shown: number, units: UnitSystem): numb
       return shown * M3S_PER_CFM;
     case 'conductance':
       return shown * W_PER_BTUH * 1.8;
+    case 'power':
+      return shown * W_PER_BTUH;
+    case 'powerDensity':
+      return shown / M2_PER_FT2;
+    case 'linearConductance':
+      return (shown * W_PER_BTUH * 1.8) / M_PER_FT;
+    case 'rValue':
+      return shown / W_M2K_PER_IP_U;
   }
 }
 
@@ -184,10 +216,10 @@ export function fromDisplay(q: Quantity, shown: number, units: UnitSystem): numb
  * m²K/W canonically; ft²·°F·h/Btu in IP. Converting R is converting 1/U.
  */
 export function rFromU(uSi: number, units: UnitSystem): number {
-  return 1 / toDisplay('uValue', uSi, units);
+  return toDisplay('rValue', 1 / uSi, units);
 }
 export function uFromR(rShown: number, units: UnitSystem): number {
-  return fromDisplay('uValue', 1 / rShown, units);
+  return 1 / fromDisplay('rValue', rShown, units);
 }
 
 /** A number formatted for its quantity: thousands separated, sensible digits. */
