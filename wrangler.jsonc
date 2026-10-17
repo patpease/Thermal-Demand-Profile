@@ -15,7 +15,7 @@
   //                into a 200, and a missing bundle into HTML cached at a .js
   //                URL for a year.
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "thermal-demand-profile-studio",
+  "name": "thermal-demand-profile",
   "compatibility_date": "2026-09-01",
   "main": "worker/index.ts",
   "assets": {
@@ -43,5 +43,5 @@
   // route also needs the RUN_TOKEN secret (`wrangler secret put RUN_TOKEN`;
   // locally, .dev.vars). Without it the runs execute in the request's own
   // invocation.
-  "services": [{ "binding": "SELF", "service": "thermal-demand-profile-studio" }]
+  "services": [{ "binding": "SELF", "service": "thermal-demand-profile" }]
 }

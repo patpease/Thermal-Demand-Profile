@@ -17,7 +17,7 @@ repository**.
 
 | Setting | Value |
 |---|---|
-| Worker / project name | **`thermal-demand-profile-studio`** — must equal `name` in `wrangler.jsonc` |
+| Worker / project name | **`thermal-demand-profile`** (the dashboard Worker's name) — must equal `name` in `wrangler.jsonc` |
 | Production branch | `main` |
 | Root directory | *(blank — the repository root)* |
 | Build command | `npm run build` |
@@ -29,7 +29,7 @@ repository**.
 names this Worker (`services` in `wrangler.jsonc`), so a Worker under any
 other name fails the deploy or binds to nothing. If the dashboard Worker was
 created under another name, either rename it to
-`thermal-demand-profile-studio` or change `name` **and** the `SELF` service
+`thermal-demand-profile` or change `name` **and** the `SELF` service
 in `wrangler.jsonc` together.
 
 **The custom domain** is declared in `wrangler.jsonc` and attached on deploy.
