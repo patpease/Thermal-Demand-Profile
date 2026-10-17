@@ -19,7 +19,7 @@ describe('the API page (PLAN §9)', () => {
     expect(container.textContent).toContain('/api/v1/profiles');
     expect(container.textContent).toContain('"mcpServers"');
     for (const tool of ['generate_profiles', 'list_building_types', 'get_input_schema']) expect(container.textContent).toContain(tool);
-    expect(container.querySelector('svg')).toBeTruthy(); // the (placeholder) mark
+    expect(container.querySelector('svg')).toBeTruthy(); // the mark
   });
 
   it('prints the fields in one unit system at a time', () => {

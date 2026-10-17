@@ -17,7 +17,7 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 | 08 | CSV, share link, phone layout, "copy as API run" | **Done** |
 | 08b | API and MCP: engine in Worker, service-binding fan-out, keys + Durable Object counter, `/mcp`, CPU-budget CI test, browser = Worker golden test | **Done** — free-plan CPU knowingly over (owner) |
 | 09 | Future weather: morphed EPW path, labelled | **Moved to v2** (owner, 16 Oct 2026) — a dropped EPW, future or not, already runs; v2 adds the scenario and horizon labels |
-| 10 | Validation and launch: EnergyPlus spot checks, custom domain | Blocked on the real mark |
+| 10 | Validation and launch: EnergyPlus spot checks, custom domain | Mark settled (17 Oct); waits on Cloudflare setup and the EnergyPlus method |
 
 ## Phase 00 — done
 
@@ -32,6 +32,8 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   measured in `tests/tokens.test.ts`. One correction: DHW text takes
   `--dhw-ink` (#8A5F0E); the mockup's #B07A12 is 3.54:1 on the panel.
 - A stand-in mark (`BRAND.markIsPlaceholder`), favicons from `brand:icons`.
+  **Replaced 17 Oct 2026 by option A, "the wave"** (owner's pick of three,
+  `docs/mockups/mark-options/`); the flag is false.
 - The shell: header (IP/SI, theme, and disabled Share, API, Export until their
   phases), an empty workbench, the footer (Learn link + Open-Meteo only).
 - Verified: typecheck, 34 tests, build; `wrangler dev` on 8791 (CSP on `/`,
@@ -410,9 +412,7 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 - **Supermarket** borrows Standalone Retail gains (PNNL has no supermarket
   prototype).
 - **ISO 15927-4** month-selection details for the typical year (phase 05).
-- **The product mark.** The stand-in is the year chart in miniature. Owner
-  (15 Oct): fine for now — flag it explicitly at phases 07, 08, 08b and
-  before launch (10), where it blocks.
+- ~~The product mark~~ — option A, "the wave", owner 17 Oct 2026.
 - **Repo name.** The hand-off names `thermal-demand-profile-studio`; the work
   lives in `patpease/Thermal-Demand-Profile` as instructed.
 - ~~Accent equals cooling blue~~ — decided 15 Oct: a highlight never matches

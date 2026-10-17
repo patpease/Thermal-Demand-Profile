@@ -13,7 +13,7 @@ describe('the product mark', () => {
     expect(file('icon-dark.svg')).toBe(markSvg(MARK_REVERSED));
   });
 
-  it('is still the phase 00 stand-in — flip this when the owner picks a mark', () => {
-    expect(BRAND.markIsPlaceholder).toBe(true);
+  it('is the owner\'s pick (option A), no longer the phase 00 stand-in', () => {
+    expect(BRAND.markIsPlaceholder).toBe(false);
   });
 });

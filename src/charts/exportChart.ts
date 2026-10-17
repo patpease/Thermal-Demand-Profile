@@ -10,7 +10,7 @@
  *
  * One footer line — the mark, the app, the host, the month — and nothing else:
  * scope and limitations live on the Learn tab only (rule 9). The mark is the
- * phase 00 placeholder (`BRAND.markIsPlaceholder`).
+ * product mark (`brand/mark.ts`).
  *
  * Browser only; verified in Chromium, never in jsdom (no canvas, no decoder).
  */

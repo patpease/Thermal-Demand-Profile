@@ -9,11 +9,8 @@ export const BRAND = {
   organisation: 'Pease Studio',
   organisationUrl: 'https://peasestudio.com/',
   appName: 'Thermal Demand Profile Studio',
-  /**
-   * The mark in brand/mark.ts is a phase 00 stand-in drawn from the year
-   * chart. True until the owner picks a mark; a test reads it.
-   */
-  markIsPlaceholder: true,
+  /** The mark in brand/mark.ts is the owner's pick, option A (17 Oct 2026); a test reads it. */
+  markIsPlaceholder: false,
   /**
    * Where the tool lives. Moves with the custom-domain route in wrangler.jsonc,
    * which is the only address: workers.dev is switched off.

@@ -89,14 +89,13 @@ tests/              vitest. Node by default; a DOM test opts in with a docblock.
     Heat Balance Studio's sheets), `stock.ts` (`import:stock`) and
     `countyZones.ts` (`import:climate-zones`).
 
-## The mark is a placeholder — tell the owner
+## The mark
 
-`BRAND.markIsPlaceholder` is true: the mark in `src/brand/mark.ts` is a
-phase 00 stand-in. **Say so to the owner, explicitly and by name, in the phase
-report of any phase that puts the mark somewhere new** — chart and PNG/SVG
-exports (07), the share link and phone layout (08), the API page (08b) — and
-it blocks launch (10). Replacing it: edit `brand/mark.ts`, run
-`npm run brand:icons`, flip the flag; `tests/mark.test.ts` checks all three.
+Option A, "the wave" (owner, 17 Oct 2026): cooling's hump above the line,
+heating's troughs below, in two colours so it reads at 16 px. The three
+options are in `docs/mockups/mark-options/`. `BRAND.markIsPlaceholder` is
+false. Changing it: edit `brand/mark.ts`, run `npm run brand:icons`;
+`tests/mark.test.ts` checks the favicons match the drawing.
 
 ## Weather (`packages/weather`, phase 01)
 
