@@ -334,16 +334,23 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   site falls back to degree days.
 
 - ~~ASHRAE RTF tables~~ — Tables 19–21 supplied by the owner, 17 Oct.
-  Still needed from Ch. 18: **Table 14** (radiative/convective splits of
-  each gain, incl. conduction and solar), the **lighting** and
-  **equipment** radiant fractions it refers to (Tables 3 and 8–11 or
-  wherever 2021 puts them), **Table 1** (people, sensible/latent), and the
-  **worked RTS example** (inputs and results) for the 1% golden case.
+- ~~Ch. 18 gain tables~~ — Tables 1, 2, 3, 11, 12, 14, 15 supplied 17 Oct,
+  transcribed: Table 14 in `engine/rts/ch18.ts`, the rest in
+  `model/ch18Gains.ts` (as printed, IP; SI by accessor), checked in
+  `tests/ch18Gains.test.ts` (Table 1's sensible + latent = total on every
+  row; 99 LPD rows counted on the page). None is wired to a default yet.
+  Still needed: **Ch. 15 Tables 14A–14G** (interior shading's solar split),
+  and the **worked RTS example** (inputs and results) for the 1% golden case.
 - **RTF choices, owner to decide**: (1) the five ISO mass classes onto
   Ch. 18's three (very-light → light, very-heavy → heavy?); (2) carpet:
   an input, or a stated default; (3) % glass from WWR: nearest of
   10/50/90 or interpolated; (4) the core zone: Table 19's interior
-  columns, if design days become two-zone.
+  columns, if design days become two-zone; (5) lighting: which Table 3
+  luminaire (middle values, as the page says); (6) equipment: Table 14's
+  office with fan (0.10) or without (0.30), or 0.1–0.8 by type; (7) people:
+  Table 14's 0.60 or Table 1's by activity, and Table 1's latent (which row
+  per building type) to replace today's 0; (8) Table 2 LPDs and Table 11
+  load factors: whether they replace or sit beside today's type presets.
 - ~~DHW intensities by building type~~ — Thermal Network Studio's
   (ComStock/ResStock), owner 15 Oct.
 - **Envelope U-values and SHGC by vintage / code basis** — no cited source in

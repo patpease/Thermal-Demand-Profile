@@ -124,3 +124,29 @@ export function exteriorRtf(cls: RtsClass, carpet: Carpet, glass: GlassPercent):
 export function interiorRtf(cls: RtsClass, carpet: Carpet): number[] {
   return fractions(NONSOLAR_COLUMNS[18 + CLASSES.indexOf(cls) * 2 + CARPETS.indexOf(carpet)]!);
 }
+
+/**
+ * Table 14, Recommended Radiative/Convective Splits for Internal Heat Gains
+ * (source: Nigusse 2007). Radiative fraction as printed; convective is
+ * 1 − radiative. A range is [low, high]; `see` names where the Handbook
+ * sends the reader instead of giving a number.
+ */
+export const TABLE_14 = {
+  source: 'ASHRAE Handbook—Fundamentals (2021), Ch. 18, Table 14 (Nigusse 2007)',
+  occupantsTypicalOffice: 0.6,
+  equipment: [0.1, 0.8] as const,
+  officeEquipmentWithFan: 0.1,
+  officeEquipmentWithoutFan: 0.3,
+  lighting: { see: 'Table 3' },
+  wallsAndFloors: 0.46,
+  roof: 0.6,
+  /** Conduction through windows, by the glazing's SHGC. */
+  windows: { shgcAbove05: 0.33, shgcBelow05: 0.46 },
+  solarWithoutInteriorShading: 1.0,
+  solarWithInteriorShading: { see: 'Ch. 15, Tables 14A to 14G' },
+  infiltration: 0.0,
+} as const;
+
+/** Table 14: windows' conduction radiant fraction for a glazing SHGC. */
+export const windowConductionRadiant = (shgc: number): number =>
+  shgc > 0.5 ? TABLE_14.windows.shgcAbove05 : TABLE_14.windows.shgcBelow05;
