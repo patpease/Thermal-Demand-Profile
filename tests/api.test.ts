@@ -66,7 +66,7 @@ describe('the API request (PLAN §8)', () => {
     expect(Object.keys(s.properties.runs.items.properties)).toEqual(expect.arrayContaining(['gfa', 'floor_to_floor', 'form_factor', 'envelope', 'gains']));
     const types = buildingTypes('IP');
     expect(types).toHaveLength(15);
-    expect(types.find((t) => t.id === 'office-large')!.defaults.latent_per_person.value).toBeNull();
+    expect(types.find((t) => t.id === 'office-large')!.defaults.latent_per_person.value).toBe(200); // Ch. 18 Table 1, Btu/h
   });
 });
 

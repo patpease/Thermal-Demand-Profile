@@ -24,8 +24,8 @@ export interface LearnSection {
 }
 
 export const SOURCES = {
-  'ashrae-ch14': 'ASHRAE Handbook—Fundamentals (2017), Ch. 14, Climatic Design Information: sun position, the clear-sky model (τb, τd), the daily dry-bulb range profile, the vertical-surface diffuse ratio.',
-  'ashrae-ch18': 'ASHRAE Handbook—Fundamentals (2017), Ch. 18, Nonresidential Cooling and Heating Load Calculations: the heating steady state, the radiant time series method, sol-air temperature, q = 3010·Q·ΔW.',
+  'ashrae-ch14': 'ASHRAE Handbook—Fundamentals (2021), Ch. 14, Climatic Design Information: sun position, the clear-sky model (τb, τd), the daily dry-bulb range profile, sky diffuse on tilted surfaces by the anisotropy index. Near sunrise and sunset sin β is held at 0.01745, as pvlib-python does.',
+  'ashrae-ch18': 'ASHRAE Handbook—Fundamentals (2021), Ch. 18, Nonresidential Cooling and Heating Load Calculations: the heating steady state, the radiant time series method and its radiant time factors (Tables 19 and 20), radiant fractions (Tables 1, 3 and 14), heat per person (Table 1), sol-air temperature, q = 3010·Q·ΔW.',
   'ashrae-ch1': 'ASHRAE Handbook—Fundamentals (2017), Ch. 1, Psychrometrics: saturation pressure (Hyland–Wexler), humidity ratio, wet bulb, the standard atmosphere.',
   'iso-13790': 'ISO 13790:2008, Energy performance of buildings — Calculation of energy use for space heating and cooling: the simple hourly 5R1C method (Annex C), construction classes (Table 12), F_w.',
   'iso-13786': 'ISO 13786, Thermal performance of building components — Dynamic thermal characteristics: the layer-matrix method, decrement factor and time lag.',
@@ -80,7 +80,7 @@ export const LEARN: readonly LearnSection[] = [
     id: 'sun',
     title: 'Sun and glass',
     paragraphs: [
-      'Sun position, clear-sky irradiance and the diffuse ratio on vertical surfaces follow ASHRAE Ch. 14. Opaque surfaces see sol-air temperature. Glass passes SHGC × F_w of the incident sun — ISO 13790’s F_w = 0.9 — until ASHRAE’s angular SHGC is supplied.',
+      'Sun position, clear-sky irradiance and sky diffuse on walls (by the anisotropy index) follow ASHRAE Ch. 14 (2021). Opaque surfaces see sol-air temperature. Glass passes SHGC × F_w of the incident sun — ISO 13790’s F_w = 0.9 — until ASHRAE’s angular SHGC is supplied.',
       'Clear-sky optical depths come from a dropped DDY; otherwise they are fitted to the five clearest days of each month in the weather year and labelled derived.',
     ],
     sources: ['ashrae-ch14', 'ashrae-ch18', 'iso-13790'],

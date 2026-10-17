@@ -58,7 +58,7 @@ describe('the Learn tab', () => {
     const { rerender } = render(<LearnPanel units="IP" building={b} />);
     expect(screen.getByText('This building’s numbers')).toBeTruthy();
     expect(screen.getByText(/Area \(ft²\)/)).toBeTruthy();
-    expect(screen.getByText(/Awaiting ASHRAE Ch. 18 RTF tables/)).toBeTruthy();
+    expect(screen.queryByText(/Awaiting ASHRAE Ch. 18 RTF tables/)).toBeNull();
     rerender(<LearnPanel units="SI" building={b} />);
     expect(screen.getByText(/Area \(m²\)/)).toBeTruthy();
     expect(screen.queryByText(/ft²/)).toBeNull();

@@ -121,6 +121,8 @@ export interface BuildingInput {
   /** Sensible heat recovery effectiveness on outdoor air, 0–1. */
   readonly heatRecovery: number;
   readonly mass: MassClass;
+  /** Carpeted floors, for the Ch. 18 RTF column (owner, 17 Oct 2026: carpet by default). */
+  readonly carpet: boolean;
   /** Indoor relative humidity held in cooling, % (PLAN §5: 50%). */
   readonly indoorRh: number;
   /** DHW supply temperature, °C. */

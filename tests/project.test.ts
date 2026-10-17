@@ -33,8 +33,8 @@ describe('resolveProject', () => {
     expect(r.blocking).toEqual(
       expect.arrayContaining(['geometry.gfa', 'geometry.storeys', 'geometry.floorToFloor', 'geometry.wwr', 'envelope.uWall', 'envelope.uWindow', 'envelope.uRoof', 'envelope.uGround', 'envelope.shgc']),
     );
-    // Latent per person is missing but does not hold the run.
-    expect(r.missing).toContain('mix.0.latentPerPerson');
+    // Latent per person comes from Ch. 18 Table 1 now: neither missing nor blocking.
+    expect(r.missing).not.toContain('mix.0.latentPerPerson');
     expect(r.blocking).not.toContain('mix.0.latentPerPerson');
   });
 

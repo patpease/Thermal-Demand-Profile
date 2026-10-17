@@ -1,10 +1,11 @@
 /**
  * ASHRAE Handbook—Fundamentals 2021, Ch. 18: the internal-gain tables,
- * transcribed by hand from the owner's copy (17 Oct 2026) in the units the
- * page prints (Btu/h, W/ft²) so they can be proofread against it. SI comes
- * out through the accessors (rule 1). Nothing here is wired to a default
- * yet: which row applies to which building type is the owner's call
- * (BACKLOG). `tests/ch18Gains.test.ts` checks what the page lets us check.
+ * transcribed by hand in the units the page prints (Btu/h, W/ft²) so they can be proofread against it. SI comes
+ * out through the accessors (rule 1). Wired (owner, 17 Oct 2026): Table 1's
+ * "Standing, light work; walking" row is every type's people default
+ * (`PEOPLE_DEFAULT`), its radiant % and Table 3's linear pendant LED feed
+ * the RTS (`engine/rts/tables.ts`). Tables 2, 11, 12 and 15 are reference
+ * only in v1. `tests/ch18Gains.test.ts` checks what the page lets us check.
  */
 
 const W_PER_BTUH = 0.29307107;
@@ -50,6 +51,9 @@ export const TABLE_1_NOTES = [
   'Restaurant: adjusted heat gain includes 60 Btu/h for food per individual (30 Btu/h sensible and 30 Btu/h latent).',
   'Bowling: one person per alley actually bowling, and all others as sitting (400 Btu/h) or standing or walking slowly (550 Btu/h).',
 ] as const;
+
+/** The people default for every type (owner, 17 Oct 2026). */
+export const PEOPLE_DEFAULT = TABLE_1.find((r) => r.activity === 'Standing, light work; walking')!;
 
 /** A Table 1 row's sensible and latent heat per person, W. */
 export const peopleW = (r: PeopleRow) => ({ sensible: r.sensible * W_PER_BTUH, latent: r.latent * W_PER_BTUH });

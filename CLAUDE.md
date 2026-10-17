@@ -146,7 +146,7 @@ reaches for a default.
   between perimeter and core by floor share, delivered at `supplyAirC`
   (55 °F); heating or cooling it to supply is the coil's load, beside the
   zones', never netted. This is what makes simultaneous load real: on the
-  test office 514 h and 0.7 kWh/m², mostly spring and autumn.
+  test office 518 h and 0.7 kWh/m², mostly spring and autumn.
 - **Network** (`iso13790.ts`): ISO 13790 Annex C 5R1C, Crank–Nicolson, ideal
   loads by the standard's two-evaluation slope; one extension — the opaque
   path has its own driving temperature (sol-air, ground). Node balances close
@@ -185,15 +185,23 @@ reaches for a default.
   (Ch. 14), the daily-range profile, sol-air through the CTS, glass through
   solar.ts's `windowSolar` (the 8760's own), radiant parts through the RTF,
   periodic. Ground floors carry no cooling load. Components sum exactly.
-- **Ch. 18's RTF (Tables 19–21) and gain tables (1, 2, 3, 11, 12, 14, 15)
-  are transcribed** (`rts/ch18.ts`, `model/ch18Gains.ts`, owner's copy, 17
-  Oct) but not wired: choices are open in BACKLOG. The worked example
-  (§9.1) is `tests/rtsExample.test.ts`; `npm run check:rts-example` prints
-  it. Its Tables 30 and 35 were run on the SOLAR RTS where its text says
-  nonsolar — a Handbook slip; follow the text.
-- **The Ch. 18 tables were not in the repo** (`tables.ts`, `RTS_TABLES =
-  null`): cooling reports `awaiting-tables` until the owner supplies the RTF
-  and radiant splits. Tests run the method on SYNTHETIC series.
+- **Ch. 18 (2021) tables are transcribed** — RTF Tables 19–21 in
+  `rts/ch18.ts`, gain Tables 1, 2, 3, 11, 12, 14, 15 in `model/ch18Gains.ts`
+  (source: the Handbook only) — and **wired** in `rts/tables.ts`
+  (`RTS_TABLES`) with the owner's choices (17 Oct): ISO mass → three
+  classes, carpet by default, % glass interpolated, the core on the
+  interior columns (two-zone RTS), Table 1's standing/walking row for
+  people (250/200 Btu/h, 58% radiant), pendant LED lighting 0.575,
+  equipment 0.30. Tables 2, 11, 12, 15 are reference only.
+- **The worked example (§9.1) is `tests/rtsExample.test.ts`**;
+  `npm run check:rts-example` prints it beside the page. Its Tables 30 and
+  35 were run on the SOLAR RTS where its text says nonsolar — a Handbook
+  slip; follow the text. The app evaluates every hour at its half hour
+  (owner: one convention); the page uses k:00 — about 3% on the example
+  wall's peak, an hour later.
+- **Sky diffuse on walls is the 2021 Ch. 14 model** (`solar.ts`,
+  anisotropy index), in the 8760 too. The 2017 Y ratio put the example
+  wall 11% high.
 - **CTS are generated here** (owner, 15 Oct, interim until the Ch. 18
   tables): `cts.ts` computes periodic response factors of stated assemblies
   (`model/constructions.ts`) by the layer-matrix harmonic method;
@@ -358,8 +366,8 @@ Found here:
   `mix.0.lighting` …) that the chip prints. The rail never computes a
   default itself; what it shows is what the resolver says.
 - **Blocking vs missing**: floor area, storeys, height, WWR, the four U and
-  the SHGC, the zone, and a mix summing to 100 hold the run. Latent per
-  person is missing but enters as 0 (`typeDefaults`). Nothing is guessed.
+  the SHGC, the zone, and a mix summing to 100 hold the run. People's sensible
+  and latent come from Ch. 18 Table 1 (owner, 17 Oct). Nothing is guessed.
 - **The example is labelled per field** (`project.example` is a list of
   keys). Typing over a field removes its key, so its chip turns "yours":
   the badge never outlives the number. `EXAMPLE_PROJECT` resolves to the

@@ -1,9 +1,9 @@
 /**
  * ASHRAE Handbook—Fundamentals (2021), Ch. 18 §9.1, the single-room
  * detailed cooling load example: office 215B, July 21, Example City
- * (Atlanta: 33.64° N, 84.43° W, Eastern). Transcribed from the owner's copy
- * (17 Oct 2026) as printed, IP, hour LABELS 1–24 (index 0 = hour 1), so
- * each array can be proofread against its column. Test data, not a default.
+ * (Atlanta: 33.64° N, 84.43° W, Eastern). Transcribed as printed, IP, hour
+ * LABELS 1–24 (index 0 = hour 1), so each array can be proofread against its
+ * column. Test data, not a default.
  */
 
 export const SITE = { latitude: 33.64, longitude: -84.43, standardOffsetHours: -5, dayOfYear: 202 } as const;

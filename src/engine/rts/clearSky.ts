@@ -1,6 +1,7 @@
 /**
  * The ASHRAE clear-sky model and the design-day temperature profile,
- * ASHRAE Handbook—Fundamentals (2017), Ch. 14.
+ * ASHRAE Handbook—Fundamentals (2021), Ch. 14 (checked against Ch. 18's
+ * worked example, `tests/rtsExample.test.ts`).
  *
  *   E0 = 1367 [1 + 0.033 cos(360°(n − 3)/365)]       extraterrestrial normal
  *   m  = 1 / [sin β + 0.50572 (6.07995 + β)^−1.6364]  air mass (β in degrees)
@@ -15,13 +16,12 @@
 import { MONTH_DAYS, MONTH_START_DAY } from '@peasestudio/weather';
 import type { WeatherYear } from '@peasestudio/weather';
 
-import { sunPosition } from '../solar.ts';
+import { extraterrestrial, sunPosition } from '../solar.ts';
+
+export { extraterrestrial };
 
 export const SOLAR_CONSTANT = 1367;
 
-export function extraterrestrial(n: number): number {
-  return SOLAR_CONSTANT * (1 + 0.033 * Math.cos(((360 * (n - 3)) / 365) * (Math.PI / 180)));
-}
 
 export function airMass(altitudeRad: number): number {
   const deg = (altitudeRad * 180) / Math.PI;

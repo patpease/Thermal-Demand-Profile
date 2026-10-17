@@ -1,8 +1,12 @@
 /**
  * The cooling design days by the radiant time series method, ASHRAE
- * Handbook—Fundamentals (2017) Ch. 18 — for the 21st of each month May–
+ * Handbook—Fundamentals (2021) Ch. 18 — for the 21st of each month May–
  * October at that month's 0.4% condition, reporting the highest (PLAN §5).
- * A block load: the building as one space at the occupied cooling setpoint.
+ * A block load at the occupied cooling setpoint, its radiant parts through
+ * two zones' RTF (owner, 17 Oct 2026): the perimeter takes Table 19/20's
+ * exterior columns at the building's % glass, the core Table 19's interior
+ * columns. Walls, windows, sun and infiltration are the perimeter's; roof,
+ * people, lights, equipment and outdoor air divide by floor share.
  *
  * For each hour θ of the design day:
  *   1. heat gains — conduction through walls and roof from sol-air by the
@@ -32,8 +36,8 @@ import { AIR_HEAT_CAPACITY, INFILTRATION_DESIGN_PRESSURE_FACTOR, LATENT_FACTOR }
 import { clearSky, designDryBulbs } from './clearSky.ts';
 import type { CoolingDay, DesignConditions } from './conditions.ts';
 import { CTS_SOURCE, GENERATED_CTS } from './generated/cts.ts';
-import { checkTables } from './tables.ts';
-import type { RtsTables, Series24 } from './tables.ts';
+import { checkTables, exteriorAt, RTS_CLASS, windowRadiant } from './tables.ts';
+import type { RtsTables } from './tables.ts';
 
 export interface CoolingDesignDay {
   readonly month: number;
@@ -57,7 +61,7 @@ export interface CoolingDesign {
 }
 
 /** Periodic convolution of a 24-hour series with a 24-term time series. */
-export function periodic(series: readonly number[], kernel: Series24): number[] {
+export function periodic(series: readonly number[], kernel: readonly number[]): number[] {
   return series.map((_, θ) => kernel.reduce((a, r, j) => a + r * series[(θ - j + 24) % 24]!, 0));
 }
 
@@ -66,6 +70,8 @@ interface Gain {
   readonly q: readonly number[];
   readonly radiant: number;
   readonly rtf: 'solar' | 'nonsolar';
+  /** Perimeter only, or divided with the core by floor share. */
+  readonly zone: 'perimeter' | 'shared';
 }
 
 /** One weekday hour of the mix's schedules, per m² of the whole floor. */
@@ -105,7 +111,14 @@ export function designCooling(
   const ar = SOL_AIR.alphaOverHo[e.roofColour];
   const wallGross = ORIENTATIONS.reduce((a, o) => a + s.wallGross[o], 0);
   const infiltration = input.leakage75 * INFILTRATION_DESIGN_PRESSURE_FACTOR * (wallGross + s.roof);
-  const rtf = tables.rtf[input.mass];
+  const cls = RTS_CLASS[input.mass];
+  const carpet = input.carpet ? 'carpet' : 'no-carpet';
+  const windowArea = ORIENTATIONS.reduce((a, o) => a + s.window[o], 0);
+  const glassPct = wallGross > 0 ? (100 * windowArea) / wallGross : 0;
+  const rtf = exteriorAt(tables, cls, carpet, glassPct);
+  const interior = tables.interior[cls][carpet];
+  const coreShare = gfa > 0 ? s.coreFloor / gfa : 0;
+  const rWindow = windowRadiant(tables, e.shgc);
   const cts = tables.cts ?? { wall: GENERATED_CTS.walls[e.wallConstruction].cts, roof: GENERATED_CTS.roofs[e.roofConstruction].cts };
   const ctsSource = tables.cts ? tables.source : `${CTS_SOURCE}: ${GENERATED_CTS.walls[e.wallConstruction].label}; ${GENERATED_CTS.roofs[e.roofConstruction].label}`;
 
@@ -143,31 +156,34 @@ export function designCooling(
       cts.wall,
     );
     const roofGain = periodic(roofSolAir.map((t) => e.uRoof * s.roof * (t - trc)), cts.roof);
-    const windowArea = ORIENTATIONS.reduce((a, o) => a + s.window[o], 0);
 
     const hours = Array.from({ length: 24 }, (_, h) => mixHour(input, h));
     const oa = hours.map((x) => x.outdoorAir * gfa);
     const r = tables.radiant;
     const gains: Gain[] = [
-      { id: 'walls', q: wallGain, radiant: r.wallConduction, rtf: 'nonsolar' },
-      { id: 'roof', q: roofGain, radiant: r.roofConduction, rtf: 'nonsolar' },
-      { id: 'windows', q: to.map((t) => e.uWindow * windowArea * (t - trc)), radiant: r.windowConduction, rtf: 'nonsolar' },
-      { id: 'solar', q: beam, radiant: r.solarBeam, rtf: 'solar' },
-      { id: 'solar', q: diffuse, radiant: r.solarDiffuse, rtf: 'nonsolar' },
-      { id: 'people', q: hours.map((x) => x.people * gfa), radiant: r.people, rtf: 'nonsolar' },
-      { id: 'lighting', q: hours.map((x) => x.lighting * gfa), radiant: r.lighting, rtf: 'nonsolar' },
-      { id: 'equipment', q: hours.map((x) => x.equipment * gfa), radiant: r.equipment, rtf: 'nonsolar' },
-      { id: 'infiltration', q: to.map((t) => rhoCp * infiltration * (t - trc)), radiant: 0, rtf: 'nonsolar' },
+      { id: 'walls', q: wallGain, radiant: r.wallConduction, rtf: 'nonsolar', zone: 'perimeter' },
+      { id: 'roof', q: roofGain, radiant: r.roofConduction, rtf: 'nonsolar', zone: 'shared' },
+      { id: 'windows', q: to.map((t) => e.uWindow * windowArea * (t - trc)), radiant: rWindow, rtf: 'nonsolar', zone: 'perimeter' },
+      { id: 'solar', q: beam, radiant: r.solarBeam, rtf: 'solar', zone: 'perimeter' },
+      // Diffuse sun is grouped with window conduction (Ch. 18 §9.1, Table 14).
+      { id: 'solar', q: diffuse, radiant: rWindow, rtf: 'nonsolar', zone: 'perimeter' },
+      { id: 'people', q: hours.map((x) => x.people * gfa), radiant: r.people, rtf: 'nonsolar', zone: 'shared' },
+      { id: 'lighting', q: hours.map((x) => x.lighting * gfa), radiant: r.lighting, rtf: 'nonsolar', zone: 'shared' },
+      { id: 'equipment', q: hours.map((x) => x.equipment * gfa), radiant: r.equipment, rtf: 'nonsolar', zone: 'shared' },
+      { id: 'infiltration', q: to.map((t) => rhoCp * infiltration * (t - trc)), radiant: 0, rtf: 'nonsolar', zone: 'perimeter' },
       // Outdoor air arrives in the space at supply temperature; the coil
       // takes it there from outdoors (after any recovery against the room).
-      { id: 'ventilation', q: oa.map((q) => rhoCp * q * (input.supplyAirC - trc)), radiant: 0, rtf: 'nonsolar' },
-      { id: 'outdoor-air', q: oa.map((q, h) => rhoCp * q * Math.max(0, to[h]! + input.heatRecovery * (trc - to[h]!) - input.supplyAirC)), radiant: 0, rtf: 'nonsolar' },
+      { id: 'ventilation', q: oa.map((q) => rhoCp * q * (input.supplyAirC - trc)), radiant: 0, rtf: 'nonsolar', zone: 'shared' },
+      { id: 'outdoor-air', q: oa.map((q, h) => rhoCp * q * Math.max(0, to[h]! + input.heatRecovery * (trc - to[h]!) - input.supplyAirC)), radiant: 0, rtf: 'nonsolar', zone: 'shared' },
     ];
 
     const components: Partial<Record<TermId, number[]>> = {};
     for (const g of gains) {
       const conv = g.q.map((q) => (1 - g.radiant) * q);
-      const rad = periodic(g.q.map((q) => g.radiant * q), g.rtf === 'solar' ? rtf.solar : rtf.nonsolar);
+      const core = g.zone === 'shared' ? coreShare : 0;
+      const outer = periodic(g.q.map((q) => (1 - core) * g.radiant * q), g.rtf === 'solar' ? rtf.solar : rtf.nonsolar);
+      const inner = core > 0 ? periodic(g.q.map((q) => core * g.radiant * q), interior) : null;
+      const rad = inner ? outer.map((v, h) => v + inner[h]!) : outer;
       const load = conv.map((v, h) => v + rad[h]!);
       const into = (components[g.id] ??= new Array<number>(24).fill(0));
       load.forEach((v, h) => (into[h]! += v));

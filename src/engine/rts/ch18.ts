@@ -1,8 +1,8 @@
 /**
  * ASHRAE Handbook—Fundamentals 2021, Ch. 18, Tables 19–21: the
- * representative radiant time factors (RTF), transcribed by hand from the
- * owner's copy (17 Oct 2026). Rows are printed exactly as the page prints
- * them — hour 0 to 23, percent — so they can be proofread against it;
+ * representative radiant time factors (RTF), transcribed by hand. Rows are
+ * printed exactly as the page prints them — hour 0 to 23, percent — so they
+ * can be proofread against it;
  * `tests/ch18.test.ts` holds every column to the page's 100.
  *
  * Table 19 (nonsolar) columns, left to right: light, medium, heavy; each

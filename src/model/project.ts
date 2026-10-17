@@ -6,8 +6,8 @@
  * the stock's DHW, the archetype's control, the square plan — and lists the
  * rest. A value is either sourced, the user's, or MISSING (rule 8): never a
  * plausible number. Blocking gaps (floor area, U-values …) hold the run;
- * non-blocking ones (latent per person) enter as 0 and are shown missing, as
- * `typeDefaults` already does.
+ * non-blocking ones enter as 0 and are shown missing, as `typeDefaults`
+ * does (latent per person was one until Ch. 18 Table 1 sourced it, 17 Oct).
  *
  * Every field's source is reported under a stable key so the rail can put a
  * chip beside it, and an edited value drops its chip: a typed-over default is
@@ -118,6 +118,8 @@ export const TOOL_CHOICES = {
   /** Shapes the daily mains scaling only; the annual DHW is the stock's. */
   dhwSupplyC: 60,
   colour: 'dark' as SurfaceColour,
+  /** Owner, 17 Oct 2026: carpet for commercial floors; the cooling design day's RTF column. */
+  carpet: true,
 } as const;
 
 /** PLAN §5: 50% RH held indoors in cooling. */
@@ -421,6 +423,7 @@ export function resolveProject(project: Project): Resolution {
     'Default assumption: no recovery unless one is named. Device effectiveness: IBPSA-USA BEMP table, mid-range.',
   );
   choice('mass', project.mass === TOOL_CHOICES.mass);
+  choice('carpet', true, 'Default assumption: carpeted floors, which picks the cooling design day’s radiant time factors (ASHRAE Ch. 18 Tables 19 and 20).');
   choice('dhwSupplyC', project.dhwSupplyC === null, 'Default assumption. It shapes the day-to-day mains scaling only; the annual hot water is the stock’s.');
 
   const input: BuildingInput | null =
@@ -444,6 +447,7 @@ export function resolveProject(project: Project): Resolution {
           leakage75: leakage75(project.airtightness),
           heatRecovery: HEAT_RECOVERY[project.heatRecovery],
           mass: project.mass,
+          carpet: TOOL_CHOICES.carpet,
           indoorRh: INDOOR_RH,
           dhwSupplyC: project.dhwSupplyC ?? TOOL_CHOICES.dhwSupplyC,
           supplyAirC: SUPPLY_AIR_C,

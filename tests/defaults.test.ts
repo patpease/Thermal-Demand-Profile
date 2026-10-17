@@ -16,10 +16,12 @@ describe('type defaults carry their sources', () => {
     }
   });
 
-  it('names what has no source yet instead of inventing it', () => {
+  it('takes people from Ch. 18 Table 1 (standing, light work; walking: 250/200 Btu/h) for every type', () => {
     const r = typeDefaults('office-large', '5A');
-    expect(r.missing).toContain('occupancy.latentPerPerson');
-    expect(r.params.occupancy.latentPerPerson).toBe(0);
+    expect(r.missing).not.toContain('occupancy.latentPerPerson');
+    expect(r.params.occupancy.sensiblePerPerson).toBeCloseTo(73.27, 2);
+    expect(r.params.occupancy.latentPerPerson).toBeCloseTo(58.61, 2);
+    expect(r.sources['occupancy.latentPerPerson']).toMatch(/Table 1/);
   });
 
   it('says where a type borrows', () => {

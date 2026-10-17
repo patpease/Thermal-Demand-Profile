@@ -42,8 +42,8 @@ describe('the input rail', () => {
     const heating = within(tiles).getByText('Peak heating').parentElement!;
     expect(heating.textContent).toContain(format('load', r.metrics.heating.peak, 'IP'));
     expect(heating.textContent).toContain('kBtu/h');
-    // Cooling's design day waits for ASHRAE's tables and says so.
-    expect(within(tiles).getByText('Peak cooling').parentElement!.textContent).toContain('awaiting ASHRAE tables');
+    // Cooling's design day is RTS on the Ch. 18 tables.
+    expect(within(tiles).getByText('Peak cooling').parentElement!.textContent).toMatch(/tons\s*design day · coincident/);
     expect(calls).toEqual([]);
   }, 20_000);
 
@@ -114,7 +114,7 @@ describe('the results tabs (phase 07)', () => {
     expect(design.textContent).toContain('Heating: Envelope');
     // Every chart carries its table; the cooling design day says it waits.
     expect(design.querySelector('table')).toBeTruthy();
-    expect(design.textContent).toContain('waits for ASHRAE');
+    expect(design.textContent).toContain('Cooling: RTS, worst month');
   }, 20_000);
 
   it('keeps scope and limitations off every chart', async () => {

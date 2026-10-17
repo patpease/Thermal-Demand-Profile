@@ -2,14 +2,19 @@
  * Sun position and irradiance on the building's surfaces — ONE implementation,
  * shared by the 8760 and (phase 03) the RTS design days (PLAN §5).
  *
- * Sun position: ASHRAE Handbook—Fundamentals (2017), Ch. 14 — the equation of
- * time, declination, apparent solar time and hour angle as given there.
- * Surface irradiance:
+ * Sun position: ASHRAE Handbook—Fundamentals (2021), Ch. 14 — the equation of
+ * time, declination, apparent solar time and hour angle as given there
+ * (checked against Ch. 18's worked example, `tests/rtsExample.test.ts`).
+ * Surface irradiance (owner, 17 Oct 2026: the 2021 chapter's, for every
+ * calculation):
  *   beam      DNI × cos θ (θ the incidence angle, sun above the horizon)
- *   diffuse   horizontal DHI; on a vertical surface DHI × Y, the Ch. 14 ratio
- *             of vertical to horizontal sky diffuse,
- *             Y = max(0.45, 0.55 + 0.437 cos θ + 0.313 cos² θ)
+ *   diffuse   sky diffuse on a surface of tilt Σ,
+ *             E_d [AI·R_b + (1 − AI)(1 + cos Σ)/2],
+ *             AI = DNI/E_o the anisotropy index, R_b = cos θ / sin β;
+ *             on a roof (Σ = 0, R_b = 1) this is DHI itself
  *   ground    GHI × ρ_g × (1 − cos Σ)/2 with ρ_g = 0.2 (Ch. 14); zero on a roof
+ * sin β under R_b is held at 0.01745 (cos 89°), pvlib-python's `haydavies`
+ * floor for the same model, so a sun on the horizon cannot divide by zero.
  *
  * Each hour is evaluated at its MIDPOINT (i + 0.5 h local standard time): the
  * irradiance in a weather year is the mean over the interval (year.ts).
@@ -24,6 +29,14 @@ export const GROUND_REFLECTANCE = 0.2;
 /** Surface azimuths, degrees clockwise from north. */
 export const AZIMUTH: Readonly<Record<Orientation, number>> = { N: 0, E: 90, S: 180, W: 270 };
 
+/** Extraterrestrial normal irradiance, W/m² (Ch. 14): E_o = 1367 [1 + 0.033 cos(360°(n − 3)/365)]. */
+export function extraterrestrial(n: number): number {
+  return 1367 * (1 + 0.033 * Math.cos(((360 * (n - 3)) / 365) * RAD));
+}
+
+/** pvlib-python `haydavies`: the floor on sin β (cos of the zenith) under R_b. */
+export const MIN_SIN_ALTITUDE = 0.01745;
+
 export interface SunPosition {
   /** Solar altitude, radians; ≤ 0 below the horizon. */
   readonly altitude: number;
@@ -31,6 +44,8 @@ export interface SunPosition {
   readonly east: number;
   readonly north: number;
   readonly up: number;
+  /** Extraterrestrial normal irradiance that day, W/m². */
+  readonly extraterrestrial: number;
 }
 
 /**
@@ -51,6 +66,7 @@ export function sunPosition(n: number, clockHours: number, latitude: number, lon
   return {
     altitude: Math.asin(Math.max(-1, Math.min(1, up))),
     up,
+    extraterrestrial: extraterrestrial(n),
     east: -Math.cos(declination) * Math.sin(h),
     north: Math.sin(declination) * Math.cos(L) - Math.cos(declination) * Math.cos(h) * Math.sin(L),
   };
@@ -61,9 +77,15 @@ export function cosIncidenceVertical(sun: SunPosition, azimuth: number): number 
   return sun.east * Math.sin(azimuth * RAD) + sun.north * Math.cos(azimuth * RAD);
 }
 
-/** ASHRAE Ch. 14 ratio of vertical to horizontal sky diffuse. */
-export function diffuseRatioVertical(cosTheta: number): number {
-  return Math.max(0.45, 0.55 + 0.437 * cosTheta + 0.313 * cosTheta * cosTheta);
+/**
+ * Sky diffuse on a vertical surface, W/m²: E_d [AI·R_b + (1 − AI)/2]
+ * (2021 Ch. 14, as its Ch. 18 example uses it).
+ */
+export function skyDiffuseVertical(sun: SunPosition, cosTheta: number, dni: number, dhi: number): number {
+  if (sun.up <= 0) return dhi * 0.5;
+  const ai = Math.min(1, Math.max(0, dni / sun.extraterrestrial));
+  const rb = Math.max(0, cosTheta) / Math.max(sun.up, MIN_SIN_ALTITUDE);
+  return dhi * (ai * rb + (1 - ai) * 0.5);
 }
 
 export interface SurfaceIrradiance {
@@ -77,7 +99,7 @@ export interface SurfaceIrradiance {
 export function verticalIrradiance(sun: SunPosition, azimuth: number, dni: number, dhi: number, ghi: number): SurfaceIrradiance {
   const c = cosIncidenceVertical(sun, azimuth);
   const beam = sun.up > 0 ? dni * Math.max(0, c) : 0;
-  const diffuse = dhi * diffuseRatioVertical(c) + ghi * GROUND_REFLECTANCE * 0.5;
+  const diffuse = skyDiffuseVertical(sun, c, dni, dhi) + ghi * GROUND_REFLECTANCE * 0.5;
   return { beam, diffuse, cosTheta: c };
 }
 

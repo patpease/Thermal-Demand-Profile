@@ -41,9 +41,9 @@ describe('metrics (PLAN §7)', () => {
     expect(m.heating.coincident.value).toBe(Math.max(...profile.heating));
   });
 
-  it('cooling falls back to the coincident peak while RTS waits for tables, and says so', () => {
-    expect(design.cooling).toBeNull();
-    expect(m.cooling.peakBasis).toBe('coincident');
+  it('cooling is sized on the RTS design day now the Ch. 18 tables are in', () => {
+    expect(design.cooling).not.toBeNull();
+    expect(m.cooling.peakBasis).toBe('design-day');
   });
 
   it('full-load hours are annual ÷ the sizing peak', () => {
@@ -92,7 +92,9 @@ describe('chart series: Simple and Detailed', () => {
     const d = designDaySeries(design, profile);
     const sum = Object.values(d.heating.components).reduce((a, c) => a + c![10]!, 0);
     expect(sum).toBeCloseTo(d.heating.total[10]!, 6);
-    expect(d.cooling).toBeNull();
+    const cool = d.cooling!;
+    const coolSum = Object.values(cool.components).reduce((a, c) => a + c![15]!, 0);
+    expect(coolSum).toBeCloseTo(cool.total[15]!, 6);
     expect(Math.max(...d.dhw.hourly)).toBe(m.dhw.peak.value);
   });
 });

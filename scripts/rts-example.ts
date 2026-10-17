@@ -3,7 +3,7 @@
  * Fundamentals (2021) Ch. 18's single-room example, printed side by side.
  * The pass/fail lines are tests/rtsExample.test.ts; this shows the numbers.
  */
-import { clearSky, designDryBulbs, extraterrestrial } from '../src/engine/rts/clearSky.ts';
+import { clearSky, designDryBulbs } from '../src/engine/rts/clearSky.ts';
 import { periodic } from '../src/engine/rts/cooling.ts';
 import { sunPosition, verticalIrradiance } from '../src/engine/solar.ts';
 import { LIGHTING, SITE, T31, T33A, T33B, T35, TAUS, WALL, JULY_DB, INDOOR_F } from '../tests/fixtures/ch18Example.ts';
@@ -55,25 +55,9 @@ const wallEnd = (clockOf: (h: number) => number) => {
   const input = solAir.map((t) => WALL.u * WALL.areaFt2 * (t - INDOOR_F));
   return { solAir, load: wallLoad(periodic(input, pct(T31.cts))) };
 };
-const atHour = wallEnd((h) => h + 1), atMid = wallEnd((h) => h + 0.5);
+const atHour = wallEnd((h) => h + 1), atMid = wallEnd((h) => h + 0.5); // the app evaluates the half hour (owner, 17 Oct 2026)
 rows('Part 2 end to end: sol-air °F and wall load Btu/h', { 'sa pg': T33B.solAir, sa: atHour.solAir, 'load pg': T33B.load, load: atHour.load, 'load h−½': atMid.load });
 
 console.log(`\nDry bulbs: designDryBulbs(91.6, 20.2) vs Table 29 July, max gap ${maxGap(designDryBulbs(91.6, 20.2), JULY_DB).toFixed(2)} °F`);
 console.log(`Hour 15 window beam, SHGC(θ) 0.400 (page) vs 0.49 × 0.9 = ${(0.49 * 0.9).toFixed(3)} (engine): ${(40 * 122.1 * 0.4).toFixed(0)} vs ${(40 * at[14]!.beam * 0.441).toFixed(0)} Btu/h`);
 
-// The 2021 chapter's sky diffuse on a tilted surface (shown in the example,
-// Ch. 14): E_d,d = E_d [AI·R_b + (1 − AI)(1 + cos Σ)/2], AI = E_b/E_o, R_b = cos θ / sin β.
-const sky2021 = (clock: number) => {
-  const s = sun(clock);
-  if (s.up <= 0) return 0;
-  const sky = clearSky(SITE.dayOfYear, s.altitude, TAUS);
-  const irr = verticalIrradiance(s, WALL.azimuth, sky.dni, sky.dhi, 0);
-  const ai = sky.dni / extraterrestrial(SITE.dayOfYear);
-  const rb = Math.max(0, irr.cosTheta) / s.up;
-  return (sky.dhi * (ai * rb + (1 - ai) * 0.5)) / W_PER_M2;
-};
-const wall2021 = (() => {
-  const solAir = JULY_DB.map((t, h) => { const x = solarAt(h + 1); return t + WALL.alphaOverHo * (x.beam + x.ground + sky2021(h + 1)); });
-  return wallLoad(periodic(solAir.map((t) => WALL.u * WALL.areaFt2 * (t - INDOOR_F)), pct(T31.cts)));
-})();
-rows('Sky diffuse on the wall, 2021 model, and the wall load it gives', { 'sky pg': T33A.skyDiffuse, sky2021: Array.from({ length: 24 }, (_, h) => sky2021(h + 1)), 'load pg': T33B.load, load2021: wall2021 });

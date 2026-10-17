@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { exteriorRtf } from '../src/engine/rts/ch18';
-import { clearSky, designDryBulbs, extraterrestrial } from '../src/engine/rts/clearSky';
+import { clearSky, designDryBulbs } from '../src/engine/rts/clearSky';
 import { periodic } from '../src/engine/rts/cooling';
 import { sunPosition, verticalIrradiance } from '../src/engine/solar';
 import { INDOOR_F, JULY_DB, LIGHTING, SITE, T31, T33A, T33B, T35, TAUS, WALL } from './fixtures/ch18Example';
@@ -30,11 +30,8 @@ function wallSun(clock: number) {
   const ghi = sky.dni * Math.max(0, s.up) + sky.dhi;
   const irr = verticalIrradiance(s, WALL.azimuth, sky.dni, sky.dhi, ghi);
   const ground = ghi * 0.1;
-  // The 2021 chapter's sky diffuse (shown in the example): Ed[AI·Rb + (1 − AI)(1 + cos Σ)/2].
-  const ai = sky.dni / extraterrestrial(SITE.dayOfYear);
-  const sky2021 = s.up > 0 ? sky.dhi * (ai * (Math.max(0, irr.cosTheta) / s.up) + (1 - ai) * 0.5) : 0;
   const f = (w: number) => w / W_PER_M2;
-  return { altitude: (s.altitude * 180) / Math.PI, dni: f(sky.dni), dhi: f(sky.dhi), beam: f(irr.beam), ground: f(ground), sky2017: f(irr.diffuse - ground), sky2021: f(sky2021) };
+  return { altitude: (s.altitude * 180) / Math.PI, dni: f(sky.dni), dhi: f(sky.dhi), beam: f(irr.beam), ground: f(ground), sky: f(irr.diffuse - ground) };
 }
 const HOURS = Array.from({ length: 24 }, (_, h) => wallSun(h + 1));
 const wallLoad = (solAir: readonly number[]) =>
@@ -94,17 +91,15 @@ describe("Ch. 18 example: the engine's sun and sky (evaluated at the clock hour,
     }
   });
 
-  it('sky diffuse on the wall: the 2021 model matches within 0.7; the engine\'s 2017 Y ratio does not (42.0 against 27.5 at 3 PM)', () => {
-    expect(gap(HOURS.map((x) => x.sky2021), T33A.skyDiffuse)).toBeLessThan(0.7);
-    expect(HOURS[14]!.sky2017).toBeCloseTo(42.0, 0);
+  it('sky diffuse on the wall (the 2021 anisotropy model) within 0.7 Btu/h·ft² every hour; 27.6 against 27.5 at 3 PM', () => {
+    expect(gap(HOURS.map((x) => x.sky), T33A.skyDiffuse)).toBeLessThan(0.7);
+    expect(HOURS[14]!.sky).toBeCloseTo(27.5, 0);
   });
 
-  it('the wall end to end: within 1% of the 3 PM load on the 2021 sky, 11% over on the engine\'s', () => {
-    const solAir = (sky: (x: (typeof HOURS)[number]) => number) => JULY_DB.map((t, h) => t + WALL.alphaOverHo * (HOURS[h]!.beam + HOURS[h]!.ground + sky(HOURS[h]!)));
-    const with2021 = wallLoad(solAir((x) => x.sky2021));
-    const with2017 = wallLoad(solAir((x) => x.sky2017));
-    expect(Math.abs(with2021[14]! - 109)).toBeLessThan(1.09);
-    expect(gap(with2021, T33B.load)).toBeLessThan(0.015 * 180);
-    expect(with2017[14]! / 109).toBeCloseTo(1.115, 2);
+  it('the wall end to end, engine sun to cooling load: within 1% at 3 PM and 1.5% of the peak every hour', () => {
+    const solAir = JULY_DB.map((t, h) => t + WALL.alphaOverHo * (HOURS[h]!.beam + HOURS[h]!.ground + HOURS[h]!.sky));
+    const load = wallLoad(solAir);
+    expect(Math.abs(load[14]! - 109)).toBeLessThan(1.09);
+    expect(gap(load, T33B.load)).toBeLessThan(0.015 * 180);
   });
 });

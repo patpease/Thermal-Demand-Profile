@@ -23,12 +23,18 @@ const decay = (k: number) => {
   return raw.map((v) => v / sum);
 };
 const identity = Array.from({ length: 24 }, (_, j) => (j === 0 ? 1 : 0));
-const synthetic = (series: number[], radiant = 0.5): RtsTables => ({
-  source: 'synthetic test series',
-  cts: { wall: series, roof: series },
-  rtf: Object.fromEntries((['very-light', 'light', 'medium', 'heavy', 'very-heavy'] as const).map((c) => [c, { solar: series, nonsolar: series }])) as unknown as RtsTables['rtf'],
-  radiant: { people: radiant, lighting: radiant, equipment: radiant, wallConduction: radiant, roofConduction: radiant, windowConduction: radiant, solarBeam: 1, solarDiffuse: radiant },
-});
+const synthetic = (series: number[], radiant = 0.5): RtsTables => {
+  const pair = { solar: series, nonsolar: series };
+  const byCarpet = <T,>(v: T) => ({ carpet: v, 'no-carpet': v });
+  const byClass = <T,>(v: T) => ({ light: v, medium: v, heavy: v });
+  return {
+    source: 'synthetic test series',
+    cts: { wall: series, roof: series },
+    exterior: byClass(byCarpet({ 10: pair, 50: pair, 90: pair })),
+    interior: byClass(byCarpet(series)),
+    radiant: { people: radiant, lighting: radiant, equipment: radiant, wallConduction: radiant, roofConduction: radiant, window: { shgcAbove05: radiant, otherwise: radiant }, solarBeam: 1 },
+  };
+};
 
 describe('ASHRAE clear sky (Ch. 14)', () => {
   it('extraterrestrial irradiance peaks in early January', () => {
@@ -150,10 +156,11 @@ describe('the heating design day (ASHRAE steady state)', () => {
 });
 
 describe('design conditions and the missing tables', () => {
-  it('cooling waits for the Ch. 18 tables rather than guessing them', () => {
+  it('cooling runs on the Ch. 18 tables, and waits when handed none', () => {
     const d = designDays(input, w);
-    expect(d.cooling).toBeNull();
-    expect(d.coolingStatus).toBe('awaiting-tables');
+    expect(d.coolingStatus).toBe('ok');
+    expect(d.cooling!.tablesSource).toMatch(/Tables 19 and 20/);
+    expect(designDays(input, w, { tables: null }).coolingStatus).toBe('awaiting-tables');
   });
 
   it('labels derived conditions as derived, and lets a DDY win', () => {

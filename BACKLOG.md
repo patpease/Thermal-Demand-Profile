@@ -8,7 +8,7 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 | 00 | Scaffold: Vite + React 19 + TS, vitest, wrangler (three quiet-failure settings), tokens, mark, CSP without `unsafe-inline` | **Done** |
 | 01 | `@peasestudio/weather`: EPW, DDY, Open-Meteo year, geocoder, derived design conditions; restore RH, DNI, DHI | **Done** |
 | 02 | Engine: geometry → five surfaces → UA; two-zone 5R1C with components; DHW; type-mix blend; golden case vs Thermal Network archetypes | **Done** — defaults partly open |
-| 03 | RTS design days: clear sky, CTS, RTF, ASHRAE heating, latent; golden case = Fundamentals Ch. 18 RTS example | **Built — cooling awaits the Ch. 18 tables and its golden case** |
+| 03 | RTS design days: clear sky, CTS, RTF, ASHRAE heating, latent; golden case = Fundamentals Ch. 18 RTS example | **Built — cooling on the Ch. 18 tables (17 Oct); golden case = the §9.1 example** |
 | 04 | Design and typical days, Simple/Detailed, metrics, Learn tab with scope and limitations | |
 | 05 | Current-weather TMY: 10-year composite, edge-cached | **Done** — method gaps listed below |
 | 06 | Input rail: all groups, type mix editor, source chips, IP/SI | **Done** — envelope waits on cited defaults |
@@ -87,8 +87,8 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   infiltration and outdoor air at the MCWB humidity.
 - The RTS method is tested on synthetic series: components sum to totals,
   a day's load equals its gain, delay never raises the peak, worst month
-  chosen. The golden case (Ch. 18's worked example within 1%) waits for the
-  tables.
+  chosen. The golden case is Ch. 18's §9.1 example (`tests/rtsExample.test.ts`):
+  the wall end to end within 1% at 3 PM.
 - Verified: typecheck, 156 tests, build.
 
 ## Phase 08b — done
@@ -174,9 +174,8 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 ## Findings for the owner (phase 07)
 
 - **The placeholder mark is now in every chart export** (PNG and SVG footer).
-- **The cooling design-day panel is empty** until the Ch. 18 RTF tables
-  arrive; it says so in the chart. Peak cooling's tile shows "—".
-- **Simultaneous load on the example is small** (514 h, 8.5 tons): the HRC
+- ~~The cooling design-day panel is empty~~ — it draws since 17 Oct.
+- **Simultaneous load on the example is small** (518 h since 17 Oct, was 514; 8.5 tons): the HRC
   curve occupies the first ~6% of the hours axis. The axis stays the full
   8,760 h so the share of the year reads true.
 
@@ -288,12 +287,12 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   sums to 1; the CTS centroid matches ISO 13786's lag to 0.01 h; mass lags
   and damps as it should (metal panel 0.6 h, brick on block 10.4 h).
 - **RTF in (17 Oct 2026)**: Tables 19, 20 and 21 (2021 Fundamentals),
-  transcribed from the owner's copy into `src/engine/rts/ch18.ts`; all 42
-  columns sum to 100 (`tests/ch18.test.ts`). Not wired yet: the radiant
-  splits and three choices below are still open.
-- Still waiting on: the radiant splits, so cooling
-  still reports `awaiting-tables`. When the owner's Ch. 18 tables arrive,
-  compare their CTS with these for the nearest assembly.
+  transcribed into `src/engine/rts/ch18.ts`; all 42 columns sum to 100
+  (`tests/ch18.test.ts`). **Wired the same day** (`rts/tables.ts`,
+  `RTS_TABLES`) with the owner's choices — see "RTS choices" below.
+- Ch. 18's CTS Tables 16 and 17 are not transcribed; the generated CTS
+  stay in use. When they arrive, compare them with these for the nearest
+  assembly.
 
 ## Findings for the owner (phase 03)
 
@@ -354,40 +353,55 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
     sit 9 / 14 away. The engine follows the text (nonsolar).
   - **Sun position and clear sky match** (beam, horizontal diffuse, ground
     within 2%). The page's AST runs 1.6 min behind its own formula.
-  - **Sky diffuse on a wall is the gap**: the engine uses the 2017 chapter's
-    Y ratio; the 2021 example uses E_d[AI·R_b + (1 − AI)(1 + cos Σ)/2].
-    At 3 PM 42.0 against 27.5 Btu/h·ft², so the wall load is 11% high
-    end to end; with the 2021 model it is within 0.2%.
-  - **Sun at the half hour**: the design day evaluates hour i at i + 0.5 h
-    (the 8760's convention, right for interval means); the Handbook
-    evaluates hour k at k:00. At 3 PM the wall load moves 109 → 107.
+  - **Sky diffuse on a wall was the gap**: the 2017 chapter's Y ratio gave
+    42.0 against the page's 27.5 Btu/h·ft² at 3 PM (wall load 11% high).
+    **Fixed 17 Oct (owner: 2021 for everything)**: `solar.ts` takes
+    E_d[AI·R_b + (1 − AI)(1 + cos Σ)/2] for the 8760 and the design days;
+    the wall end to end is within 0.2% at 3 PM. The test office's 8760
+    cooling moved 48.2 → 45.7 kWh/m² (re-pinned). sin β under R_b is held
+    at 0.01745 (pvlib-python's `haydavies` floor).
+  - **Sun at the half hour, kept (owner, 17 Oct: one convention for all
+    calculations)**: hour i is evaluated at i + 0.5 h; the Handbook uses
+    k:00. On the example wall that is 109 → 95 Btu/h at 3 PM, and the
+    peak 180 (hour 18) → 175 (hour 19): about 3% lower, an hour later.
   - **Window SHGC**: the engine's 0.9 × SHGC is 0.441 against the page's
     SHGC(58.7°) = 0.400 — beam +11% at 3 PM until Ch. 15 Table 10 arrives.
-- **RTF choices, owner to decide**: (1) the five ISO mass classes onto
-  Ch. 18's three (very-light → light, very-heavy → heavy?); (2) carpet:
-  an input, or a stated default; (3) % glass from WWR: nearest of
-  10/50/90 or interpolated; (4) the core zone: Table 19's interior
-  columns, if design days become two-zone; (5) lighting: which Table 3
-  luminaire (middle values, as the page says); (6) equipment: Table 14's
-  office with fan (0.10) or without (0.30), or 0.1–0.8 by type; (7) people:
-  Table 14's 0.60 or Table 1's by activity, and Table 1's latent (which row
-  per building type) to replace today's 0; (8) Table 2 LPDs and Table 11
-  load factors: whether they replace or sit beside today's type presets.
+- **RTS choices (owner, 17 Oct 2026), all in `rts/tables.ts`**: (1) ISO
+  mass classes onto Ch. 18's three, very-light → light, very-heavy →
+  heavy; (2) carpet by default (`TOOL_CHOICES.carpet`, chipped "default";
+  no rail control yet); (3) % glass = window ÷ gross wall, interpolated
+  between the 10/50/90 columns, held at the ends; (4) the core takes Table
+  19's interior columns — roof, people, lights, equipment and outdoor air
+  divide by floor share, walls, windows, sun and infiltration are the
+  perimeter's; (5) lighting radiant 0.575, Table 3 linear pendant LED mid
+  range; (6) equipment 0.30 (Table 14, office without fan); (7) people
+  from Table 1 "Standing, light work; walking", 250/200 Btu/h for every
+  type (replacing the gain sheets' sensible) and its radiant 58% (low air
+  velocity); (8) Tables 2, 11, 12, 15 reference only in v1; (11) the
+  engine follows the text (nonsolar RTS) where the example's tables slip.
+- **Found on wiring it**: the test office's cooling design day is 376 tons
+  (June, 15:00) against the 8760's coincident 466 tons at 08:00 on 8 July
+  — the morning pull-down after the setback, as with heating. Both shown,
+  labelled (rule 5).
+- **Open from the RTS choices**: carpet for residential types (owner said
+  "commercial"; residential takes carpet too until told otherwise); Table
+  1's radiant % at low vs high air velocity (low taken); window radiant at
+  SHGC exactly 0.5 (Table 14 says > 0.5 and < 0.5; 0.5 takes the < row).
 - ~~DHW intensities by building type~~ — Thermal Network Studio's
   (ComStock/ResStock), owner 15 Oct.
 - **Envelope U-values and SHGC by vintage / code basis** — no cited source in
   the suite. Proposal: the PNNL prototype scorecards workbook Heat Balance
   Studio imported from (envelope, infiltration and outdoor air by prototype,
   climate zone and 90.1 edition). Tests use a stated fixture until then.
-- **Latent heat per person** (ASHRAE Fundamentals Ch. 18 Table 1) — entered
-  as 0 and listed as missing.
+- ~~Latent heat per person~~ — Ch. 18 Table 1, owner 17 Oct.
 - **Ventilation rates per type** (62.1 Table 6.2.2.1) — the office line is
   applied to every type meanwhile, said so in its source.
 - **Mass class by type** — no default yet; Thermal Network Studio's
   capacitance priors (100–250 kJ/K·m²) could map onto ISO classes.
-- **Ch. 15 angular SHGC(θ) and SHGC_D**, and **Ch. 18 radiant fractions** —
-  with the CTS/RTF tables. Meanwhile ISO 13790's F_w = 0.9 and its 50/50
-  internal split.
+- **Ch. 15 angular SHGC(θ) and SHGC_D** (Table 10) — meanwhile ISO
+  13790's F_w = 0.9 in the 8760 and the design days (beam +11% on the
+  example at 3 PM). Ch. 18 radiant fractions are in (17 Oct) for the RTS;
+  the 8760 keeps ISO 13790's 50/50 internal split.
 - **Wall and roof colour** default (sol-air α/h_o light 0.026, dark 0.052):
   the fixture uses dark.
 - **Mass classes: ISO 13790 Table 12 has 80/110/165/260/370 kJ/K·m²**; the

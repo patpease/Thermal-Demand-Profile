@@ -7,6 +7,7 @@
  * missing value enters as 0 and the run carries the list.
  */
 import { buildingType, ARCHETYPE_SOURCE, DHW_PROFILES } from './buildingTypes.ts';
+import { PEOPLE_DEFAULT, peopleW, TABLE_1_SOURCE } from './ch18Gains.ts';
 import { GAIN_PRESETS } from './generated/gainPresets.ts';
 import { STOCK, STOCK_RELEASES } from './generated/stock.ts';
 import type { RoofConstructionId, WallConstructionId } from './constructions.ts';
@@ -63,6 +64,9 @@ export const CONSTRUCTION_BY_MASS = {
   'very-heavy': { wall: 'brick-cmu', roof: 'concrete-deck' },
 } as const satisfies Record<MassClass, { wall: WallConstructionId; roof: RoofConstructionId }>;
 
+/** Owner, 17 Oct 2026: one Table 1 row for every type's people. */
+const PEOPLE_SOURCE = `${TABLE_1_SOURCE}: ${PEOPLE_DEFAULT.activity} (${PEOPLE_DEFAULT.sensible}/${PEOPLE_DEFAULT.latent} Btu/h sensible/latent)`;
+
 export interface ResolvedType {
   readonly params: TypeParams;
   /** Field path → where its default came from. */
@@ -76,7 +80,7 @@ export function typeDefaults(id: BuildingTypeId, zone: ClimateZone, share = 1): 
   const g = GAIN_PRESETS.find((p) => p.id === t.gainPreset);
   if (!g) throw new Error(`No gain preset "${t.gainPreset}" for ${id}`);
   const stock = STOCK[id][zone];
-  const missing: string[] = ['occupancy.latentPerPerson'];
+  const missing: string[] = [];
   const need = (v: number | null, field: string) => {
     if (v === null) missing.push(field);
     return v ?? 0;
@@ -87,8 +91,9 @@ export function typeDefaults(id: BuildingTypeId, zone: ClimateZone, share = 1): 
     share,
     occupancy: {
       areaPerPerson: need(g.areaPerPerson.value, 'occupancy.areaPerPerson'),
-      sensiblePerPerson: need(g.sensiblePerPerson.value, 'occupancy.sensiblePerPerson'),
-      latentPerPerson: 0,
+      // Owner, 17 Oct 2026: Ch. 18 Table 1's standing/walking row for every type.
+      sensiblePerPerson: peopleW(PEOPLE_DEFAULT).sensible,
+      latentPerPerson: peopleW(PEOPLE_DEFAULT).latent,
       schedule: g.schedules.occupancy.values,
     },
     lighting: { density: need(g.lighting.value, 'lighting.density'), schedule: g.schedules.lighting.values },
@@ -103,7 +108,8 @@ export function typeDefaults(id: BuildingTypeId, zone: ClimateZone, share = 1): 
     params,
     sources: {
       'occupancy.areaPerPerson': g.areaPerPerson.citation,
-      'occupancy.sensiblePerPerson': g.sensiblePerPerson.citation,
+      'occupancy.sensiblePerPerson': PEOPLE_SOURCE,
+      'occupancy.latentPerPerson': PEOPLE_SOURCE,
       'occupancy.schedule': g.schedules.occupancy.source,
       'lighting.density': g.lighting.citation,
       'lighting.schedule': g.schedules.lighting.source,
