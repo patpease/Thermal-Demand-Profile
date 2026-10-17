@@ -287,7 +287,11 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   the gap halves with the time step); closed-form single slab; every series
   sums to 1; the CTS centroid matches ISO 13786's lag to 0.01 h; mass lags
   and damps as it should (metal panel 0.6 h, brick on block 10.4 h).
-- Still waiting on: RTF (solar, nonsolar) and the radiant splits, so cooling
+- **RTF in (17 Oct 2026)**: Tables 19, 20 and 21 (2021 Fundamentals),
+  transcribed from the owner's copy into `src/engine/rts/ch18.ts`; all 42
+  columns sum to 100 (`tests/ch18.test.ts`). Not wired yet: the radiant
+  splits and three choices below are still open.
+- Still waiting on: the radiant splits, so cooling
   still reports `awaiting-tables`. When the owner's Ch. 18 tables arrive,
   compare their CTS with these for the nearest assembly.
 
@@ -329,8 +333,17 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   shapefile carries the county polygons (`ClimateZones.shp`); today such a
   site falls back to degree days.
 
-- **ASHRAE CTS and RTF tables** (Fundamentals Ch. 18 representative tables)
-  for phase 03. To be supplied if they cannot be sourced citeably.
+- ~~ASHRAE RTF tables~~ — Tables 19–21 supplied by the owner, 17 Oct.
+  Still needed from Ch. 18: **Table 14** (radiative/convective splits of
+  each gain, incl. conduction and solar), the **lighting** and
+  **equipment** radiant fractions it refers to (Tables 3 and 8–11 or
+  wherever 2021 puts them), **Table 1** (people, sensible/latent), and the
+  **worked RTS example** (inputs and results) for the 1% golden case.
+- **RTF choices, owner to decide**: (1) the five ISO mass classes onto
+  Ch. 18's three (very-light → light, very-heavy → heavy?); (2) carpet:
+  an input, or a stated default; (3) % glass from WWR: nearest of
+  10/50/90 or interpolated; (4) the core zone: Table 19's interior
+  columns, if design days become two-zone.
 - ~~DHW intensities by building type~~ — Thermal Network Studio's
   (ComStock/ResStock), owner 15 Oct.
 - **Envelope U-values and SHGC by vintage / code basis** — no cited source in

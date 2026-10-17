@@ -12,6 +12,10 @@
  * The CTS part is no longer blocking: the tool generates its own from stated
  * assemblies (`cts.ts`, `generated/cts.ts`) at the owner's request. RTF and
  * the radiant splits still wait.
+ *
+ * RTF arrived 17 Oct 2026 (Tables 19–21, `ch18.ts`). Still null until the
+ * radiant splits (Table 14) and the choices in BACKLOG (mass-class mapping,
+ * carpet, % glass) are settled.
  */
 import type { MassClass } from '../../model/types.ts';
 
