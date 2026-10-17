@@ -1,0 +1,50 @@
+{
+  "name": "thermal-demand-profile-studio",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Hourly heating, cooling and hot water demand for a year: 8760 load profiles, design days and heat recovery sizing, in the browser and over an API.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "preview": "vite preview --port 4187 --strictPort",
+    "preview:worker": "npm run build && wrangler dev --port 8791",
+    "deploy": "npm run build && wrangler deploy",
+    "brand:icons": "node scripts/brand-icons.ts",
+    "check:weather": "node scripts/check-weather-file.ts",
+    "import:gains": "node scripts/import-gain-data.mjs",
+    "import:stock": "node scripts/stock/import.ts",
+    "stock:vendor": "node scripts/stock/vendor.ts ../thermal-network-studio",
+    "generate:cts": "node scripts/generate-cts.ts",
+    "climate-zones:extract": "node scripts/climate-zones/extract.ts",
+    "import:climate-zones": "node scripts/climate-zones/import.ts",
+    "budget": "node scripts/budget.ts",
+    "check:rts-example": "node scripts/rts-example.ts"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-serif": "^5.3.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.6",
+    "@types/node": "^26.4.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.5",
+    "@vitejs/plugin-react": "^6.1.1",
+    "jsdom": "^30.0.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.2.2",
+    "vitest": "^4.1.11",
+    "wrangler": "^4.127.1"
+  }
+}

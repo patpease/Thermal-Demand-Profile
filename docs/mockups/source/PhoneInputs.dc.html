@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thermal Demand Profile Studio · phone inputs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2F6E8A}a:hover{color:#0C2A24}
+input,select,button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #2B3A35; color: #0C2A24; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.5; position: relative; overflow: hidden">
+
+<div aria-hidden="true" style="padding: 14px 10px; opacity: 0.35; color: #FBF9F3">
+<span style="font-family: 'IBM Plex Serif', Georgia, serif; font-size: 22px">Thermal Demand Profile Studio</span>
+</div>
+
+<section role="dialog" aria-label="Inputs" style="position: absolute; left: 0; right: 0; bottom: 0; height: 760px; background: #FBF9F3; border-radius: 16px 16px 0 0; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: center; padding-top: 8px"><span style="width: 40px; height: 4px; border-radius: 2px; background: #CBD3CB"></span></div>
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px 8px 16px">
+<h2 style="margin: 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 400; font-size: 20px">Inputs</h2>
+<a href="PhoneResults.dc.html" style="min-height: 44px; padding: 0 14px; border-radius: 8px; background: #0C2A24; color: #FBF9F3; font-size: 12px; font-weight: 600; display: flex; align-items: center; text-decoration: none">See results</a>
+</div>
+
+<nav aria-label="Input groups" style="display: flex; gap: 6px; padding: 0 10px 10px; overflow-x: auto; border-bottom: 1px solid #D8DED6">
+<a href="#" style="flex: 0 0 auto; min-height: 36px; padding: 0 12px; border-radius: 999px; background: #E4E0D6; color: #3C534B; font-size: 12px; display: flex; align-items: center; text-decoration: none">Location ✓</a>
+<a href="#" style="flex: 0 0 auto; min-height: 36px; padding: 0 12px; border-radius: 999px; background: #E4E0D6; color: #3C534B; font-size: 12px; display: flex; align-items: center; text-decoration: none">Building ✓</a>
+<a href="#" aria-current="step" style="flex: 0 0 auto; min-height: 36px; padding: 0 12px; border-radius: 999px; background: #0C2A24; color: #FBF9F3; font-size: 12px; display: flex; align-items: center; text-decoration: none">Geometry</a>
+<a href="#" style="flex: 0 0 auto; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #CBD3CB; color: #3C534B; font-size: 12px; display: flex; align-items: center; text-decoration: none">Envelope</a>
+<a href="#" style="flex: 0 0 auto; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #CBD3CB; color: #3C534B; font-size: 12px; display: flex; align-items: center; text-decoration: none">Gains</a>
+<a href="#" style="flex: 0 0 auto; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid #CBD3CB; color: #3C534B; font-size: 12px; display: flex; align-items: center; text-decoration: none">Weather</a>
+</nav>
+
+<div style="flex: 1; overflow: hidden; padding: 12px 16px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5B6E66">3 · Geometry</span>
+<sc-for list="{{fields}}" as="f" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-bottom: 1px dashed #E4E0D6">
+<label for="{{f.id}}" style="font-size: 12px; color: #3C534B; display: flex; justify-content: space-between"><span>{{f.label}}</span><span style="font-size: 10.5px; color: #5B6E66">{{f.note}}</span></label>
+<div style="display: flex; align-items: center; gap: 8px">
+<input id="{{f.id}}" inputmode="decimal" value="{{f.value}}" style="flex: 1; min-height: 44px; padding: 0 12px; border: 1px solid #CBD3CB; border-radius: 8px; background: #FFFFFF; color: #0C2A24; font-size: 16px; text-align: right">
+<span style="width: 36px; font-size: 12px; color: #5B6E66">{{f.unit}}</span>
+</div>
+</div>
+</sc-for>
+<p style="margin: 8px 0 0; font-size: 11px; color: #5B6E66">Envelope 155,000 ft²: walls 113,333 (windows 45,333), roof and ground 20,833 each</p>
+</div>
+
+<div style="padding: 10px 10px 24px; border-top: 1px solid #D8DED6; display: flex; gap: 8px">
+<button style="flex: 1; min-height: 48px; border: 1px solid #CBD3CB; border-radius: 10px; background: #FFFFFF; color: #0C2A24; font-size: 13px">‹ Building</button>
+<button style="flex: 1; min-height: 48px; border: 0; border-radius: 10px; background: #2F6E8A; color: #FFFFFF; font-size: 13px; font-weight: 600">Envelope ›</button>
+</div>
+</section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      fields: [
+        { id: 'p-gfa', label: 'Gross floor area', note: 'required', value: '250,000', unit: 'ft²' },
+        { id: 'p-storeys', label: 'Storeys', note: '', value: '12', unit: '' },
+        { id: 'p-ftf', label: 'Floor-to-floor', note: 'default', value: '13.0', unit: 'ft' },
+        { id: 'p-wwr', label: 'Window-to-wall ratio', note: 'required', value: '40', unit: '%' },
+        { id: 'p-ff', label: 'Form factor', note: 'envelope ÷ GFA · required', value: '0.62', unit: '' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

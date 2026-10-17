@@ -1,0 +1,3142 @@
+fips,state,county,zone,moisture
+01001,Alabama,Autauga,3,A
+01003,Alabama,Baldwin,2,A
+01005,Alabama,Barbour,3,A
+01007,Alabama,Bibb,3,A
+01009,Alabama,Blount,3,A
+01011,Alabama,Bullock,3,A
+01013,Alabama,Butler,3,A
+01015,Alabama,Calhoun,3,A
+01017,Alabama,Chambers,3,A
+01019,Alabama,Cherokee,3,A
+01021,Alabama,Chilton,3,A
+01023,Alabama,Choctaw,3,A
+01025,Alabama,Clarke,3,A
+01027,Alabama,Clay,3,A
+01029,Alabama,Cleburne,3,A
+01031,Alabama,Coffee,2,A
+01033,Alabama,Colbert,3,A
+01035,Alabama,Conecuh,3,A
+01037,Alabama,Coosa,3,A
+01039,Alabama,Covington,2,A
+01041,Alabama,Crenshaw,3,A
+01043,Alabama,Cullman,3,A
+01045,Alabama,Dale,2,A
+01047,Alabama,Dallas,3,A
+01049,Alabama,DeKalb,3,A
+01051,Alabama,Elmore,3,A
+01053,Alabama,Escambia,2,A
+01055,Alabama,Etowah,3,A
+01057,Alabama,Fayette,3,A
+01059,Alabama,Franklin,3,A
+01061,Alabama,Geneva,2,A
+01063,Alabama,Greene,3,A
+01065,Alabama,Hale,3,A
+01067,Alabama,Henry,2,A
+01069,Alabama,Houston,2,A
+01071,Alabama,Jackson,3,A
+01073,Alabama,Jefferson,3,A
+01075,Alabama,Lamar,3,A
+01077,Alabama,Lauderdale,3,A
+01079,Alabama,Lawrence,3,A
+01081,Alabama,Lee,3,A
+01083,Alabama,Limestone,3,A
+01085,Alabama,Lowndes,3,A
+01087,Alabama,Macon,3,A
+01089,Alabama,Madison,3,A
+01091,Alabama,Marengo,3,A
+01093,Alabama,Marion,3,A
+01095,Alabama,Marshall,3,A
+01097,Alabama,Mobile,2,A
+01099,Alabama,Monroe,3,A
+01101,Alabama,Montgomery,3,A
+01103,Alabama,Morgan,3,A
+01105,Alabama,Perry,3,A
+01107,Alabama,Pickens,3,A
+01109,Alabama,Pike,3,A
+01111,Alabama,Randolph,3,A
+01113,Alabama,Russell,3,A
+01115,Alabama,St. Clair,3,A
+01117,Alabama,Shelby,3,A
+01119,Alabama,Sumter,3,A
+01121,Alabama,Talladega,3,A
+01123,Alabama,Tallapoosa,3,A
+01125,Alabama,Tuscaloosa,3,A
+01127,Alabama,Walker,3,A
+01129,Alabama,Washington,3,A
+01131,Alabama,Wilcox,3,A
+01133,Alabama,Winston,3,A
+02013,Alaska,Aleutians East,7,
+02016,Alaska,Aleutians West,7,
+02020,Alaska,Anchorage,7,
+02050,Alaska,Bethel,7,
+02060,Alaska,Bristol Bay,7,
+02068,Alaska,Denali,8,
+02070,Alaska,Dillingham,7,
+02090,Alaska,Fairbanks North Star,8,
+02100,Alaska,Haines,6,A
+02105,Alaska,Hoonah-Angoon,6,A
+02110,Alaska,Juneau,6,A
+02122,Alaska,Kenai Peninsula,7,
+02130,Alaska,Ketchikan Gateway,5,C
+02150,Alaska,Kodiak Island,6,A
+02164,Alaska,Lake and Peninsula,7,
+02170,Alaska,Matanuska-Susitna,7,
+02180,Alaska,Nome,8,
+02185,Alaska,North Slope,8,
+02188,Alaska,Northwest Arctic,8,
+02195,Alaska,Petersburg,6,A
+02198,Alaska,Prince of Wales-Hyder,5,C
+02220,Alaska,Sitka,5,C
+02230,Alaska,Skagway,6,A
+02240,Alaska,Southeast Fairbanks,8,
+02261,Alaska,Valdez-Cordova,7,
+02275,Alaska,Wrangell,6,A
+02282,Alaska,Yakutat,7,
+02290,Alaska,Yukon-Koyukuk,8,
+04001,Arizona,Apache,5,B
+04003,Arizona,Cochise,3,B
+04005,Arizona,Coconino,5,B
+04007,Arizona,Gila,4,B
+04009,Arizona,Graham,3,B
+04011,Arizona,Greenlee,3,B
+04012,Arizona,La Paz,2,B
+04013,Arizona,Maricopa,2,B
+04015,Arizona,Mohave,3,B
+04017,Arizona,Navajo,5,B
+04019,Arizona,Pima,2,B
+04021,Arizona,Pinal,2,B
+04023,Arizona,Santa Cruz,3,B
+04025,Arizona,Yavapai,4,B
+04027,Arizona,Yuma,2,B
+05001,Arkansas,Arkansas,3,A
+05003,Arkansas,Ashley,3,A
+05005,Arkansas,Baxter,4,A
+05007,Arkansas,Benton,4,A
+05009,Arkansas,Boone,4,A
+05011,Arkansas,Bradley,3,A
+05013,Arkansas,Calhoun,3,A
+05015,Arkansas,Carroll,4,A
+05017,Arkansas,Chicot,3,A
+05019,Arkansas,Clark,3,A
+05021,Arkansas,Clay,3,A
+05023,Arkansas,Cleburne,3,A
+05025,Arkansas,Cleveland,3,A
+05027,Arkansas,Columbia,3,A
+05029,Arkansas,Conway,3,A
+05031,Arkansas,Craighead,3,A
+05033,Arkansas,Crawford,3,A
+05035,Arkansas,Crittenden,3,A
+05037,Arkansas,Cross,3,A
+05039,Arkansas,Dallas,3,A
+05041,Arkansas,Desha,3,A
+05043,Arkansas,Drew,3,A
+05045,Arkansas,Faulkner,3,A
+05047,Arkansas,Franklin,3,A
+05049,Arkansas,Fulton,4,A
+05051,Arkansas,Garland,3,A
+05053,Arkansas,Grant,3,A
+05055,Arkansas,Greene,3,A
+05057,Arkansas,Hempstead,3,A
+05059,Arkansas,Hot Spring,3,A
+05061,Arkansas,Howard,3,A
+05063,Arkansas,Independence,3,A
+05065,Arkansas,Izard,4,A
+05067,Arkansas,Jackson,3,A
+05069,Arkansas,Jefferson,3,A
+05071,Arkansas,Johnson,3,A
+05073,Arkansas,Lafayette,3,A
+05075,Arkansas,Lawrence,3,A
+05077,Arkansas,Lee,3,A
+05079,Arkansas,Lincoln,3,A
+05081,Arkansas,Little River,3,A
+05083,Arkansas,Logan,3,A
+05085,Arkansas,Lonoke,3,A
+05087,Arkansas,Madison,4,A
+05089,Arkansas,Marion,4,A
+05091,Arkansas,Miller,3,A
+05093,Arkansas,Mississippi,3,A
+05095,Arkansas,Monroe,3,A
+05097,Arkansas,Montgomery,3,A
+05099,Arkansas,Nevada,3,A
+05101,Arkansas,Newton,4,A
+05103,Arkansas,Ouachita,3,A
+05105,Arkansas,Perry,3,A
+05107,Arkansas,Phillips,3,A
+05109,Arkansas,Pike,3,A
+05111,Arkansas,Poinsett,3,A
+05113,Arkansas,Polk,3,A
+05115,Arkansas,Pope,3,A
+05117,Arkansas,Prairie,3,A
+05119,Arkansas,Pulaski,3,A
+05121,Arkansas,Randolph,3,A
+05123,Arkansas,St. Francis,3,A
+05125,Arkansas,Saline,3,A
+05127,Arkansas,Scott,3,A
+05129,Arkansas,Searcy,4,A
+05131,Arkansas,Sebastian,3,A
+05133,Arkansas,Sevier,3,A
+05135,Arkansas,Sharp,3,A
+05137,Arkansas,Stone,4,A
+05139,Arkansas,Union,3,A
+05141,Arkansas,Van Buren,3,A
+05143,Arkansas,Washington,4,A
+05145,Arkansas,White,3,A
+05147,Arkansas,Woodruff,3,A
+05149,Arkansas,Yell,3,A
+06001,California,Alameda,3,C
+06003,California,Alpine,6,B
+06005,California,Amador,4,B
+06007,California,Butte,3,B
+06009,California,Calaveras,4,B
+06011,California,Colusa,3,B
+06013,California,Contra Costa,3,B
+06015,California,Del Norte,4,C
+06017,California,El Dorado,4,B
+06019,California,Fresno,3,B
+06021,California,Glenn,3,B
+06023,California,Humboldt,4,C
+06025,California,Imperial,2,B
+06027,California,Inyo,4,B
+06029,California,Kern,3,B
+06031,California,Kings,3,B
+06033,California,Lake,4,B
+06035,California,Lassen,5,B
+06037,California,Los Angeles,3,B
+06039,California,Madera,3,B
+06041,California,Marin,3,C
+06043,California,Mariposa,4,B
+06045,California,Mendocino,3,C
+06047,California,Merced,3,B
+06049,California,Modoc,5,B
+06051,California,Mono,6,B
+06053,California,Monterey,3,C
+06055,California,Napa,3,C
+06057,California,Nevada,5,B
+06059,California,Orange,3,B
+06061,California,Placer,3,B
+06063,California,Plumas,5,B
+06065,California,Riverside,3,B
+06067,California,Sacramento,3,B
+06069,California,San Benito,3,C
+06071,California,San Bernardino,3,B
+06073,California,San Diego,3,B
+06075,California,San Francisco,3,C
+06077,California,San Joaquin,3,B
+06079,California,San Luis Obispo,3,C
+06081,California,San Mateo,3,C
+06083,California,Santa Barbara,3,C
+06085,California,Santa Clara,3,C
+06087,California,Santa Cruz,3,C
+06089,California,Shasta,3,B
+06091,California,Sierra,5,B
+06093,California,Siskiyou,5,B
+06095,California,Solano,3,B
+06097,California,Sonoma,3,C
+06099,California,Stanislaus,3,B
+06101,California,Sutter,3,B
+06103,California,Tehama,3,B
+06105,California,Trinity,4,B
+06107,California,Tulare,3,B
+06109,California,Tuolumne,4,B
+06111,California,Ventura,3,C
+06113,California,Yolo,3,B
+06115,California,Yuba,3,B
+08001,Colorado,Adams,5,B
+08003,Colorado,Alamosa,6,B
+08005,Colorado,Arapahoe,5,B
+08007,Colorado,Archuleta,6,B
+08009,Colorado,Baca,4,B
+08011,Colorado,Bent,4,B
+08013,Colorado,Boulder,5,B
+08014,Colorado,Broomfield,5,B
+08015,Colorado,Chaffee,6,B
+08017,Colorado,Cheyenne,5,B
+08019,Colorado,Clear Creek,7,
+08021,Colorado,Conejos,6,B
+08023,Colorado,Costilla,6,B
+08025,Colorado,Crowley,5,B
+08027,Colorado,Custer,5,B
+08029,Colorado,Delta,5,B
+08031,Colorado,Denver,5,B
+08033,Colorado,Dolores,6,B
+08035,Colorado,Douglas,5,B
+08037,Colorado,Eagle,6,B
+08039,Colorado,Elbert,5,B
+08041,Colorado,El Paso,5,B
+08043,Colorado,Fremont,5,B
+08045,Colorado,Garfield,5,B
+08047,Colorado,Gilpin,5,B
+08049,Colorado,Grand,7,
+08051,Colorado,Gunnison,7,
+08053,Colorado,Hinsdale,7,
+08055,Colorado,Huerfano,5,B
+08057,Colorado,Jackson,7,
+08059,Colorado,Jefferson,5,B
+08061,Colorado,Kiowa,5,B
+08063,Colorado,Kit Carson,5,B
+08065,Colorado,Lake,7,
+08067,Colorado,La Plata,5,B
+08069,Colorado,Larimer,5,B
+08071,Colorado,Las Animas,4,B
+08073,Colorado,Lincoln,5,B
+08075,Colorado,Logan,5,B
+08077,Colorado,Mesa,5,B
+08079,Colorado,Mineral,7,
+08081,Colorado,Moffat,6,B
+08083,Colorado,Montezuma,5,B
+08085,Colorado,Montrose,5,B
+08087,Colorado,Morgan,5,B
+08089,Colorado,Otero,4,B
+08091,Colorado,Ouray,6,B
+08093,Colorado,Park,7,
+08095,Colorado,Phillips,5,B
+08097,Colorado,Pitkin,7,
+08099,Colorado,Prowers,4,B
+08101,Colorado,Pueblo,5,B
+08103,Colorado,Rio Blanco,6,B
+08105,Colorado,Rio Grande,7,
+08107,Colorado,Routt,7,
+08109,Colorado,Saguache,6,B
+08111,Colorado,San Juan,7,
+08113,Colorado,San Miguel,6,B
+08115,Colorado,Sedgwick,5,B
+08117,Colorado,Summit,7,
+08119,Colorado,Teller,5,B
+08121,Colorado,Washington,5,B
+08123,Colorado,Weld,5,B
+08125,Colorado,Yuma,5,B
+09001,Connecticut,Fairfield,5,A
+09003,Connecticut,Hartford,5,A
+09005,Connecticut,Litchfield,5,A
+09007,Connecticut,Middlesex,5,A
+09009,Connecticut,New Haven,5,A
+09011,Connecticut,New London,5,A
+09013,Connecticut,Tolland,5,A
+09015,Connecticut,Windham,5,A
+10001,Delaware,Kent,4,A
+10003,Delaware,New Castle,4,A
+10005,Delaware,Sussex,4,A
+11001,District of Columbia,District of Columbia,4,A
+12001,Florida,Alachua,2,A
+12003,Florida,Baker,2,A
+12005,Florida,Bay,2,A
+12007,Florida,Bradford,2,A
+12009,Florida,Brevard,2,A
+12011,Florida,Broward,1,A
+12013,Florida,Calhoun,2,A
+12015,Florida,Charlotte,2,A
+12017,Florida,Citrus,2,A
+12019,Florida,Clay,2,A
+12021,Florida,Collier,2,A
+12023,Florida,Columbia,2,A
+12027,Florida,DeSoto,2,A
+12029,Florida,Dixie,2,A
+12031,Florida,Duval,2,A
+12033,Florida,Escambia,2,A
+12035,Florida,Flagler,2,A
+12037,Florida,Franklin,2,A
+12039,Florida,Gadsden,2,A
+12041,Florida,Gilchrist,2,A
+12043,Florida,Glades,2,A
+12045,Florida,Gulf,2,A
+12047,Florida,Hamilton,2,A
+12049,Florida,Hardee,2,A
+12051,Florida,Hendry,2,A
+12053,Florida,Hernando,2,A
+12055,Florida,Highlands,2,A
+12057,Florida,Hillsborough,2,A
+12059,Florida,Holmes,2,A
+12061,Florida,Indian River,2,A
+12063,Florida,Jackson,2,A
+12065,Florida,Jefferson,2,A
+12067,Florida,Lafayette,2,A
+12069,Florida,Lake,2,A
+12071,Florida,Lee,2,A
+12073,Florida,Leon,2,A
+12075,Florida,Levy,2,A
+12077,Florida,Liberty,2,A
+12079,Florida,Madison,2,A
+12081,Florida,Manatee,2,A
+12083,Florida,Marion,2,A
+12085,Florida,Martin,2,A
+12086,Florida,Miami-Dade,1,A
+12087,Florida,Monroe,1,A
+12089,Florida,Nassau,2,A
+12091,Florida,Okaloosa,2,A
+12093,Florida,Okeechobee,2,A
+12095,Florida,Orange,2,A
+12097,Florida,Osceola,2,A
+12099,Florida,Palm Beach,1,A
+12101,Florida,Pasco,2,A
+12103,Florida,Pinellas,2,A
+12105,Florida,Polk,2,A
+12107,Florida,Putnam,2,A
+12109,Florida,St. Johns,2,A
+12111,Florida,St. Lucie,2,A
+12113,Florida,Santa Rosa,2,A
+12115,Florida,Sarasota,2,A
+12117,Florida,Seminole,2,A
+12119,Florida,Sumter,2,A
+12121,Florida,Suwannee,2,A
+12123,Florida,Taylor,2,A
+12125,Florida,Union,2,A
+12127,Florida,Volusia,2,A
+12129,Florida,Wakulla,2,A
+12131,Florida,Walton,2,A
+12133,Florida,Washington,2,A
+13001,Georgia,Appling,2,A
+13003,Georgia,Atkinson,2,A
+13005,Georgia,Bacon,2,A
+13007,Georgia,Baker,2,A
+13009,Georgia,Baldwin,3,A
+13011,Georgia,Banks,3,A
+13013,Georgia,Barrow,3,A
+13015,Georgia,Bartow,3,A
+13017,Georgia,Ben Hill,3,A
+13019,Georgia,Berrien,2,A
+13021,Georgia,Bibb,3,A
+13023,Georgia,Bleckley,3,A
+13025,Georgia,Brantley,2,A
+13027,Georgia,Brooks,2,A
+13029,Georgia,Bryan,2,A
+13031,Georgia,Bulloch,3,A
+13033,Georgia,Burke,3,A
+13035,Georgia,Butts,3,A
+13037,Georgia,Calhoun,2,A
+13039,Georgia,Camden,2,A
+13043,Georgia,Candler,3,A
+13045,Georgia,Carroll,3,A
+13047,Georgia,Catoosa,3,A
+13049,Georgia,Charlton,2,A
+13051,Georgia,Chatham,2,A
+13053,Georgia,Chattahoochee,3,A
+13055,Georgia,Chattooga,3,A
+13057,Georgia,Cherokee,3,A
+13059,Georgia,Clarke,3,A
+13061,Georgia,Clay,3,A
+13063,Georgia,Clayton,3,A
+13065,Georgia,Clinch,2,A
+13067,Georgia,Cobb,3,A
+13069,Georgia,Coffee,2,A
+13071,Georgia,Colquitt,2,A
+13073,Georgia,Columbia,3,A
+13075,Georgia,Cook,2,A
+13077,Georgia,Coweta,3,A
+13079,Georgia,Crawford,3,A
+13081,Georgia,Crisp,3,A
+13083,Georgia,Dade,3,A
+13085,Georgia,Dawson,3,A
+13087,Georgia,Decatur,2,A
+13089,Georgia,DeKalb,3,A
+13091,Georgia,Dodge,3,A
+13093,Georgia,Dooly,3,A
+13095,Georgia,Dougherty,2,A
+13097,Georgia,Douglas,3,A
+13099,Georgia,Early,2,A
+13101,Georgia,Echols,2,A
+13103,Georgia,Effingham,2,A
+13105,Georgia,Elbert,3,A
+13107,Georgia,Emanuel,3,A
+13109,Georgia,Evans,2,A
+13111,Georgia,Fannin,3,A
+13113,Georgia,Fayette,3,A
+13115,Georgia,Floyd,3,A
+13117,Georgia,Forsyth,3,A
+13119,Georgia,Franklin,3,A
+13121,Georgia,Fulton,3,A
+13123,Georgia,Gilmer,3,A
+13125,Georgia,Glascock,3,A
+13127,Georgia,Glynn,2,A
+13129,Georgia,Gordon,3,A
+13131,Georgia,Grady,2,A
+13133,Georgia,Greene,3,A
+13135,Georgia,Gwinnett,3,A
+13137,Georgia,Habersham,3,A
+13139,Georgia,Hall,3,A
+13141,Georgia,Hancock,3,A
+13143,Georgia,Haralson,3,A
+13145,Georgia,Harris,3,A
+13147,Georgia,Hart,3,A
+13149,Georgia,Heard,3,A
+13151,Georgia,Henry,3,A
+13153,Georgia,Houston,3,A
+13155,Georgia,Irwin,3,A
+13157,Georgia,Jackson,3,A
+13159,Georgia,Jasper,3,A
+13161,Georgia,Jeff Davis,2,A
+13163,Georgia,Jefferson,3,A
+13165,Georgia,Jenkins,3,A
+13167,Georgia,Johnson,3,A
+13169,Georgia,Jones,3,A
+13171,Georgia,Lamar,3,A
+13173,Georgia,Lanier,2,A
+13175,Georgia,Laurens,3,A
+13177,Georgia,Lee,3,A
+13179,Georgia,Liberty,2,A
+13181,Georgia,Lincoln,3,A
+13183,Georgia,Long,2,A
+13185,Georgia,Lowndes,2,A
+13187,Georgia,Lumpkin,3,A
+13189,Georgia,McDuffie,3,A
+13191,Georgia,McIntosh,2,A
+13193,Georgia,Macon,3,A
+13195,Georgia,Madison,3,A
+13197,Georgia,Marion,3,A
+13199,Georgia,Meriwether,3,A
+13201,Georgia,Miller,2,A
+13205,Georgia,Mitchell,2,A
+13207,Georgia,Monroe,3,A
+13209,Georgia,Montgomery,3,A
+13211,Georgia,Morgan,3,A
+13213,Georgia,Murray,3,A
+13215,Georgia,Muscogee,3,A
+13217,Georgia,Newton,3,A
+13219,Georgia,Oconee,3,A
+13221,Georgia,Oglethorpe,3,A
+13223,Georgia,Paulding,3,A
+13225,Georgia,Peach,3,A
+13227,Georgia,Pickens,3,A
+13229,Georgia,Pierce,2,A
+13231,Georgia,Pike,3,A
+13233,Georgia,Polk,3,A
+13235,Georgia,Pulaski,3,A
+13237,Georgia,Putnam,3,A
+13239,Georgia,Quitman,3,A
+13241,Georgia,Rabun,3,A
+13243,Georgia,Randolph,3,A
+13245,Georgia,Richmond,3,A
+13247,Georgia,Rockdale,3,A
+13249,Georgia,Schley,3,A
+13251,Georgia,Screven,3,A
+13253,Georgia,Seminole,2,A
+13255,Georgia,Spalding,3,A
+13257,Georgia,Stephens,3,A
+13259,Georgia,Stewart,3,A
+13261,Georgia,Sumter,3,A
+13263,Georgia,Talbot,3,A
+13265,Georgia,Taliaferro,3,A
+13267,Georgia,Tattnall,2,A
+13269,Georgia,Taylor,3,A
+13271,Georgia,Telfair,3,A
+13273,Georgia,Terrell,3,A
+13275,Georgia,Thomas,2,A
+13277,Georgia,Tift,2,A
+13279,Georgia,Toombs,2,A
+13281,Georgia,Towns,3,A
+13283,Georgia,Treutlen,3,A
+13285,Georgia,Troup,3,A
+13287,Georgia,Turner,3,A
+13289,Georgia,Twiggs,3,A
+13291,Georgia,Union,3,A
+13293,Georgia,Upson,3,A
+13295,Georgia,Walker,3,A
+13297,Georgia,Walton,3,A
+13299,Georgia,Ware,2,A
+13301,Georgia,Warren,3,A
+13303,Georgia,Washington,3,A
+13305,Georgia,Wayne,2,A
+13307,Georgia,Webster,3,A
+13309,Georgia,Wheeler,3,A
+13311,Georgia,White,3,A
+13313,Georgia,Whitfield,3,A
+13315,Georgia,Wilcox,3,A
+13317,Georgia,Wilkes,3,A
+13319,Georgia,Wilkinson,3,A
+13321,Georgia,Worth,2,A
+15001,Hawaii,Hawaii,1,A
+15003,Hawaii,Honolulu,1,A
+15005,Hawaii,Kalawao,1,A
+15007,Hawaii,Kauai,1,A
+15009,Hawaii,Maui,1,A
+16001,Idaho,Ada,5,B
+16003,Idaho,Adams,6,B
+16005,Idaho,Bannock,6,B
+16007,Idaho,Bear Lake,6,B
+16009,Idaho,Benewah,5,B
+16011,Idaho,Bingham,6,B
+16013,Idaho,Blaine,6,B
+16015,Idaho,Boise,6,B
+16017,Idaho,Bonner,6,B
+16019,Idaho,Bonneville,6,B
+16021,Idaho,Boundary,6,B
+16023,Idaho,Butte,6,B
+16025,Idaho,Camas,6,B
+16027,Idaho,Canyon,5,B
+16029,Idaho,Caribou,6,B
+16031,Idaho,Cassia,5,B
+16033,Idaho,Clark,6,B
+16035,Idaho,Clearwater,5,B
+16037,Idaho,Custer,6,B
+16039,Idaho,Elmore,5,B
+16041,Idaho,Franklin,6,B
+16043,Idaho,Fremont,6,B
+16045,Idaho,Gem,5,B
+16047,Idaho,Gooding,5,B
+16049,Idaho,Idaho,5,B
+16051,Idaho,Jefferson,6,B
+16053,Idaho,Jerome,5,B
+16055,Idaho,Kootenai,5,B
+16057,Idaho,Latah,5,B
+16059,Idaho,Lemhi,6,B
+16061,Idaho,Lewis,5,B
+16063,Idaho,Lincoln,5,B
+16065,Idaho,Madison,6,B
+16067,Idaho,Minidoka,5,B
+16069,Idaho,Nez Perce,5,B
+16071,Idaho,Oneida,6,B
+16073,Idaho,Owyhee,5,B
+16075,Idaho,Payette,5,B
+16077,Idaho,Power,5,B
+16079,Idaho,Shoshone,5,B
+16081,Idaho,Teton,6,B
+16083,Idaho,Twin Falls,5,B
+16085,Idaho,Valley,6,B
+16087,Idaho,Washington,5,B
+17001,Illinois,Adams,5,A
+17003,Illinois,Alexander,4,A
+17005,Illinois,Bond,4,A
+17007,Illinois,Boone,5,A
+17009,Illinois,Brown,5,A
+17011,Illinois,Bureau,5,A
+17013,Illinois,Calhoun,4,A
+17015,Illinois,Carroll,5,A
+17017,Illinois,Cass,5,A
+17019,Illinois,Champaign,5,A
+17021,Illinois,Christian,4,A
+17023,Illinois,Clark,4,A
+17025,Illinois,Clay,4,A
+17027,Illinois,Clinton,4,A
+17029,Illinois,Coles,4,A
+17031,Illinois,Cook,5,A
+17033,Illinois,Crawford,4,A
+17035,Illinois,Cumberland,4,A
+17037,Illinois,DeKalb,5,A
+17039,Illinois,De Witt,5,A
+17041,Illinois,Douglas,5,A
+17043,Illinois,DuPage,5,A
+17045,Illinois,Edgar,5,A
+17047,Illinois,Edwards,4,A
+17049,Illinois,Effingham,4,A
+17051,Illinois,Fayette,4,A
+17053,Illinois,Ford,5,A
+17055,Illinois,Franklin,4,A
+17057,Illinois,Fulton,5,A
+17059,Illinois,Gallatin,4,A
+17061,Illinois,Greene,4,A
+17063,Illinois,Grundy,5,A
+17065,Illinois,Hamilton,4,A
+17067,Illinois,Hancock,5,A
+17069,Illinois,Hardin,4,A
+17071,Illinois,Henderson,5,A
+17073,Illinois,Henry,5,A
+17075,Illinois,Iroquois,5,A
+17077,Illinois,Jackson,4,A
+17079,Illinois,Jasper,4,A
+17081,Illinois,Jefferson,4,A
+17083,Illinois,Jersey,4,A
+17085,Illinois,Jo Daviess,5,A
+17087,Illinois,Johnson,4,A
+17089,Illinois,Kane,5,A
+17091,Illinois,Kankakee,5,A
+17093,Illinois,Kendall,5,A
+17095,Illinois,Knox,5,A
+17097,Illinois,Lake,5,A
+17099,Illinois,LaSalle,5,A
+17101,Illinois,Lawrence,4,A
+17103,Illinois,Lee,5,A
+17105,Illinois,Livingston,5,A
+17107,Illinois,Logan,5,A
+17109,Illinois,McDonough,5,A
+17111,Illinois,McHenry,5,A
+17113,Illinois,McLean,5,A
+17115,Illinois,Macon,5,A
+17117,Illinois,Macoupin,4,A
+17119,Illinois,Madison,4,A
+17121,Illinois,Marion,4,A
+17123,Illinois,Marshall,5,A
+17125,Illinois,Mason,5,A
+17127,Illinois,Massac,4,A
+17129,Illinois,Menard,5,A
+17131,Illinois,Mercer,5,A
+17133,Illinois,Monroe,4,A
+17135,Illinois,Montgomery,4,A
+17137,Illinois,Morgan,5,A
+17139,Illinois,Moultrie,5,A
+17141,Illinois,Ogle,5,A
+17143,Illinois,Peoria,5,A
+17145,Illinois,Perry,4,A
+17147,Illinois,Piatt,5,A
+17149,Illinois,Pike,5,A
+17151,Illinois,Pope,4,A
+17153,Illinois,Pulaski,4,A
+17155,Illinois,Putnam,5,A
+17157,Illinois,Randolph,4,A
+17159,Illinois,Richland,4,A
+17161,Illinois,Rock Island,5,A
+17163,Illinois,St. Clair,4,A
+17165,Illinois,Saline,4,A
+17167,Illinois,Sangamon,5,A
+17169,Illinois,Schuyler,5,A
+17171,Illinois,Scott,5,A
+17173,Illinois,Shelby,4,A
+17175,Illinois,Stark,5,A
+17177,Illinois,Stephenson,5,A
+17179,Illinois,Tazewell,5,A
+17181,Illinois,Union,4,A
+17183,Illinois,Vermilion,5,A
+17185,Illinois,Wabash,4,A
+17187,Illinois,Warren,5,A
+17189,Illinois,Washington,4,A
+17191,Illinois,Wayne,4,A
+17193,Illinois,White,4,A
+17195,Illinois,Whiteside,5,A
+17197,Illinois,Will,5,A
+17199,Illinois,Williamson,4,A
+17201,Illinois,Winnebago,5,A
+17203,Illinois,Woodford,5,A
+18001,Indiana,Adams,5,A
+18003,Indiana,Allen,5,A
+18005,Indiana,Bartholomew,4,A
+18007,Indiana,Benton,5,A
+18009,Indiana,Blackford,5,A
+18011,Indiana,Boone,5,A
+18013,Indiana,Brown,4,A
+18015,Indiana,Carroll,5,A
+18017,Indiana,Cass,5,A
+18019,Indiana,Clark,4,A
+18021,Indiana,Clay,4,A
+18023,Indiana,Clinton,5,A
+18025,Indiana,Crawford,4,A
+18027,Indiana,Daviess,4,A
+18029,Indiana,Dearborn,4,A
+18031,Indiana,Decatur,4,A
+18033,Indiana,DeKalb,5,A
+18035,Indiana,Delaware,5,A
+18037,Indiana,Dubois,4,A
+18039,Indiana,Elkhart,5,A
+18041,Indiana,Fayette,4,A
+18043,Indiana,Floyd,4,A
+18045,Indiana,Fountain,5,A
+18047,Indiana,Franklin,4,A
+18049,Indiana,Fulton,5,A
+18051,Indiana,Gibson,4,A
+18053,Indiana,Grant,5,A
+18055,Indiana,Greene,4,A
+18057,Indiana,Hamilton,5,A
+18059,Indiana,Hancock,5,A
+18061,Indiana,Harrison,4,A
+18063,Indiana,Hendricks,4,A
+18065,Indiana,Henry,5,A
+18067,Indiana,Howard,5,A
+18069,Indiana,Huntington,5,A
+18071,Indiana,Jackson,4,A
+18073,Indiana,Jasper,5,A
+18075,Indiana,Jay,5,A
+18077,Indiana,Jefferson,4,A
+18079,Indiana,Jennings,4,A
+18081,Indiana,Johnson,4,A
+18083,Indiana,Knox,4,A
+18085,Indiana,Kosciusko,5,A
+18087,Indiana,LaGrange,5,A
+18089,Indiana,Lake,5,A
+18091,Indiana,LaPorte,5,A
+18093,Indiana,Lawrence,4,A
+18095,Indiana,Madison,5,A
+18097,Indiana,Marion,4,A
+18099,Indiana,Marshall,5,A
+18101,Indiana,Martin,4,A
+18103,Indiana,Miami,5,A
+18105,Indiana,Monroe,4,A
+18107,Indiana,Montgomery,5,A
+18109,Indiana,Morgan,4,A
+18111,Indiana,Newton,5,A
+18113,Indiana,Noble,5,A
+18115,Indiana,Ohio,4,A
+18117,Indiana,Orange,4,A
+18119,Indiana,Owen,4,A
+18121,Indiana,Parke,5,A
+18123,Indiana,Perry,4,A
+18125,Indiana,Pike,4,A
+18127,Indiana,Porter,5,A
+18129,Indiana,Posey,4,A
+18131,Indiana,Pulaski,5,A
+18133,Indiana,Putnam,4,A
+18135,Indiana,Randolph,5,A
+18137,Indiana,Ripley,4,A
+18139,Indiana,Rush,4,A
+18141,Indiana,St. Joseph,5,A
+18143,Indiana,Scott,4,A
+18145,Indiana,Shelby,4,A
+18147,Indiana,Spencer,4,A
+18149,Indiana,Starke,5,A
+18151,Indiana,Steuben,5,A
+18153,Indiana,Sullivan,4,A
+18155,Indiana,Switzerland,4,A
+18157,Indiana,Tippecanoe,5,A
+18159,Indiana,Tipton,5,A
+18161,Indiana,Union,4,A
+18163,Indiana,Vanderburgh,4,A
+18165,Indiana,Vermillion,5,A
+18167,Indiana,Vigo,4,A
+18169,Indiana,Wabash,5,A
+18171,Indiana,Warren,5,A
+18173,Indiana,Warrick,4,A
+18175,Indiana,Washington,4,A
+18177,Indiana,Wayne,5,A
+18179,Indiana,Wells,5,A
+18181,Indiana,White,5,A
+18183,Indiana,Whitley,5,A
+19001,Iowa,Adair,5,A
+19003,Iowa,Adams,5,A
+19005,Iowa,Allamakee,5,A
+19007,Iowa,Appanoose,5,A
+19009,Iowa,Audubon,5,A
+19011,Iowa,Benton,5,A
+19013,Iowa,Black Hawk,6,A
+19015,Iowa,Boone,5,A
+19017,Iowa,Bremer,5,A
+19019,Iowa,Buchanan,5,A
+19021,Iowa,Buena Vista,5,A
+19023,Iowa,Butler,5,A
+19025,Iowa,Calhoun,5,A
+19027,Iowa,Carroll,5,A
+19029,Iowa,Cass,5,A
+19031,Iowa,Cedar,5,A
+19033,Iowa,Cerro Gordo,6,A
+19035,Iowa,Cherokee,5,A
+19037,Iowa,Chickasaw,5,A
+19039,Iowa,Clarke,5,A
+19041,Iowa,Clay,6,A
+19043,Iowa,Clayton,5,A
+19045,Iowa,Clinton,5,A
+19047,Iowa,Crawford,5,A
+19049,Iowa,Dallas,5,A
+19051,Iowa,Davis,5,A
+19053,Iowa,Decatur,5,A
+19055,Iowa,Delaware,5,A
+19057,Iowa,Des Moines,5,A
+19059,Iowa,Dickinson,6,A
+19061,Iowa,Dubuque,5,A
+19063,Iowa,Emmet,6,A
+19065,Iowa,Fayette,5,A
+19067,Iowa,Floyd,5,A
+19069,Iowa,Franklin,5,A
+19071,Iowa,Fremont,5,A
+19073,Iowa,Greene,5,A
+19075,Iowa,Grundy,5,A
+19077,Iowa,Guthrie,5,A
+19079,Iowa,Hamilton,5,A
+19081,Iowa,Hancock,6,A
+19083,Iowa,Hardin,5,A
+19085,Iowa,Harrison,5,A
+19087,Iowa,Henry,5,A
+19089,Iowa,Howard,5,A
+19091,Iowa,Humboldt,5,A
+19093,Iowa,Ida,5,A
+19095,Iowa,Iowa,5,A
+19097,Iowa,Jackson,5,A
+19099,Iowa,Jasper,5,A
+19101,Iowa,Jefferson,5,A
+19103,Iowa,Johnson,5,A
+19105,Iowa,Jones,5,A
+19107,Iowa,Keokuk,5,A
+19109,Iowa,Kossuth,6,A
+19111,Iowa,Lee,5,A
+19113,Iowa,Linn,5,A
+19115,Iowa,Louisa,5,A
+19117,Iowa,Lucas,5,A
+19119,Iowa,Lyon,6,A
+19121,Iowa,Madison,5,A
+19123,Iowa,Mahaska,5,A
+19125,Iowa,Marion,5,A
+19127,Iowa,Marshall,5,A
+19129,Iowa,Mills,5,A
+19131,Iowa,Mitchell,6,A
+19133,Iowa,Monona,5,A
+19135,Iowa,Monroe,5,A
+19137,Iowa,Montgomery,5,A
+19139,Iowa,Muscatine,5,A
+19141,Iowa,O'Brien,6,A
+19143,Iowa,Osceola,6,A
+19145,Iowa,Page,5,A
+19147,Iowa,Palo Alto,6,A
+19149,Iowa,Plymouth,5,A
+19151,Iowa,Pocahontas,5,A
+19153,Iowa,Polk,5,A
+19155,Iowa,Pottawattamie,5,A
+19157,Iowa,Poweshiek,5,A
+19159,Iowa,Ringgold,5,A
+19161,Iowa,Sac,5,A
+19163,Iowa,Scott,5,A
+19165,Iowa,Shelby,5,A
+19167,Iowa,Sioux,6,A
+19169,Iowa,Story,5,A
+19171,Iowa,Tama,5,A
+19173,Iowa,Taylor,5,A
+19175,Iowa,Union,5,A
+19177,Iowa,Van Buren,5,A
+19179,Iowa,Wapello,5,A
+19181,Iowa,Warren,5,A
+19183,Iowa,Washington,5,A
+19185,Iowa,Wayne,5,A
+19187,Iowa,Webster,5,A
+19189,Iowa,Winnebago,6,A
+19191,Iowa,Winneshiek,5,A
+19193,Iowa,Woodbury,5,A
+19195,Iowa,Worth,6,A
+19197,Iowa,Wright,5,A
+20001,Kansas,Allen,4,A
+20003,Kansas,Anderson,4,A
+20005,Kansas,Atchison,4,A
+20007,Kansas,Barber,4,A
+20009,Kansas,Barton,4,A
+20011,Kansas,Bourbon,4,A
+20013,Kansas,Brown,4,A
+20015,Kansas,Butler,4,A
+20017,Kansas,Chase,4,A
+20019,Kansas,Chautauqua,4,A
+20021,Kansas,Cherokee,4,A
+20023,Kansas,Cheyenne,5,A
+20025,Kansas,Clark,4,A
+20027,Kansas,Clay,4,A
+20029,Kansas,Cloud,4,A
+20031,Kansas,Coffey,4,A
+20033,Kansas,Comanche,4,A
+20035,Kansas,Cowley,4,A
+20037,Kansas,Crawford,4,A
+20039,Kansas,Decatur,5,A
+20041,Kansas,Dickinson,4,A
+20043,Kansas,Doniphan,4,A
+20045,Kansas,Douglas,4,A
+20047,Kansas,Edwards,4,A
+20049,Kansas,Elk,4,A
+20051,Kansas,Ellis,4,A
+20053,Kansas,Ellsworth,4,A
+20055,Kansas,Finney,4,A
+20057,Kansas,Ford,4,A
+20059,Kansas,Franklin,4,A
+20061,Kansas,Geary,4,A
+20063,Kansas,Gove,5,A
+20065,Kansas,Graham,4,A
+20067,Kansas,Grant,4,A
+20069,Kansas,Gray,4,A
+20071,Kansas,Greeley,5,A
+20073,Kansas,Greenwood,4,A
+20075,Kansas,Hamilton,4,A
+20077,Kansas,Harper,4,A
+20079,Kansas,Harvey,4,A
+20081,Kansas,Haskell,4,A
+20083,Kansas,Hodgeman,4,A
+20085,Kansas,Jackson,4,A
+20087,Kansas,Jefferson,4,A
+20089,Kansas,Jewell,5,A
+20091,Kansas,Johnson,4,A
+20093,Kansas,Kearny,4,A
+20095,Kansas,Kingman,4,A
+20097,Kansas,Kiowa,4,A
+20099,Kansas,Labette,4,A
+20101,Kansas,Lane,5,A
+20103,Kansas,Leavenworth,4,A
+20105,Kansas,Lincoln,4,A
+20107,Kansas,Linn,4,A
+20109,Kansas,Logan,5,A
+20111,Kansas,Lyon,4,A
+20113,Kansas,McPherson,4,A
+20115,Kansas,Marion,4,A
+20117,Kansas,Marshall,4,A
+20119,Kansas,Meade,4,A
+20121,Kansas,Miami,4,A
+20123,Kansas,Mitchell,4,A
+20125,Kansas,Montgomery,4,A
+20127,Kansas,Morris,4,A
+20129,Kansas,Morton,4,A
+20131,Kansas,Nemaha,4,A
+20133,Kansas,Neosho,4,A
+20135,Kansas,Ness,4,A
+20137,Kansas,Norton,5,A
+20139,Kansas,Osage,4,A
+20141,Kansas,Osborne,4,A
+20143,Kansas,Ottawa,4,A
+20145,Kansas,Pawnee,4,A
+20147,Kansas,Phillips,5,A
+20149,Kansas,Pottawatomie,4,A
+20151,Kansas,Pratt,4,A
+20153,Kansas,Rawlins,5,A
+20155,Kansas,Reno,4,A
+20157,Kansas,Republic,5,A
+20159,Kansas,Rice,4,A
+20161,Kansas,Riley,4,A
+20163,Kansas,Rooks,4,A
+20165,Kansas,Rush,4,A
+20167,Kansas,Russell,4,A
+20169,Kansas,Saline,4,A
+20171,Kansas,Scott,5,A
+20173,Kansas,Sedgwick,4,A
+20175,Kansas,Seward,4,A
+20177,Kansas,Shawnee,4,A
+20179,Kansas,Sheridan,5,A
+20181,Kansas,Sherman,5,A
+20183,Kansas,Smith,5,A
+20185,Kansas,Stafford,4,A
+20187,Kansas,Stanton,4,A
+20189,Kansas,Stevens,4,A
+20191,Kansas,Sumner,4,A
+20193,Kansas,Thomas,5,A
+20195,Kansas,Trego,4,A
+20197,Kansas,Wabaunsee,4,A
+20199,Kansas,Wallace,5,A
+20201,Kansas,Washington,4,A
+20203,Kansas,Wichita,5,A
+20205,Kansas,Wilson,4,A
+20207,Kansas,Woodson,4,A
+20209,Kansas,Wyandotte,4,A
+21001,Kentucky,Adair,4,A
+21003,Kentucky,Allen,4,A
+21005,Kentucky,Anderson,4,A
+21007,Kentucky,Ballard,4,A
+21009,Kentucky,Barren,4,A
+21011,Kentucky,Bath,4,A
+21013,Kentucky,Bell,4,A
+21015,Kentucky,Boone,4,A
+21017,Kentucky,Bourbon,4,A
+21019,Kentucky,Boyd,4,A
+21021,Kentucky,Boyle,4,A
+21023,Kentucky,Bracken,4,A
+21025,Kentucky,Breathitt,4,A
+21027,Kentucky,Breckinridge,4,A
+21029,Kentucky,Bullitt,4,A
+21031,Kentucky,Butler,4,A
+21033,Kentucky,Caldwell,4,A
+21035,Kentucky,Calloway,4,A
+21037,Kentucky,Campbell,4,A
+21039,Kentucky,Carlisle,4,A
+21041,Kentucky,Carroll,4,A
+21043,Kentucky,Carter,4,A
+21045,Kentucky,Casey,4,A
+21047,Kentucky,Christian,4,A
+21049,Kentucky,Clark,4,A
+21051,Kentucky,Clay,4,A
+21053,Kentucky,Clinton,4,A
+21055,Kentucky,Crittenden,4,A
+21057,Kentucky,Cumberland,4,A
+21059,Kentucky,Daviess,4,A
+21061,Kentucky,Edmonson,4,A
+21063,Kentucky,Elliott,4,A
+21065,Kentucky,Estill,4,A
+21067,Kentucky,Fayette,4,A
+21069,Kentucky,Fleming,4,A
+21071,Kentucky,Floyd,4,A
+21073,Kentucky,Franklin,4,A
+21075,Kentucky,Fulton,4,A
+21077,Kentucky,Gallatin,4,A
+21079,Kentucky,Garrard,4,A
+21081,Kentucky,Grant,4,A
+21083,Kentucky,Graves,4,A
+21085,Kentucky,Grayson,4,A
+21087,Kentucky,Green,4,A
+21089,Kentucky,Greenup,4,A
+21091,Kentucky,Hancock,4,A
+21093,Kentucky,Hardin,4,A
+21095,Kentucky,Harlan,4,A
+21097,Kentucky,Harrison,4,A
+21099,Kentucky,Hart,4,A
+21101,Kentucky,Henderson,4,A
+21103,Kentucky,Henry,4,A
+21105,Kentucky,Hickman,4,A
+21107,Kentucky,Hopkins,4,A
+21109,Kentucky,Jackson,4,A
+21111,Kentucky,Jefferson,4,A
+21113,Kentucky,Jessamine,4,A
+21115,Kentucky,Johnson,4,A
+21117,Kentucky,Kenton,4,A
+21119,Kentucky,Knott,4,A
+21121,Kentucky,Knox,4,A
+21123,Kentucky,Larue,4,A
+21125,Kentucky,Laurel,4,A
+21127,Kentucky,Lawrence,4,A
+21129,Kentucky,Lee,4,A
+21131,Kentucky,Leslie,4,A
+21133,Kentucky,Letcher,4,A
+21135,Kentucky,Lewis,4,A
+21137,Kentucky,Lincoln,4,A
+21139,Kentucky,Livingston,4,A
+21141,Kentucky,Logan,4,A
+21143,Kentucky,Lyon,4,A
+21145,Kentucky,McCracken,4,A
+21147,Kentucky,McCreary,4,A
+21149,Kentucky,McLean,4,A
+21151,Kentucky,Madison,4,A
+21153,Kentucky,Magoffin,4,A
+21155,Kentucky,Marion,4,A
+21157,Kentucky,Marshall,4,A
+21159,Kentucky,Martin,4,A
+21161,Kentucky,Mason,4,A
+21163,Kentucky,Meade,4,A
+21165,Kentucky,Menifee,4,A
+21167,Kentucky,Mercer,4,A
+21169,Kentucky,Metcalfe,4,A
+21171,Kentucky,Monroe,4,A
+21173,Kentucky,Montgomery,4,A
+21175,Kentucky,Morgan,4,A
+21177,Kentucky,Muhlenberg,4,A
+21179,Kentucky,Nelson,4,A
+21181,Kentucky,Nicholas,4,A
+21183,Kentucky,Ohio,4,A
+21185,Kentucky,Oldham,4,A
+21187,Kentucky,Owen,4,A
+21189,Kentucky,Owsley,4,A
+21191,Kentucky,Pendleton,4,A
+21193,Kentucky,Perry,4,A
+21195,Kentucky,Pike,4,A
+21197,Kentucky,Powell,4,A
+21199,Kentucky,Pulaski,4,A
+21201,Kentucky,Robertson,4,A
+21203,Kentucky,Rockcastle,4,A
+21205,Kentucky,Rowan,4,A
+21207,Kentucky,Russell,4,A
+21209,Kentucky,Scott,4,A
+21211,Kentucky,Shelby,4,A
+21213,Kentucky,Simpson,4,A
+21215,Kentucky,Spencer,4,A
+21217,Kentucky,Taylor,4,A
+21219,Kentucky,Todd,4,A
+21221,Kentucky,Trigg,4,A
+21223,Kentucky,Trimble,4,A
+21225,Kentucky,Union,4,A
+21227,Kentucky,Warren,4,A
+21229,Kentucky,Washington,4,A
+21231,Kentucky,Wayne,4,A
+21233,Kentucky,Webster,4,A
+21235,Kentucky,Whitley,4,A
+21237,Kentucky,Wolfe,4,A
+21239,Kentucky,Woodford,4,A
+22001,Louisiana,Acadia,2,A
+22003,Louisiana,Allen,2,A
+22005,Louisiana,Ascension,2,A
+22007,Louisiana,Assumption,2,A
+22009,Louisiana,Avoyelles,2,A
+22011,Louisiana,Beauregard,2,A
+22013,Louisiana,Bienville,3,A
+22015,Louisiana,Bossier,3,A
+22017,Louisiana,Caddo,3,A
+22019,Louisiana,Calcasieu,2,A
+22021,Louisiana,Caldwell,3,A
+22023,Louisiana,Cameron,2,A
+22025,Louisiana,Catahoula,3,A
+22027,Louisiana,Claiborne,3,A
+22029,Louisiana,Concordia,3,A
+22031,Louisiana,De Soto,3,A
+22033,Louisiana,East Baton Rouge,2,A
+22035,Louisiana,East Carroll,3,A
+22037,Louisiana,East Feliciana,2,A
+22039,Louisiana,Evangeline,2,A
+22041,Louisiana,Franklin,3,A
+22043,Louisiana,Grant,3,A
+22045,Louisiana,Iberia,2,A
+22047,Louisiana,Iberville,2,A
+22049,Louisiana,Jackson,3,A
+22051,Louisiana,Jefferson,2,A
+22053,Louisiana,Jefferson Davis,2,A
+22055,Louisiana,Lafayette,2,A
+22057,Louisiana,Lafourche,2,A
+22059,Louisiana,LaSalle,3,A
+22061,Louisiana,Lincoln,3,A
+22063,Louisiana,Livingston,2,A
+22065,Louisiana,Madison,3,A
+22067,Louisiana,Morehouse,3,A
+22069,Louisiana,Natchitoches,3,A
+22071,Louisiana,Orleans,2,A
+22073,Louisiana,Ouachita,3,A
+22075,Louisiana,Plaquemines,2,A
+22077,Louisiana,Pointe Coupee,2,A
+22079,Louisiana,Rapides,2,A
+22081,Louisiana,Red River,3,A
+22083,Louisiana,Richland,3,A
+22085,Louisiana,Sabine,3,A
+22087,Louisiana,St. Bernard,2,A
+22089,Louisiana,St. Charles,2,A
+22091,Louisiana,St. Helena,2,A
+22093,Louisiana,St. James,2,A
+22095,Louisiana,St. John the Baptist,2,A
+22097,Louisiana,St. Landry,2,A
+22099,Louisiana,St. Martin,2,A
+22101,Louisiana,St. Mary,2,A
+22103,Louisiana,St. Tammany,2,A
+22105,Louisiana,Tangipahoa,2,A
+22107,Louisiana,Tensas,3,A
+22109,Louisiana,Terrebonne,2,A
+22111,Louisiana,Union,3,A
+22113,Louisiana,Vermilion,2,A
+22115,Louisiana,Vernon,3,A
+22117,Louisiana,Washington,2,A
+22119,Louisiana,Webster,3,A
+22121,Louisiana,West Baton Rouge,2,A
+22123,Louisiana,West Carroll,3,A
+22125,Louisiana,West Feliciana,2,A
+22127,Louisiana,Winn,3,A
+23001,Maine,Androscoggin,6,A
+23003,Maine,Aroostook,7,
+23005,Maine,Cumberland,6,A
+23007,Maine,Franklin,6,A
+23009,Maine,Hancock,6,A
+23011,Maine,Kennebec,6,A
+23013,Maine,Knox,6,A
+23015,Maine,Lincoln,6,A
+23017,Maine,Oxford,6,A
+23019,Maine,Penobscot,6,A
+23021,Maine,Piscataquis,6,A
+23023,Maine,Sagadahoc,6,A
+23025,Maine,Somerset,6,A
+23027,Maine,Waldo,6,A
+23029,Maine,Washington,6,A
+23031,Maine,York,6,A
+24001,Maryland,Allegany,5,A
+24003,Maryland,Anne Arundel,4,A
+24005,Maryland,Baltimore,4,A
+24009,Maryland,Calvert,4,A
+24011,Maryland,Caroline,4,A
+24013,Maryland,Carroll,4,A
+24015,Maryland,Cecil,4,A
+24017,Maryland,Charles,4,A
+24019,Maryland,Dorchester,4,A
+24021,Maryland,Frederick,4,A
+24023,Maryland,Garrett,5,A
+24025,Maryland,Harford,4,A
+24027,Maryland,Howard,4,A
+24029,Maryland,Kent,4,A
+24031,Maryland,Montgomery,4,A
+24033,Maryland,Prince George's,4,A
+24035,Maryland,Queen Anne's,4,A
+24037,Maryland,St. Mary's,4,A
+24039,Maryland,Somerset,4,A
+24041,Maryland,Talbot,4,A
+24043,Maryland,Washington,4,A
+24045,Maryland,Wicomico,4,A
+24047,Maryland,Worcester,4,A
+24510,Maryland,Baltimore,4,A
+25001,Massachusetts,Barnstable,5,A
+25003,Massachusetts,Berkshire,5,A
+25005,Massachusetts,Bristol,5,A
+25007,Massachusetts,Dukes,5,A
+25009,Massachusetts,Essex,5,A
+25011,Massachusetts,Franklin,5,A
+25013,Massachusetts,Hampden,5,A
+25015,Massachusetts,Hampshire,5,A
+25017,Massachusetts,Middlesex,5,A
+25019,Massachusetts,Nantucket,5,A
+25021,Massachusetts,Norfolk,5,A
+25023,Massachusetts,Plymouth,5,A
+25025,Massachusetts,Suffolk,5,A
+25027,Massachusetts,Worcester,5,A
+26001,Michigan,Alcona,6,A
+26003,Michigan,Alger,6,A
+26005,Michigan,Allegan,5,A
+26007,Michigan,Alpena,6,A
+26009,Michigan,Antrim,6,A
+26011,Michigan,Arenac,6,A
+26013,Michigan,Baraga,6,A
+26015,Michigan,Barry,5,A
+26017,Michigan,Bay,5,A
+26019,Michigan,Benzie,6,A
+26021,Michigan,Berrien,5,A
+26023,Michigan,Branch,5,A
+26025,Michigan,Calhoun,5,A
+26027,Michigan,Cass,5,A
+26029,Michigan,Charlevoix,6,A
+26031,Michigan,Cheboygan,6,A
+26033,Michigan,Chippewa,6,A
+26035,Michigan,Clare,6,A
+26037,Michigan,Clinton,5,A
+26039,Michigan,Crawford,6,A
+26041,Michigan,Delta,6,A
+26043,Michigan,Dickinson,6,A
+26045,Michigan,Eaton,5,A
+26047,Michigan,Emmet,6,A
+26049,Michigan,Genesee,5,A
+26051,Michigan,Gladwin,6,A
+26053,Michigan,Gogebic,6,A
+26055,Michigan,Grand Traverse,6,A
+26057,Michigan,Gratiot,5,A
+26059,Michigan,Hillsdale,5,A
+26061,Michigan,Houghton,6,A
+26063,Michigan,Huron,5,A
+26065,Michigan,Ingham,5,A
+26067,Michigan,Ionia,5,A
+26069,Michigan,Iosco,6,A
+26071,Michigan,Iron,6,A
+26073,Michigan,Isabella,6,A
+26075,Michigan,Jackson,5,A
+26077,Michigan,Kalamazoo,5,A
+26079,Michigan,Kalkaska,6,A
+26081,Michigan,Kent,5,A
+26083,Michigan,Keweenaw,7,
+26085,Michigan,Lake,6,A
+26087,Michigan,Lapeer,5,A
+26089,Michigan,Leelanau,6,A
+26091,Michigan,Lenawee,5,A
+26093,Michigan,Livingston,5,A
+26095,Michigan,Luce,6,A
+26097,Michigan,Mackinac,6,A
+26099,Michigan,Macomb,5,A
+26101,Michigan,Manistee,6,A
+26103,Michigan,Marquette,7,
+26105,Michigan,Mason,6,A
+26107,Michigan,Mecosta,6,A
+26109,Michigan,Menominee,6,A
+26111,Michigan,Midland,5,A
+26113,Michigan,Missaukee,6,A
+26115,Michigan,Monroe,5,A
+26117,Michigan,Montcalm,5,A
+26119,Michigan,Montmorency,6,A
+26121,Michigan,Muskegon,5,A
+26123,Michigan,Newaygo,6,A
+26125,Michigan,Oakland,5,A
+26127,Michigan,Oceana,6,A
+26129,Michigan,Ogemaw,6,A
+26131,Michigan,Ontonagon,6,A
+26133,Michigan,Osceola,6,A
+26135,Michigan,Oscoda,6,A
+26137,Michigan,Otsego,6,A
+26139,Michigan,Ottawa,5,A
+26141,Michigan,Presque Isle,6,A
+26143,Michigan,Roscommon,6,A
+26145,Michigan,Saginaw,5,A
+26147,Michigan,St. Clair,5,A
+26149,Michigan,St. Joseph,5,A
+26151,Michigan,Sanilac,5,A
+26153,Michigan,Schoolcraft,6,A
+26155,Michigan,Shiawassee,5,A
+26157,Michigan,Tuscola,5,A
+26159,Michigan,Van Buren,5,A
+26161,Michigan,Washtenaw,5,A
+26163,Michigan,Wayne,5,A
+26165,Michigan,Wexford,6,A
+27001,Minnesota,Aitkin,7,
+27003,Minnesota,Anoka,6,A
+27005,Minnesota,Becker,6,A
+27007,Minnesota,Beltrami,7,
+27009,Minnesota,Benton,6,A
+27011,Minnesota,Big Stone,6,A
+27013,Minnesota,Blue Earth,6,A
+27015,Minnesota,Brown,6,A
+27017,Minnesota,Carlton,7,
+27019,Minnesota,Carver,6,A
+27021,Minnesota,Cass,7,
+27023,Minnesota,Chippewa,6,A
+27025,Minnesota,Chisago,6,A
+27027,Minnesota,Clay,6,A
+27029,Minnesota,Clearwater,7,
+27031,Minnesota,Cook,7,
+27033,Minnesota,Cottonwood,6,A
+27035,Minnesota,Crow Wing,7,
+27037,Minnesota,Dakota,6,A
+27039,Minnesota,Dodge,6,A
+27041,Minnesota,Douglas,6,A
+27043,Minnesota,Faribault,6,A
+27045,Minnesota,Fillmore,5,A
+27047,Minnesota,Freeborn,6,A
+27049,Minnesota,Goodhue,6,A
+27051,Minnesota,Grant,6,A
+27053,Minnesota,Hennepin,6,A
+27055,Minnesota,Houston,5,A
+27057,Minnesota,Hubbard,7,
+27059,Minnesota,Isanti,6,A
+27061,Minnesota,Itasca,7,
+27063,Minnesota,Jackson,6,A
+27065,Minnesota,Kanabec,6,A
+27067,Minnesota,Kandiyohi,6,A
+27069,Minnesota,Kittson,7,
+27071,Minnesota,Koochiching,7,
+27073,Minnesota,Lac qui Parle,6,A
+27075,Minnesota,Lake,7,
+27077,Minnesota,Lake of the Woods,7,
+27079,Minnesota,Le Sueur,6,A
+27081,Minnesota,Lincoln,6,A
+27083,Minnesota,Lyon,6,A
+27085,Minnesota,McLeod,6,A
+27087,Minnesota,Mahnomen,7,
+27089,Minnesota,Marshall,7,
+27091,Minnesota,Martin,6,A
+27093,Minnesota,Meeker,6,A
+27095,Minnesota,Mille Lacs,6,A
+27097,Minnesota,Morrison,6,A
+27099,Minnesota,Mower,6,A
+27101,Minnesota,Murray,6,A
+27103,Minnesota,Nicollet,6,A
+27105,Minnesota,Nobles,6,A
+27107,Minnesota,Norman,7,
+27109,Minnesota,Olmsted,6,A
+27111,Minnesota,Otter Tail,6,A
+27113,Minnesota,Pennington,7,
+27115,Minnesota,Pine,7,
+27117,Minnesota,Pipestone,6,A
+27119,Minnesota,Polk,7,
+27121,Minnesota,Pope,6,A
+27123,Minnesota,Ramsey,6,A
+27125,Minnesota,Red Lake,7,
+27127,Minnesota,Redwood,6,A
+27129,Minnesota,Renville,6,A
+27131,Minnesota,Rice,6,A
+27133,Minnesota,Rock,6,A
+27135,Minnesota,Roseau,7,
+27137,Minnesota,St. Louis,7,
+27139,Minnesota,Scott,6,A
+27141,Minnesota,Sherburne,6,A
+27143,Minnesota,Sibley,6,A
+27145,Minnesota,Stearns,6,A
+27147,Minnesota,Steele,6,A
+27149,Minnesota,Stevens,6,A
+27151,Minnesota,Swift,6,A
+27153,Minnesota,Todd,6,A
+27155,Minnesota,Traverse,6,A
+27157,Minnesota,Wabasha,6,A
+27159,Minnesota,Wadena,7,
+27161,Minnesota,Waseca,6,A
+27163,Minnesota,Washington,6,A
+27165,Minnesota,Watonwan,6,A
+27167,Minnesota,Wilkin,6,A
+27169,Minnesota,Winona,5,A
+27171,Minnesota,Wright,6,A
+27173,Minnesota,Yellow Medicine,6,A
+28001,Mississippi,Adams,3,A
+28003,Mississippi,Alcorn,3,A
+28005,Mississippi,Amite,3,A
+28007,Mississippi,Attala,3,A
+28009,Mississippi,Benton,3,A
+28011,Mississippi,Bolivar,3,A
+28013,Mississippi,Calhoun,3,A
+28015,Mississippi,Carroll,3,A
+28017,Mississippi,Chickasaw,3,A
+28019,Mississippi,Choctaw,3,A
+28021,Mississippi,Claiborne,3,A
+28023,Mississippi,Clarke,3,A
+28025,Mississippi,Clay,3,A
+28027,Mississippi,Coahoma,3,A
+28029,Mississippi,Copiah,3,A
+28031,Mississippi,Covington,3,A
+28033,Mississippi,DeSoto,3,A
+28035,Mississippi,Forrest,3,A
+28037,Mississippi,Franklin,3,A
+28039,Mississippi,George,2,A
+28041,Mississippi,Greene,3,A
+28043,Mississippi,Grenada,3,A
+28045,Mississippi,Hancock,2,A
+28047,Mississippi,Harrison,2,A
+28049,Mississippi,Hinds,3,A
+28051,Mississippi,Holmes,3,A
+28053,Mississippi,Humphreys,3,A
+28055,Mississippi,Issaquena,3,A
+28057,Mississippi,Itawamba,3,A
+28059,Mississippi,Jackson,2,A
+28061,Mississippi,Jasper,3,A
+28063,Mississippi,Jefferson,3,A
+28065,Mississippi,Jefferson Davis,3,A
+28067,Mississippi,Jones,3,A
+28069,Mississippi,Kemper,3,A
+28071,Mississippi,Lafayette,3,A
+28073,Mississippi,Lamar,3,A
+28075,Mississippi,Lauderdale,3,A
+28077,Mississippi,Lawrence,3,A
+28079,Mississippi,Leake,3,A
+28081,Mississippi,Lee,3,A
+28083,Mississippi,Leflore,3,A
+28085,Mississippi,Lincoln,3,A
+28087,Mississippi,Lowndes,3,A
+28089,Mississippi,Madison,3,A
+28091,Mississippi,Marion,3,A
+28093,Mississippi,Marshall,3,A
+28095,Mississippi,Monroe,3,A
+28097,Mississippi,Montgomery,3,A
+28099,Mississippi,Neshoba,3,A
+28101,Mississippi,Newton,3,A
+28103,Mississippi,Noxubee,3,A
+28105,Mississippi,Oktibbeha,3,A
+28107,Mississippi,Panola,3,A
+28109,Mississippi,Pearl River,2,A
+28111,Mississippi,Perry,3,A
+28113,Mississippi,Pike,3,A
+28115,Mississippi,Pontotoc,3,A
+28117,Mississippi,Prentiss,3,A
+28119,Mississippi,Quitman,3,A
+28121,Mississippi,Rankin,3,A
+28123,Mississippi,Scott,3,A
+28125,Mississippi,Sharkey,3,A
+28127,Mississippi,Simpson,3,A
+28129,Mississippi,Smith,3,A
+28131,Mississippi,Stone,2,A
+28133,Mississippi,Sunflower,3,A
+28135,Mississippi,Tallahatchie,3,A
+28137,Mississippi,Tate,3,A
+28139,Mississippi,Tippah,3,A
+28141,Mississippi,Tishomingo,3,A
+28143,Mississippi,Tunica,3,A
+28145,Mississippi,Union,3,A
+28147,Mississippi,Walthall,3,A
+28149,Mississippi,Warren,3,A
+28151,Mississippi,Washington,3,A
+28153,Mississippi,Wayne,3,A
+28155,Mississippi,Webster,3,A
+28157,Mississippi,Wilkinson,3,A
+28159,Mississippi,Winston,3,A
+28161,Mississippi,Yalobusha,3,A
+28163,Mississippi,Yazoo,3,A
+29001,Missouri,Adair,5,A
+29003,Missouri,Andrew,5,A
+29005,Missouri,Atchison,5,A
+29007,Missouri,Audrain,4,A
+29009,Missouri,Barry,4,A
+29011,Missouri,Barton,4,A
+29013,Missouri,Bates,4,A
+29015,Missouri,Benton,4,A
+29017,Missouri,Bollinger,4,A
+29019,Missouri,Boone,4,A
+29021,Missouri,Buchanan,4,A
+29023,Missouri,Butler,4,A
+29025,Missouri,Caldwell,4,A
+29027,Missouri,Callaway,4,A
+29029,Missouri,Camden,4,A
+29031,Missouri,Cape Girardeau,4,A
+29033,Missouri,Carroll,4,A
+29035,Missouri,Carter,4,A
+29037,Missouri,Cass,4,A
+29039,Missouri,Cedar,4,A
+29041,Missouri,Chariton,4,A
+29043,Missouri,Christian,4,A
+29045,Missouri,Clark,5,A
+29047,Missouri,Clay,4,A
+29049,Missouri,Clinton,4,A
+29051,Missouri,Cole,4,A
+29053,Missouri,Cooper,4,A
+29055,Missouri,Crawford,4,A
+29057,Missouri,Dade,4,A
+29059,Missouri,Dallas,4,A
+29061,Missouri,Daviess,5,A
+29063,Missouri,DeKalb,5,A
+29065,Missouri,Dent,4,A
+29067,Missouri,Douglas,4,A
+29069,Missouri,Dunklin,3,A
+29071,Missouri,Franklin,4,A
+29073,Missouri,Gasconade,4,A
+29075,Missouri,Gentry,5,A
+29077,Missouri,Greene,4,A
+29079,Missouri,Grundy,5,A
+29081,Missouri,Harrison,5,A
+29083,Missouri,Henry,4,A
+29085,Missouri,Hickory,4,A
+29087,Missouri,Holt,5,A
+29089,Missouri,Howard,4,A
+29091,Missouri,Howell,4,A
+29093,Missouri,Iron,4,A
+29095,Missouri,Jackson,4,A
+29097,Missouri,Jasper,4,A
+29099,Missouri,Jefferson,4,A
+29101,Missouri,Johnson,4,A
+29103,Missouri,Knox,5,A
+29105,Missouri,Laclede,4,A
+29107,Missouri,Lafayette,4,A
+29109,Missouri,Lawrence,4,A
+29111,Missouri,Lewis,5,A
+29113,Missouri,Lincoln,4,A
+29115,Missouri,Linn,5,A
+29117,Missouri,Livingston,5,A
+29119,Missouri,McDonald,4,A
+29121,Missouri,Macon,5,A
+29123,Missouri,Madison,4,A
+29125,Missouri,Maries,4,A
+29127,Missouri,Marion,5,A
+29129,Missouri,Mercer,5,A
+29131,Missouri,Miller,4,A
+29133,Missouri,Mississippi,4,A
+29135,Missouri,Moniteau,4,A
+29137,Missouri,Monroe,4,A
+29139,Missouri,Montgomery,4,A
+29141,Missouri,Morgan,4,A
+29143,Missouri,New Madrid,4,A
+29145,Missouri,Newton,4,A
+29147,Missouri,Nodaway,5,A
+29149,Missouri,Oregon,4,A
+29151,Missouri,Osage,4,A
+29153,Missouri,Ozark,4,A
+29155,Missouri,Pemiscot,3,A
+29157,Missouri,Perry,4,A
+29159,Missouri,Pettis,4,A
+29161,Missouri,Phelps,4,A
+29163,Missouri,Pike,5,A
+29165,Missouri,Platte,4,A
+29167,Missouri,Polk,4,A
+29169,Missouri,Pulaski,4,A
+29171,Missouri,Putnam,5,A
+29173,Missouri,Ralls,5,A
+29175,Missouri,Randolph,4,A
+29177,Missouri,Ray,4,A
+29179,Missouri,Reynolds,4,A
+29181,Missouri,Ripley,4,A
+29183,Missouri,St. Charles,4,A
+29185,Missouri,St. Clair,4,A
+29186,Missouri,Ste. Genevieve,4,A
+29187,Missouri,St. Francois,4,A
+29189,Missouri,St. Louis,4,A
+29195,Missouri,Saline,4,A
+29197,Missouri,Schuyler,5,A
+29199,Missouri,Scotland,5,A
+29201,Missouri,Scott,4,A
+29203,Missouri,Shannon,4,A
+29205,Missouri,Shelby,5,A
+29207,Missouri,Stoddard,4,A
+29209,Missouri,Stone,4,A
+29211,Missouri,Sullivan,5,A
+29213,Missouri,Taney,4,A
+29215,Missouri,Texas,4,A
+29217,Missouri,Vernon,4,A
+29219,Missouri,Warren,4,A
+29221,Missouri,Washington,4,A
+29223,Missouri,Wayne,4,A
+29225,Missouri,Webster,4,A
+29227,Missouri,Worth,5,A
+29229,Missouri,Wright,4,A
+29510,Missouri,St. Louis,4,A
+30001,Montana,Beaverhead,6,B
+30003,Montana,Big Horn,6,B
+30005,Montana,Blaine,6,B
+30007,Montana,Broadwater,6,B
+30009,Montana,Carbon,6,B
+30011,Montana,Carter,6,B
+30013,Montana,Cascade,6,B
+30015,Montana,Chouteau,6,B
+30017,Montana,Custer,6,B
+30019,Montana,Daniels,6,B
+30021,Montana,Dawson,6,B
+30023,Montana,Deer Lodge,6,B
+30025,Montana,Fallon,6,B
+30027,Montana,Fergus,6,B
+30029,Montana,Flathead,6,B
+30031,Montana,Gallatin,6,B
+30033,Montana,Garfield,6,B
+30035,Montana,Glacier,6,B
+30037,Montana,Golden Valley,6,B
+30039,Montana,Granite,6,B
+30041,Montana,Hill,6,B
+30043,Montana,Jefferson,6,B
+30045,Montana,Judith Basin,6,B
+30047,Montana,Lake,6,B
+30049,Montana,Lewis and Clark,6,B
+30051,Montana,Liberty,6,B
+30053,Montana,Lincoln,6,B
+30055,Montana,McCone,6,B
+30057,Montana,Madison,6,B
+30059,Montana,Meagher,6,B
+30061,Montana,Mineral,6,B
+30063,Montana,Missoula,6,B
+30065,Montana,Musselshell,6,B
+30067,Montana,Park,6,B
+30069,Montana,Petroleum,6,B
+30071,Montana,Phillips,6,B
+30073,Montana,Pondera,6,B
+30075,Montana,Powder River,6,B
+30077,Montana,Powell,6,B
+30079,Montana,Prairie,6,B
+30081,Montana,Ravalli,6,B
+30083,Montana,Richland,6,B
+30085,Montana,Roosevelt,6,B
+30087,Montana,Rosebud,6,B
+30089,Montana,Sanders,6,B
+30091,Montana,Sheridan,6,B
+30093,Montana,Silver Bow,6,B
+30095,Montana,Stillwater,6,B
+30097,Montana,Sweet Grass,6,B
+30099,Montana,Teton,6,B
+30101,Montana,Toole,6,B
+30103,Montana,Treasure,6,B
+30105,Montana,Valley,6,B
+30107,Montana,Wheatland,6,B
+30109,Montana,Wibaux,6,B
+30111,Montana,Yellowstone,6,B
+31001,Nebraska,Adams,5,A
+31003,Nebraska,Antelope,5,A
+31005,Nebraska,Arthur,5,A
+31007,Nebraska,Banner,5,A
+31009,Nebraska,Blaine,5,A
+31011,Nebraska,Boone,5,A
+31013,Nebraska,Box Butte,5,A
+31015,Nebraska,Boyd,5,A
+31017,Nebraska,Brown,5,A
+31019,Nebraska,Buffalo,5,A
+31021,Nebraska,Burt,5,A
+31023,Nebraska,Butler,5,A
+31025,Nebraska,Cass,5,A
+31027,Nebraska,Cedar,5,A
+31029,Nebraska,Chase,5,A
+31031,Nebraska,Cherry,5,A
+31033,Nebraska,Cheyenne,5,A
+31035,Nebraska,Clay,5,A
+31037,Nebraska,Colfax,5,A
+31039,Nebraska,Cuming,5,A
+31041,Nebraska,Custer,5,A
+31043,Nebraska,Dakota,5,A
+31045,Nebraska,Dawes,5,A
+31047,Nebraska,Dawson,5,A
+31049,Nebraska,Deuel,5,A
+31051,Nebraska,Dixon,5,A
+31053,Nebraska,Dodge,5,A
+31055,Nebraska,Douglas,5,A
+31057,Nebraska,Dundy,5,A
+31059,Nebraska,Fillmore,5,A
+31061,Nebraska,Franklin,5,A
+31063,Nebraska,Frontier,5,A
+31065,Nebraska,Furnas,5,A
+31067,Nebraska,Gage,5,A
+31069,Nebraska,Garden,5,A
+31071,Nebraska,Garfield,5,A
+31073,Nebraska,Gosper,5,A
+31075,Nebraska,Grant,5,A
+31077,Nebraska,Greeley,5,A
+31079,Nebraska,Hall,5,A
+31081,Nebraska,Hamilton,5,A
+31083,Nebraska,Harlan,5,A
+31085,Nebraska,Hayes,5,A
+31087,Nebraska,Hitchcock,5,A
+31089,Nebraska,Holt,5,A
+31091,Nebraska,Hooker,5,A
+31093,Nebraska,Howard,5,A
+31095,Nebraska,Jefferson,5,A
+31097,Nebraska,Johnson,5,A
+31099,Nebraska,Kearney,5,A
+31101,Nebraska,Keith,5,A
+31103,Nebraska,Keya Paha,5,A
+31105,Nebraska,Kimball,5,A
+31107,Nebraska,Knox,5,A
+31109,Nebraska,Lancaster,5,A
+31111,Nebraska,Lincoln,5,A
+31113,Nebraska,Logan,5,A
+31115,Nebraska,Loup,5,A
+31117,Nebraska,McPherson,5,A
+31119,Nebraska,Madison,5,A
+31121,Nebraska,Merrick,5,A
+31123,Nebraska,Morrill,5,A
+31125,Nebraska,Nance,5,A
+31127,Nebraska,Nemaha,5,A
+31129,Nebraska,Nuckolls,5,A
+31131,Nebraska,Otoe,5,A
+31133,Nebraska,Pawnee,5,A
+31135,Nebraska,Perkins,5,A
+31137,Nebraska,Phelps,5,A
+31139,Nebraska,Pierce,5,A
+31141,Nebraska,Platte,5,A
+31143,Nebraska,Polk,5,A
+31145,Nebraska,Red Willow,5,A
+31147,Nebraska,Richardson,5,A
+31149,Nebraska,Rock,5,A
+31151,Nebraska,Saline,5,A
+31153,Nebraska,Sarpy,5,A
+31155,Nebraska,Saunders,5,A
+31157,Nebraska,Scotts Bluff,5,A
+31159,Nebraska,Seward,5,A
+31161,Nebraska,Sheridan,5,A
+31163,Nebraska,Sherman,5,A
+31165,Nebraska,Sioux,5,A
+31167,Nebraska,Stanton,5,A
+31169,Nebraska,Thayer,5,A
+31171,Nebraska,Thomas,5,A
+31173,Nebraska,Thurston,5,A
+31175,Nebraska,Valley,5,A
+31177,Nebraska,Washington,5,A
+31179,Nebraska,Wayne,5,A
+31181,Nebraska,Webster,5,A
+31183,Nebraska,Wheeler,5,A
+31185,Nebraska,York,5,A
+32001,Nevada,Churchill,5,B
+32003,Nevada,Clark,3,B
+32005,Nevada,Douglas,4,B
+32007,Nevada,Elko,5,B
+32009,Nevada,Esmeralda,4,B
+32011,Nevada,Eureka,5,B
+32013,Nevada,Humboldt,5,B
+32015,Nevada,Lander,5,B
+32017,Nevada,Lincoln,4,B
+32019,Nevada,Lyon,4,B
+32021,Nevada,Mineral,4,B
+32023,Nevada,Nye,4,B
+32027,Nevada,Pershing,5,B
+32029,Nevada,Storey,5,B
+32031,Nevada,Washoe,5,B
+32033,Nevada,White Pine,5,B
+32510,Nevada,Carson City,4,B
+33001,New Hampshire,Belknap,6,A
+33003,New Hampshire,Carroll,6,A
+33005,New Hampshire,Cheshire,5,A
+33007,New Hampshire,Coos,6,A
+33009,New Hampshire,Grafton,6,A
+33011,New Hampshire,Hillsborough,5,A
+33013,New Hampshire,Merrimack,5,A
+33015,New Hampshire,Rockingham,5,A
+33017,New Hampshire,Strafford,5,A
+33019,New Hampshire,Sullivan,6,A
+34001,New Jersey,Atlantic,4,A
+34003,New Jersey,Bergen,5,A
+34005,New Jersey,Burlington,4,A
+34007,New Jersey,Camden,4,A
+34009,New Jersey,Cape May,4,A
+34011,New Jersey,Cumberland,4,A
+34013,New Jersey,Essex,4,A
+34015,New Jersey,Gloucester,4,A
+34017,New Jersey,Hudson,4,A
+34019,New Jersey,Hunterdon,5,A
+34021,New Jersey,Mercer,5,A
+34023,New Jersey,Middlesex,4,A
+34025,New Jersey,Monmouth,4,A
+34027,New Jersey,Morris,5,A
+34029,New Jersey,Ocean,4,A
+34031,New Jersey,Passaic,5,A
+34033,New Jersey,Salem,4,A
+34035,New Jersey,Somerset,5,A
+34037,New Jersey,Sussex,5,A
+34039,New Jersey,Union,4,A
+34041,New Jersey,Warren,5,A
+35001,New Mexico,Bernalillo,4,B
+35003,New Mexico,Catron,4,B
+35005,New Mexico,Chaves,3,B
+35006,New Mexico,Cibola,4,B
+35007,New Mexico,Colfax,5,B
+35009,New Mexico,Curry,4,B
+35011,New Mexico,De Baca,4,B
+35013,New Mexico,Doña Ana,3,B
+35015,New Mexico,Eddy,3,B
+35017,New Mexico,Grant,4,B
+35019,New Mexico,Guadalupe,4,B
+35021,New Mexico,Harding,5,B
+35023,New Mexico,Hidalgo,3,B
+35025,New Mexico,Lea,3,B
+35027,New Mexico,Lincoln,4,B
+35028,New Mexico,Los Alamos,5,B
+35029,New Mexico,Luna,3,B
+35031,New Mexico,McKinley,5,B
+35033,New Mexico,Mora,5,B
+35035,New Mexico,Otero,3,B
+35037,New Mexico,Quay,4,B
+35039,New Mexico,Rio Arriba,5,B
+35041,New Mexico,Roosevelt,4,B
+35043,New Mexico,Sandoval,5,B
+35045,New Mexico,San Juan,5,B
+35047,New Mexico,San Miguel,5,B
+35049,New Mexico,Santa Fe,5,B
+35051,New Mexico,Sierra,3,B
+35053,New Mexico,Socorro,4,B
+35055,New Mexico,Taos,5,B
+35057,New Mexico,Torrance,5,B
+35059,New Mexico,Union,4,B
+35061,New Mexico,Valencia,4,B
+36001,New York,Albany,5,A
+36003,New York,Allegany,5,A
+36005,New York,Bronx,4,A
+36007,New York,Broome,5,A
+36009,New York,Cattaraugus,5,A
+36011,New York,Cayuga,5,A
+36013,New York,Chautauqua,5,A
+36015,New York,Chemung,5,A
+36017,New York,Chenango,6,A
+36019,New York,Clinton,6,A
+36021,New York,Columbia,5,A
+36023,New York,Cortland,5,A
+36025,New York,Delaware,6,A
+36027,New York,Dutchess,5,A
+36029,New York,Erie,5,A
+36031,New York,Essex,6,A
+36033,New York,Franklin,6,A
+36035,New York,Fulton,6,A
+36037,New York,Genesee,5,A
+36039,New York,Greene,5,A
+36041,New York,Hamilton,6,A
+36043,New York,Herkimer,6,A
+36045,New York,Jefferson,6,A
+36047,New York,Kings,4,A
+36049,New York,Lewis,6,A
+36051,New York,Livingston,5,A
+36053,New York,Madison,6,A
+36055,New York,Monroe,5,A
+36057,New York,Montgomery,6,A
+36059,New York,Nassau,4,A
+36061,New York,New York,4,A
+36063,New York,Niagara,5,A
+36065,New York,Oneida,6,A
+36067,New York,Onondaga,5,A
+36069,New York,Ontario,5,A
+36071,New York,Orange,5,A
+36073,New York,Orleans,5,A
+36075,New York,Oswego,5,A
+36077,New York,Otsego,6,A
+36079,New York,Putnam,5,A
+36081,New York,Queens,4,A
+36083,New York,Rensselaer,5,A
+36085,New York,Richmond,4,A
+36087,New York,Rockland,5,A
+36089,New York,St. Lawrence,6,A
+36091,New York,Saratoga,5,A
+36093,New York,Schenectady,5,A
+36095,New York,Schoharie,5,A
+36097,New York,Schuyler,5,A
+36099,New York,Seneca,5,A
+36101,New York,Steuben,5,A
+36103,New York,Suffolk,4,A
+36105,New York,Sullivan,6,A
+36107,New York,Tioga,5,A
+36109,New York,Tompkins,5,A
+36111,New York,Ulster,6,A
+36113,New York,Warren,6,A
+36115,New York,Washington,5,A
+36117,New York,Wayne,5,A
+36119,New York,Westchester,4,A
+36121,New York,Wyoming,5,A
+36123,New York,Yates,5,A
+37001,North Carolina,Alamance,3,A
+37003,North Carolina,Alexander,3,A
+37005,North Carolina,Alleghany,5,A
+37007,North Carolina,Anson,3,A
+37009,North Carolina,Ashe,5,A
+37011,North Carolina,Avery,5,A
+37013,North Carolina,Beaufort,3,A
+37015,North Carolina,Bertie,3,A
+37017,North Carolina,Bladen,3,A
+37019,North Carolina,Brunswick,3,A
+37021,North Carolina,Buncombe,4,A
+37023,North Carolina,Burke,4,A
+37025,North Carolina,Cabarrus,3,A
+37027,North Carolina,Caldwell,4,A
+37029,North Carolina,Camden,3,A
+37031,North Carolina,Carteret,3,A
+37033,North Carolina,Caswell,3,A
+37035,North Carolina,Catawba,3,A
+37037,North Carolina,Chatham,3,A
+37039,North Carolina,Cherokee,3,A
+37041,North Carolina,Chowan,3,A
+37043,North Carolina,Clay,3,A
+37045,North Carolina,Cleveland,3,A
+37047,North Carolina,Columbus,3,A
+37049,North Carolina,Craven,3,A
+37051,North Carolina,Cumberland,3,A
+37053,North Carolina,Currituck,3,A
+37055,North Carolina,Dare,3,A
+37057,North Carolina,Davidson,3,A
+37059,North Carolina,Davie,3,A
+37061,North Carolina,Duplin,3,A
+37063,North Carolina,Durham,3,A
+37065,North Carolina,Edgecombe,3,A
+37067,North Carolina,Forsyth,3,A
+37069,North Carolina,Franklin,3,A
+37071,North Carolina,Gaston,3,A
+37073,North Carolina,Gates,3,A
+37075,North Carolina,Graham,4,A
+37077,North Carolina,Granville,3,A
+37079,North Carolina,Greene,3,A
+37081,North Carolina,Guilford,3,A
+37083,North Carolina,Halifax,3,A
+37085,North Carolina,Harnett,3,A
+37087,North Carolina,Haywood,4,A
+37089,North Carolina,Henderson,4,A
+37091,North Carolina,Hertford,3,A
+37093,North Carolina,Hoke,3,A
+37095,North Carolina,Hyde,3,A
+37097,North Carolina,Iredell,3,A
+37099,North Carolina,Jackson,4,A
+37101,North Carolina,Johnston,3,A
+37103,North Carolina,Jones,3,A
+37105,North Carolina,Lee,3,A
+37107,North Carolina,Lenoir,3,A
+37109,North Carolina,Lincoln,3,A
+37111,North Carolina,McDowell,4,A
+37113,North Carolina,Macon,4,A
+37115,North Carolina,Madison,4,A
+37117,North Carolina,Martin,3,A
+37119,North Carolina,Mecklenburg,3,A
+37121,North Carolina,Mitchell,4,A
+37123,North Carolina,Montgomery,3,A
+37125,North Carolina,Moore,3,A
+37127,North Carolina,Nash,3,A
+37129,North Carolina,New Hanover,3,A
+37131,North Carolina,Northampton,3,A
+37133,North Carolina,Onslow,3,A
+37135,North Carolina,Orange,3,A
+37137,North Carolina,Pamlico,3,A
+37139,North Carolina,Pasquotank,3,A
+37141,North Carolina,Pender,3,A
+37143,North Carolina,Perquimans,3,A
+37145,North Carolina,Person,3,A
+37147,North Carolina,Pitt,3,A
+37149,North Carolina,Polk,3,A
+37151,North Carolina,Randolph,3,A
+37153,North Carolina,Richmond,3,A
+37155,North Carolina,Robeson,3,A
+37157,North Carolina,Rockingham,3,A
+37159,North Carolina,Rowan,3,A
+37161,North Carolina,Rutherford,3,A
+37163,North Carolina,Sampson,3,A
+37165,North Carolina,Scotland,3,A
+37167,North Carolina,Stanly,3,A
+37169,North Carolina,Stokes,4,A
+37171,North Carolina,Surry,4,A
+37173,North Carolina,Swain,4,A
+37175,North Carolina,Transylvania,4,A
+37177,North Carolina,Tyrrell,3,A
+37179,North Carolina,Union,3,A
+37181,North Carolina,Vance,3,A
+37183,North Carolina,Wake,3,A
+37185,North Carolina,Warren,3,A
+37187,North Carolina,Washington,3,A
+37189,North Carolina,Watauga,5,A
+37191,North Carolina,Wayne,3,A
+37193,North Carolina,Wilkes,3,A
+37195,North Carolina,Wilson,3,A
+37197,North Carolina,Yadkin,4,A
+37199,North Carolina,Yancey,5,A
+38001,North Dakota,Adams,6,A
+38003,North Dakota,Barnes,6,A
+38005,North Dakota,Benson,7,
+38007,North Dakota,Billings,6,A
+38009,North Dakota,Bottineau,7,
+38011,North Dakota,Bowman,6,A
+38013,North Dakota,Burke,7,
+38015,North Dakota,Burleigh,6,A
+38017,North Dakota,Cass,6,A
+38019,North Dakota,Cavalier,7,
+38021,North Dakota,Dickey,6,A
+38023,North Dakota,Divide,7,
+38025,North Dakota,Dunn,6,A
+38027,North Dakota,Eddy,6,A
+38029,North Dakota,Emmons,6,A
+38031,North Dakota,Foster,6,A
+38033,North Dakota,Golden Valley,6,A
+38035,North Dakota,Grand Forks,7,
+38037,North Dakota,Grant,6,A
+38039,North Dakota,Griggs,6,A
+38041,North Dakota,Hettinger,6,A
+38043,North Dakota,Kidder,6,A
+38045,North Dakota,LaMoure,6,A
+38047,North Dakota,Logan,6,A
+38049,North Dakota,McHenry,7,
+38051,North Dakota,McIntosh,6,A
+38053,North Dakota,McKenzie,6,A
+38055,North Dakota,McLean,6,A
+38057,North Dakota,Mercer,6,A
+38059,North Dakota,Morton,6,A
+38061,North Dakota,Mountrail,6,A
+38063,North Dakota,Nelson,7,
+38065,North Dakota,Oliver,6,A
+38067,North Dakota,Pembina,7,
+38069,North Dakota,Pierce,7,
+38071,North Dakota,Ramsey,7,
+38073,North Dakota,Ransom,6,A
+38075,North Dakota,Renville,7,
+38077,North Dakota,Richland,6,A
+38079,North Dakota,Rolette,7,
+38081,North Dakota,Sargent,6,A
+38083,North Dakota,Sheridan,6,A
+38085,North Dakota,Sioux,6,A
+38087,North Dakota,Slope,6,A
+38089,North Dakota,Stark,6,A
+38091,North Dakota,Steele,6,A
+38093,North Dakota,Stutsman,6,A
+38095,North Dakota,Towner,7,
+38097,North Dakota,Traill,6,A
+38099,North Dakota,Walsh,7,
+38101,North Dakota,Ward,7,
+38103,North Dakota,Wells,6,A
+38105,North Dakota,Williams,6,A
+39001,Ohio,Adams,4,A
+39003,Ohio,Allen,5,A
+39005,Ohio,Ashland,5,A
+39007,Ohio,Ashtabula,5,A
+39009,Ohio,Athens,4,A
+39011,Ohio,Auglaize,5,A
+39013,Ohio,Belmont,5,A
+39015,Ohio,Brown,4,A
+39017,Ohio,Butler,4,A
+39019,Ohio,Carroll,5,A
+39021,Ohio,Champaign,5,A
+39023,Ohio,Clark,5,A
+39025,Ohio,Clermont,4,A
+39027,Ohio,Clinton,4,A
+39029,Ohio,Columbiana,5,A
+39031,Ohio,Coshocton,5,A
+39033,Ohio,Crawford,5,A
+39035,Ohio,Cuyahoga,5,A
+39037,Ohio,Darke,5,A
+39039,Ohio,Defiance,5,A
+39041,Ohio,Delaware,5,A
+39043,Ohio,Erie,5,A
+39045,Ohio,Fairfield,5,A
+39047,Ohio,Fayette,4,A
+39049,Ohio,Franklin,4,A
+39051,Ohio,Fulton,5,A
+39053,Ohio,Gallia,4,A
+39055,Ohio,Geauga,5,A
+39057,Ohio,Greene,4,A
+39059,Ohio,Guernsey,5,A
+39061,Ohio,Hamilton,4,A
+39063,Ohio,Hancock,5,A
+39065,Ohio,Hardin,5,A
+39067,Ohio,Harrison,5,A
+39069,Ohio,Henry,5,A
+39071,Ohio,Highland,4,A
+39073,Ohio,Hocking,4,A
+39075,Ohio,Holmes,5,A
+39077,Ohio,Huron,5,A
+39079,Ohio,Jackson,4,A
+39081,Ohio,Jefferson,5,A
+39083,Ohio,Knox,5,A
+39085,Ohio,Lake,5,A
+39087,Ohio,Lawrence,4,A
+39089,Ohio,Licking,5,A
+39091,Ohio,Logan,5,A
+39093,Ohio,Lorain,5,A
+39095,Ohio,Lucas,5,A
+39097,Ohio,Madison,4,A
+39099,Ohio,Mahoning,5,A
+39101,Ohio,Marion,5,A
+39103,Ohio,Medina,5,A
+39105,Ohio,Meigs,4,A
+39107,Ohio,Mercer,5,A
+39109,Ohio,Miami,5,A
+39111,Ohio,Monroe,5,A
+39113,Ohio,Montgomery,5,A
+39115,Ohio,Morgan,5,A
+39117,Ohio,Morrow,5,A
+39119,Ohio,Muskingum,5,A
+39121,Ohio,Noble,5,A
+39123,Ohio,Ottawa,5,A
+39125,Ohio,Paulding,5,A
+39127,Ohio,Perry,5,A
+39129,Ohio,Pickaway,4,A
+39131,Ohio,Pike,4,A
+39133,Ohio,Portage,5,A
+39135,Ohio,Preble,5,A
+39137,Ohio,Putnam,5,A
+39139,Ohio,Richland,5,A
+39141,Ohio,Ross,4,A
+39143,Ohio,Sandusky,5,A
+39145,Ohio,Scioto,4,A
+39147,Ohio,Seneca,5,A
+39149,Ohio,Shelby,5,A
+39151,Ohio,Stark,5,A
+39153,Ohio,Summit,5,A
+39155,Ohio,Trumbull,5,A
+39157,Ohio,Tuscarawas,5,A
+39159,Ohio,Union,5,A
+39161,Ohio,Van Wert,5,A
+39163,Ohio,Vinton,4,A
+39165,Ohio,Warren,4,A
+39167,Ohio,Washington,4,A
+39169,Ohio,Wayne,5,A
+39171,Ohio,Williams,5,A
+39173,Ohio,Wood,5,A
+39175,Ohio,Wyandot,5,A
+40001,Oklahoma,Adair,3,A
+40003,Oklahoma,Alfalfa,4,A
+40005,Oklahoma,Atoka,3,A
+40007,Oklahoma,Beaver,4,B
+40009,Oklahoma,Beckham,3,A
+40011,Oklahoma,Blaine,3,A
+40013,Oklahoma,Bryan,3,A
+40015,Oklahoma,Caddo,3,A
+40017,Oklahoma,Canadian,3,A
+40019,Oklahoma,Carter,3,A
+40021,Oklahoma,Cherokee,3,A
+40023,Oklahoma,Choctaw,3,A
+40025,Oklahoma,Cimarron,4,B
+40027,Oklahoma,Cleveland,3,A
+40029,Oklahoma,Coal,3,A
+40031,Oklahoma,Comanche,3,A
+40033,Oklahoma,Cotton,3,A
+40035,Oklahoma,Craig,4,A
+40037,Oklahoma,Creek,3,A
+40039,Oklahoma,Custer,3,A
+40041,Oklahoma,Delaware,4,A
+40043,Oklahoma,Dewey,3,A
+40045,Oklahoma,Ellis,4,A
+40047,Oklahoma,Garfield,4,A
+40049,Oklahoma,Garvin,3,A
+40051,Oklahoma,Grady,3,A
+40053,Oklahoma,Grant,4,A
+40055,Oklahoma,Greer,3,A
+40057,Oklahoma,Harmon,3,A
+40059,Oklahoma,Harper,4,A
+40061,Oklahoma,Haskell,3,A
+40063,Oklahoma,Hughes,3,A
+40065,Oklahoma,Jackson,3,A
+40067,Oklahoma,Jefferson,3,A
+40069,Oklahoma,Johnston,3,A
+40071,Oklahoma,Kay,4,A
+40073,Oklahoma,Kingfisher,3,A
+40075,Oklahoma,Kiowa,3,A
+40077,Oklahoma,Latimer,3,A
+40079,Oklahoma,Le Flore,3,A
+40081,Oklahoma,Lincoln,3,A
+40083,Oklahoma,Logan,3,A
+40085,Oklahoma,Love,3,A
+40087,Oklahoma,McClain,3,A
+40089,Oklahoma,McCurtain,3,A
+40091,Oklahoma,McIntosh,3,A
+40093,Oklahoma,Major,4,A
+40095,Oklahoma,Marshall,3,A
+40097,Oklahoma,Mayes,3,A
+40099,Oklahoma,Murray,3,A
+40101,Oklahoma,Muskogee,3,A
+40103,Oklahoma,Noble,3,A
+40105,Oklahoma,Nowata,4,A
+40107,Oklahoma,Okfuskee,3,A
+40109,Oklahoma,Oklahoma,3,A
+40111,Oklahoma,Okmulgee,3,A
+40113,Oklahoma,Osage,4,A
+40115,Oklahoma,Ottawa,4,A
+40117,Oklahoma,Pawnee,3,A
+40119,Oklahoma,Payne,3,A
+40121,Oklahoma,Pittsburg,3,A
+40123,Oklahoma,Pontotoc,3,A
+40125,Oklahoma,Pottawatomie,3,A
+40127,Oklahoma,Pushmataha,3,A
+40129,Oklahoma,Roger Mills,3,A
+40131,Oklahoma,Rogers,3,A
+40133,Oklahoma,Seminole,3,A
+40135,Oklahoma,Sequoyah,3,A
+40137,Oklahoma,Stephens,3,A
+40139,Oklahoma,Texas,4,B
+40141,Oklahoma,Tillman,3,A
+40143,Oklahoma,Tulsa,3,A
+40145,Oklahoma,Wagoner,3,A
+40147,Oklahoma,Washington,4,A
+40149,Oklahoma,Washita,3,A
+40151,Oklahoma,Woods,4,A
+40153,Oklahoma,Woodward,4,A
+41001,Oregon,Baker,5,B
+41003,Oregon,Benton,4,C
+41005,Oregon,Clackamas,4,C
+41007,Oregon,Clatsop,4,C
+41009,Oregon,Columbia,4,C
+41011,Oregon,Coos,4,C
+41013,Oregon,Crook,5,B
+41015,Oregon,Curry,4,C
+41017,Oregon,Deschutes,5,B
+41019,Oregon,Douglas,4,C
+41021,Oregon,Gilliam,5,B
+41023,Oregon,Grant,5,B
+41025,Oregon,Harney,5,B
+41027,Oregon,Hood River,5,B
+41029,Oregon,Jackson,4,C
+41031,Oregon,Jefferson,5,B
+41033,Oregon,Josephine,4,C
+41035,Oregon,Klamath,5,B
+41037,Oregon,Lake,5,B
+41039,Oregon,Lane,4,C
+41041,Oregon,Lincoln,4,C
+41043,Oregon,Linn,4,C
+41045,Oregon,Malheur,5,B
+41047,Oregon,Marion,4,C
+41049,Oregon,Morrow,5,B
+41051,Oregon,Multnomah,4,C
+41053,Oregon,Polk,4,C
+41055,Oregon,Sherman,5,B
+41057,Oregon,Tillamook,4,C
+41059,Oregon,Umatilla,5,B
+41061,Oregon,Union,5,B
+41063,Oregon,Wallowa,5,B
+41065,Oregon,Wasco,5,B
+41067,Oregon,Washington,4,C
+41069,Oregon,Wheeler,5,B
+41071,Oregon,Yamhill,4,C
+42001,Pennsylvania,Adams,4,A
+42003,Pennsylvania,Allegheny,5,A
+42005,Pennsylvania,Armstrong,5,A
+42007,Pennsylvania,Beaver,5,A
+42009,Pennsylvania,Bedford,5,A
+42011,Pennsylvania,Berks,4,A
+42013,Pennsylvania,Blair,5,A
+42015,Pennsylvania,Bradford,5,A
+42017,Pennsylvania,Bucks,4,A
+42019,Pennsylvania,Butler,5,A
+42021,Pennsylvania,Cambria,5,A
+42023,Pennsylvania,Cameron,5,A
+42025,Pennsylvania,Carbon,5,A
+42027,Pennsylvania,Centre,5,A
+42029,Pennsylvania,Chester,4,A
+42031,Pennsylvania,Clarion,5,A
+42033,Pennsylvania,Clearfield,5,A
+42035,Pennsylvania,Clinton,5,A
+42037,Pennsylvania,Columbia,5,A
+42039,Pennsylvania,Crawford,5,A
+42041,Pennsylvania,Cumberland,4,A
+42043,Pennsylvania,Dauphin,4,A
+42045,Pennsylvania,Delaware,4,A
+42047,Pennsylvania,Elk,5,A
+42049,Pennsylvania,Erie,5,A
+42051,Pennsylvania,Fayette,5,A
+42053,Pennsylvania,Forest,5,A
+42055,Pennsylvania,Franklin,4,A
+42057,Pennsylvania,Fulton,5,A
+42059,Pennsylvania,Greene,5,A
+42061,Pennsylvania,Huntingdon,5,A
+42063,Pennsylvania,Indiana,5,A
+42065,Pennsylvania,Jefferson,5,A
+42067,Pennsylvania,Juniata,5,A
+42069,Pennsylvania,Lackawanna,5,A
+42071,Pennsylvania,Lancaster,4,A
+42073,Pennsylvania,Lawrence,5,A
+42075,Pennsylvania,Lebanon,4,A
+42077,Pennsylvania,Lehigh,5,A
+42079,Pennsylvania,Luzerne,5,A
+42081,Pennsylvania,Lycoming,5,A
+42083,Pennsylvania,McKean,5,A
+42085,Pennsylvania,Mercer,5,A
+42087,Pennsylvania,Mifflin,5,A
+42089,Pennsylvania,Monroe,5,A
+42091,Pennsylvania,Montgomery,4,A
+42093,Pennsylvania,Montour,5,A
+42095,Pennsylvania,Northampton,5,A
+42097,Pennsylvania,Northumberland,5,A
+42099,Pennsylvania,Perry,4,A
+42101,Pennsylvania,Philadelphia,4,A
+42103,Pennsylvania,Pike,5,A
+42105,Pennsylvania,Potter,5,A
+42107,Pennsylvania,Schuylkill,5,A
+42109,Pennsylvania,Snyder,5,A
+42111,Pennsylvania,Somerset,5,A
+42113,Pennsylvania,Sullivan,5,A
+42115,Pennsylvania,Susquehanna,5,A
+42117,Pennsylvania,Tioga,5,A
+42119,Pennsylvania,Union,5,A
+42121,Pennsylvania,Venango,5,A
+42123,Pennsylvania,Warren,5,A
+42125,Pennsylvania,Washington,5,A
+42127,Pennsylvania,Wayne,5,A
+42129,Pennsylvania,Westmoreland,5,A
+42131,Pennsylvania,Wyoming,5,A
+42133,Pennsylvania,York,4,A
+44001,Rhode Island,Bristol,5,A
+44003,Rhode Island,Kent,5,A
+44005,Rhode Island,Newport,5,A
+44007,Rhode Island,Providence,5,A
+44009,Rhode Island,Washington,5,A
+45001,South Carolina,Abbeville,3,A
+45003,South Carolina,Aiken,3,A
+45005,South Carolina,Allendale,3,A
+45007,South Carolina,Anderson,3,A
+45009,South Carolina,Bamberg,3,A
+45011,South Carolina,Barnwell,3,A
+45013,South Carolina,Beaufort,2,A
+45015,South Carolina,Berkeley,3,A
+45017,South Carolina,Calhoun,3,A
+45019,South Carolina,Charleston,3,A
+45021,South Carolina,Cherokee,3,A
+45023,South Carolina,Chester,3,A
+45025,South Carolina,Chesterfield,3,A
+45027,South Carolina,Clarendon,3,A
+45029,South Carolina,Colleton,3,A
+45031,South Carolina,Darlington,3,A
+45033,South Carolina,Dillon,3,A
+45035,South Carolina,Dorchester,3,A
+45037,South Carolina,Edgefield,3,A
+45039,South Carolina,Fairfield,3,A
+45041,South Carolina,Florence,3,A
+45043,South Carolina,Georgetown,3,A
+45045,South Carolina,Greenville,3,A
+45047,South Carolina,Greenwood,3,A
+45049,South Carolina,Hampton,3,A
+45051,South Carolina,Horry,3,A
+45053,South Carolina,Jasper,2,A
+45055,South Carolina,Kershaw,3,A
+45057,South Carolina,Lancaster,3,A
+45059,South Carolina,Laurens,3,A
+45061,South Carolina,Lee,3,A
+45063,South Carolina,Lexington,3,A
+45065,South Carolina,McCormick,3,A
+45067,South Carolina,Marion,3,A
+45069,South Carolina,Marlboro,3,A
+45071,South Carolina,Newberry,3,A
+45073,South Carolina,Oconee,3,A
+45075,South Carolina,Orangeburg,3,A
+45077,South Carolina,Pickens,3,A
+45079,South Carolina,Richland,3,A
+45081,South Carolina,Saluda,3,A
+45083,South Carolina,Spartanburg,3,A
+45085,South Carolina,Sumter,3,A
+45087,South Carolina,Union,3,A
+45089,South Carolina,Williamsburg,3,A
+45091,South Carolina,York,3,A
+46003,South Dakota,Aurora,6,A
+46005,South Dakota,Beadle,6,A
+46007,South Dakota,Bennett,5,A
+46009,South Dakota,Bon Homme,5,A
+46011,South Dakota,Brookings,6,A
+46013,South Dakota,Brown,6,A
+46015,South Dakota,Brule,5,A
+46017,South Dakota,Buffalo,6,A
+46019,South Dakota,Butte,6,A
+46021,South Dakota,Campbell,6,A
+46023,South Dakota,Charles Mix,5,A
+46025,South Dakota,Clark,6,A
+46027,South Dakota,Clay,5,A
+46029,South Dakota,Codington,6,A
+46031,South Dakota,Corson,6,A
+46033,South Dakota,Custer,6,A
+46035,South Dakota,Davison,6,A
+46037,South Dakota,Day,6,A
+46039,South Dakota,Deuel,6,A
+46041,South Dakota,Dewey,6,A
+46043,South Dakota,Douglas,5,A
+46045,South Dakota,Edmunds,6,A
+46047,South Dakota,Fall River,6,A
+46049,South Dakota,Faulk,6,A
+46051,South Dakota,Grant,6,A
+46053,South Dakota,Gregory,5,A
+46055,South Dakota,Haakon,5,A
+46057,South Dakota,Hamlin,6,A
+46059,South Dakota,Hand,6,A
+46061,South Dakota,Hanson,6,A
+46063,South Dakota,Harding,6,A
+46065,South Dakota,Hughes,6,A
+46067,South Dakota,Hutchinson,5,A
+46069,South Dakota,Hyde,6,A
+46071,South Dakota,Jackson,5,A
+46073,South Dakota,Jerauld,6,A
+46075,South Dakota,Jones,5,A
+46077,South Dakota,Kingsbury,6,A
+46079,South Dakota,Lake,6,A
+46081,South Dakota,Lawrence,6,A
+46083,South Dakota,Lincoln,6,A
+46085,South Dakota,Lyman,5,A
+46087,South Dakota,McCook,6,A
+46089,South Dakota,McPherson,6,A
+46091,South Dakota,Marshall,6,A
+46093,South Dakota,Meade,6,A
+46095,South Dakota,Mellette,5,A
+46097,South Dakota,Miner,6,A
+46099,South Dakota,Minnehaha,6,A
+46101,South Dakota,Moody,6,A
+46102,South Dakota,Oglala Lakota,6,A
+46103,South Dakota,Pennington,6,A
+46105,South Dakota,Perkins,6,A
+46107,South Dakota,Potter,6,A
+46109,South Dakota,Roberts,6,A
+46111,South Dakota,Sanborn,6,A
+46115,South Dakota,Spink,6,A
+46117,South Dakota,Stanley,5,A
+46119,South Dakota,Sully,6,A
+46121,South Dakota,Todd,5,A
+46123,South Dakota,Tripp,5,A
+46125,South Dakota,Turner,6,A
+46127,South Dakota,Union,5,A
+46129,South Dakota,Walworth,6,A
+46135,South Dakota,Yankton,5,A
+46137,South Dakota,Ziebach,6,A
+47001,Tennessee,Anderson,4,A
+47003,Tennessee,Bedford,3,A
+47005,Tennessee,Benton,4,A
+47007,Tennessee,Bledsoe,4,A
+47009,Tennessee,Blount,4,A
+47011,Tennessee,Bradley,4,A
+47013,Tennessee,Campbell,4,A
+47015,Tennessee,Cannon,4,A
+47017,Tennessee,Carroll,4,A
+47019,Tennessee,Carter,4,A
+47021,Tennessee,Cheatham,4,A
+47023,Tennessee,Chester,3,A
+47025,Tennessee,Claiborne,4,A
+47027,Tennessee,Clay,4,A
+47029,Tennessee,Cocke,4,A
+47031,Tennessee,Coffee,3,A
+47033,Tennessee,Crockett,3,A
+47035,Tennessee,Cumberland,4,A
+47037,Tennessee,Davidson,3,A
+47039,Tennessee,Decatur,3,A
+47041,Tennessee,DeKalb,4,A
+47043,Tennessee,Dickson,4,A
+47045,Tennessee,Dyer,3,A
+47047,Tennessee,Fayette,3,A
+47049,Tennessee,Fentress,4,A
+47051,Tennessee,Franklin,3,A
+47053,Tennessee,Gibson,3,A
+47055,Tennessee,Giles,3,A
+47057,Tennessee,Grainger,4,A
+47059,Tennessee,Greene,4,A
+47061,Tennessee,Grundy,3,A
+47063,Tennessee,Hamblen,4,A
+47065,Tennessee,Hamilton,3,A
+47067,Tennessee,Hancock,4,A
+47069,Tennessee,Hardeman,3,A
+47071,Tennessee,Hardin,3,A
+47073,Tennessee,Hawkins,4,A
+47075,Tennessee,Haywood,3,A
+47077,Tennessee,Henderson,3,A
+47079,Tennessee,Henry,4,A
+47081,Tennessee,Hickman,3,A
+47083,Tennessee,Houston,4,A
+47085,Tennessee,Humphreys,4,A
+47087,Tennessee,Jackson,4,A
+47089,Tennessee,Jefferson,4,A
+47091,Tennessee,Johnson,4,A
+47093,Tennessee,Knox,4,A
+47095,Tennessee,Lake,4,A
+47097,Tennessee,Lauderdale,3,A
+47099,Tennessee,Lawrence,3,A
+47101,Tennessee,Lewis,3,A
+47103,Tennessee,Lincoln,3,A
+47105,Tennessee,Loudon,4,A
+47107,Tennessee,McMinn,4,A
+47109,Tennessee,McNairy,3,A
+47111,Tennessee,Macon,4,A
+47113,Tennessee,Madison,3,A
+47115,Tennessee,Marion,3,A
+47117,Tennessee,Marshall,3,A
+47119,Tennessee,Maury,3,A
+47121,Tennessee,Meigs,4,A
+47123,Tennessee,Monroe,4,A
+47125,Tennessee,Montgomery,4,A
+47127,Tennessee,Moore,3,A
+47129,Tennessee,Morgan,4,A
+47131,Tennessee,Obion,4,A
+47133,Tennessee,Overton,4,A
+47135,Tennessee,Perry,3,A
+47137,Tennessee,Pickett,4,A
+47139,Tennessee,Polk,4,A
+47141,Tennessee,Putnam,4,A
+47143,Tennessee,Rhea,4,A
+47145,Tennessee,Roane,4,A
+47147,Tennessee,Robertson,4,A
+47149,Tennessee,Rutherford,3,A
+47151,Tennessee,Scott,4,A
+47153,Tennessee,Sequatchie,4,A
+47155,Tennessee,Sevier,4,A
+47157,Tennessee,Shelby,3,A
+47159,Tennessee,Smith,4,A
+47161,Tennessee,Stewart,4,A
+47163,Tennessee,Sullivan,4,A
+47165,Tennessee,Sumner,4,A
+47167,Tennessee,Tipton,3,A
+47169,Tennessee,Trousdale,4,A
+47171,Tennessee,Unicoi,4,A
+47173,Tennessee,Union,4,A
+47175,Tennessee,Van Buren,4,A
+47177,Tennessee,Warren,4,A
+47179,Tennessee,Washington,4,A
+47181,Tennessee,Wayne,3,A
+47183,Tennessee,Weakley,4,A
+47185,Tennessee,White,4,A
+47187,Tennessee,Williamson,3,A
+47189,Tennessee,Wilson,4,A
+48001,Texas,Anderson,2,A
+48003,Texas,Andrews,3,B
+48005,Texas,Angelina,2,A
+48007,Texas,Aransas,2,A
+48009,Texas,Archer,3,A
+48011,Texas,Armstrong,4,B
+48013,Texas,Atascosa,2,A
+48015,Texas,Austin,2,A
+48017,Texas,Bailey,4,B
+48019,Texas,Bandera,2,B
+48021,Texas,Bastrop,2,A
+48023,Texas,Baylor,3,B
+48025,Texas,Bee,2,A
+48027,Texas,Bell,2,A
+48029,Texas,Bexar,2,A
+48031,Texas,Blanco,3,A
+48033,Texas,Borden,3,B
+48035,Texas,Bosque,2,A
+48037,Texas,Bowie,3,A
+48039,Texas,Brazoria,2,A
+48041,Texas,Brazos,2,A
+48043,Texas,Brewster,3,B
+48045,Texas,Briscoe,4,B
+48047,Texas,Brooks,2,A
+48049,Texas,Brown,3,A
+48051,Texas,Burleson,2,A
+48053,Texas,Burnet,3,A
+48055,Texas,Caldwell,2,A
+48057,Texas,Calhoun,2,A
+48059,Texas,Callahan,3,B
+48061,Texas,Cameron,1,A
+48063,Texas,Camp,3,A
+48065,Texas,Carson,4,B
+48067,Texas,Cass,3,A
+48069,Texas,Castro,4,B
+48071,Texas,Chambers,2,A
+48073,Texas,Cherokee,2,A
+48075,Texas,Childress,3,B
+48077,Texas,Clay,3,A
+48079,Texas,Cochran,4,B
+48081,Texas,Coke,3,B
+48083,Texas,Coleman,3,B
+48085,Texas,Collin,3,A
+48087,Texas,Collingsworth,3,B
+48089,Texas,Colorado,2,A
+48091,Texas,Comal,2,A
+48093,Texas,Comanche,3,A
+48095,Texas,Concho,3,B
+48097,Texas,Cooke,3,A
+48099,Texas,Coryell,2,A
+48101,Texas,Cottle,3,B
+48103,Texas,Crane,3,B
+48105,Texas,Crockett,3,B
+48107,Texas,Crosby,3,B
+48109,Texas,Culberson,3,B
+48111,Texas,Dallam,4,B
+48113,Texas,Dallas,2,A
+48115,Texas,Dawson,3,B
+48117,Texas,Deaf Smith,4,B
+48119,Texas,Delta,3,A
+48121,Texas,Denton,3,A
+48123,Texas,DeWitt,2,A
+48125,Texas,Dickens,3,B
+48127,Texas,Dimmit,2,B
+48129,Texas,Donley,4,B
+48131,Texas,Duval,2,A
+48133,Texas,Eastland,3,A
+48135,Texas,Ector,3,B
+48137,Texas,Edwards,2,B
+48139,Texas,Ellis,2,A
+48141,Texas,El Paso,3,B
+48143,Texas,Erath,3,A
+48145,Texas,Falls,2,A
+48147,Texas,Fannin,3,A
+48149,Texas,Fayette,2,A
+48151,Texas,Fisher,3,B
+48153,Texas,Floyd,4,B
+48155,Texas,Foard,3,B
+48157,Texas,Fort Bend,2,A
+48159,Texas,Franklin,3,A
+48161,Texas,Freestone,2,A
+48163,Texas,Frio,2,B
+48165,Texas,Gaines,3,B
+48167,Texas,Galveston,2,A
+48169,Texas,Garza,3,B
+48171,Texas,Gillespie,3,A
+48173,Texas,Glasscock,3,B
+48175,Texas,Goliad,2,A
+48177,Texas,Gonzales,2,A
+48179,Texas,Gray,4,B
+48181,Texas,Grayson,3,A
+48183,Texas,Gregg,3,A
+48185,Texas,Grimes,2,A
+48187,Texas,Guadalupe,2,A
+48189,Texas,Hale,4,B
+48191,Texas,Hall,3,B
+48193,Texas,Hamilton,3,A
+48195,Texas,Hansford,4,B
+48197,Texas,Hardeman,3,B
+48199,Texas,Hardin,2,A
+48201,Texas,Harris,2,A
+48203,Texas,Harrison,3,A
+48205,Texas,Hartley,4,B
+48207,Texas,Haskell,3,B
+48209,Texas,Hays,2,A
+48211,Texas,Hemphill,3,B
+48213,Texas,Henderson,3,A
+48215,Texas,Hidalgo,1,A
+48217,Texas,Hill,2,A
+48219,Texas,Hockley,4,B
+48221,Texas,Hood,3,A
+48223,Texas,Hopkins,3,A
+48225,Texas,Houston,2,A
+48227,Texas,Howard,3,B
+48229,Texas,Hudspeth,3,B
+48231,Texas,Hunt,3,A
+48233,Texas,Hutchinson,4,B
+48235,Texas,Irion,3,B
+48237,Texas,Jack,3,A
+48239,Texas,Jackson,2,A
+48241,Texas,Jasper,2,A
+48243,Texas,Jeff Davis,3,B
+48245,Texas,Jefferson,2,A
+48247,Texas,Jim Hogg,2,A
+48249,Texas,Jim Wells,2,A
+48251,Texas,Johnson,2,A
+48253,Texas,Jones,3,B
+48255,Texas,Karnes,2,A
+48257,Texas,Kaufman,3,A
+48259,Texas,Kendall,3,A
+48261,Texas,Kenedy,2,A
+48263,Texas,Kent,3,B
+48265,Texas,Kerr,3,B
+48267,Texas,Kimble,3,B
+48269,Texas,King,3,B
+48271,Texas,Kinney,2,B
+48273,Texas,Kleberg,2,A
+48275,Texas,Knox,3,B
+48277,Texas,Lamar,3,A
+48279,Texas,Lamb,4,B
+48281,Texas,Lampasas,3,A
+48283,Texas,La Salle,2,B
+48285,Texas,Lavaca,2,A
+48287,Texas,Lee,2,A
+48289,Texas,Leon,2,A
+48291,Texas,Liberty,2,A
+48293,Texas,Limestone,2,A
+48295,Texas,Lipscomb,4,B
+48297,Texas,Live Oak,2,A
+48299,Texas,Llano,3,A
+48301,Texas,Loving,3,B
+48303,Texas,Lubbock,3,B
+48305,Texas,Lynn,3,B
+48307,Texas,McCulloch,3,B
+48309,Texas,McLennan,2,A
+48311,Texas,McMullen,2,A
+48313,Texas,Madison,2,A
+48315,Texas,Marion,3,A
+48317,Texas,Martin,3,B
+48319,Texas,Mason,3,B
+48321,Texas,Matagorda,2,A
+48323,Texas,Maverick,2,B
+48325,Texas,Medina,2,B
+48327,Texas,Menard,3,B
+48329,Texas,Midland,3,B
+48331,Texas,Milam,2,A
+48333,Texas,Mills,3,A
+48335,Texas,Mitchell,3,B
+48337,Texas,Montague,3,A
+48339,Texas,Montgomery,2,A
+48341,Texas,Moore,4,B
+48343,Texas,Morris,3,A
+48345,Texas,Motley,3,B
+48347,Texas,Nacogdoches,3,A
+48349,Texas,Navarro,2,A
+48351,Texas,Newton,2,A
+48353,Texas,Nolan,3,B
+48355,Texas,Nueces,2,A
+48357,Texas,Ochiltree,4,B
+48359,Texas,Oldham,4,B
+48361,Texas,Orange,2,A
+48363,Texas,Palo Pinto,3,A
+48365,Texas,Panola,3,A
+48367,Texas,Parker,3,A
+48369,Texas,Parmer,4,B
+48371,Texas,Pecos,3,B
+48373,Texas,Polk,2,A
+48375,Texas,Potter,4,B
+48377,Texas,Presidio,3,B
+48379,Texas,Rains,3,A
+48381,Texas,Randall,4,B
+48383,Texas,Reagan,3,B
+48385,Texas,Real,2,B
+48387,Texas,Red River,3,A
+48389,Texas,Reeves,3,B
+48391,Texas,Refugio,2,A
+48393,Texas,Roberts,4,B
+48395,Texas,Robertson,2,A
+48397,Texas,Rockwall,3,A
+48399,Texas,Runnels,3,B
+48401,Texas,Rusk,3,A
+48403,Texas,Sabine,3,A
+48405,Texas,San Augustine,3,A
+48407,Texas,San Jacinto,2,A
+48409,Texas,San Patricio,2,A
+48411,Texas,San Saba,3,A
+48413,Texas,Schleicher,3,B
+48415,Texas,Scurry,3,B
+48417,Texas,Shackelford,3,B
+48419,Texas,Shelby,3,A
+48421,Texas,Sherman,4,B
+48423,Texas,Smith,3,A
+48425,Texas,Somervell,3,A
+48427,Texas,Starr,2,A
+48429,Texas,Stephens,3,A
+48431,Texas,Sterling,3,B
+48433,Texas,Stonewall,3,B
+48435,Texas,Sutton,3,B
+48437,Texas,Swisher,4,B
+48439,Texas,Tarrant,2,A
+48441,Texas,Taylor,3,B
+48443,Texas,Terrell,3,B
+48445,Texas,Terry,3,B
+48447,Texas,Throckmorton,3,B
+48449,Texas,Titus,3,A
+48451,Texas,Tom Green,3,B
+48453,Texas,Travis,2,A
+48455,Texas,Trinity,2,A
+48457,Texas,Tyler,2,A
+48459,Texas,Upshur,3,A
+48461,Texas,Upton,3,B
+48463,Texas,Uvalde,2,B
+48465,Texas,Val Verde,2,B
+48467,Texas,Van Zandt,3,A
+48469,Texas,Victoria,2,A
+48471,Texas,Walker,2,A
+48473,Texas,Waller,2,A
+48475,Texas,Ward,3,B
+48477,Texas,Washington,2,A
+48479,Texas,Webb,2,B
+48481,Texas,Wharton,2,A
+48483,Texas,Wheeler,3,B
+48485,Texas,Wichita,3,A
+48487,Texas,Wilbarger,3,B
+48489,Texas,Willacy,1,A
+48491,Texas,Williamson,2,A
+48493,Texas,Wilson,2,A
+48495,Texas,Winkler,3,B
+48497,Texas,Wise,3,A
+48499,Texas,Wood,3,A
+48501,Texas,Yoakum,4,B
+48503,Texas,Young,3,A
+48505,Texas,Zapata,2,B
+48507,Texas,Zavala,2,B
+49001,Utah,Beaver,5,B
+49003,Utah,Box Elder,5,B
+49005,Utah,Cache,5,B
+49007,Utah,Carbon,5,B
+49009,Utah,Daggett,6,B
+49011,Utah,Davis,5,B
+49013,Utah,Duchesne,6,B
+49015,Utah,Emery,5,B
+49017,Utah,Garfield,5,B
+49019,Utah,Grand,5,B
+49021,Utah,Iron,5,B
+49023,Utah,Juab,5,B
+49025,Utah,Kane,5,B
+49027,Utah,Millard,5,B
+49029,Utah,Morgan,6,B
+49031,Utah,Piute,5,B
+49033,Utah,Rich,6,B
+49035,Utah,Salt Lake,5,B
+49037,Utah,San Juan,5,B
+49039,Utah,Sanpete,5,B
+49041,Utah,Sevier,5,B
+49043,Utah,Summit,6,B
+49045,Utah,Tooele,5,B
+49047,Utah,Uintah,6,B
+49049,Utah,Utah,5,B
+49051,Utah,Wasatch,6,B
+49053,Utah,Washington,3,B
+49055,Utah,Wayne,5,B
+49057,Utah,Weber,5,B
+50001,Vermont,Addison,6,A
+50003,Vermont,Bennington,6,A
+50005,Vermont,Caledonia,6,A
+50007,Vermont,Chittenden,6,A
+50009,Vermont,Essex,6,A
+50011,Vermont,Franklin,6,A
+50013,Vermont,Grand Isle,6,A
+50015,Vermont,Lamoille,6,A
+50017,Vermont,Orange,6,A
+50019,Vermont,Orleans,6,A
+50021,Vermont,Rutland,6,A
+50023,Vermont,Washington,6,A
+50025,Vermont,Windham,6,A
+50027,Vermont,Windsor,6,A
+51001,Virginia,Accomack,4,A
+51003,Virginia,Albemarle,4,A
+51005,Virginia,Alleghany,5,A
+51007,Virginia,Amelia,4,A
+51009,Virginia,Amherst,4,A
+51011,Virginia,Appomattox,4,A
+51013,Virginia,Arlington,4,A
+51015,Virginia,Augusta,4,A
+51017,Virginia,Bath,5,A
+51019,Virginia,Bedford,4,A
+51021,Virginia,Bland,4,A
+51023,Virginia,Botetourt,4,A
+51025,Virginia,Brunswick,3,A
+51027,Virginia,Buchanan,4,A
+51029,Virginia,Buckingham,4,A
+51031,Virginia,Campbell,4,A
+51033,Virginia,Caroline,4,A
+51035,Virginia,Carroll,4,A
+51036,Virginia,Charles City,4,A
+51037,Virginia,Charlotte,4,A
+51041,Virginia,Chesterfield,4,A
+51043,Virginia,Clarke,4,A
+51045,Virginia,Craig,4,A
+51047,Virginia,Culpeper,4,A
+51049,Virginia,Cumberland,4,A
+51051,Virginia,Dickenson,4,A
+51053,Virginia,Dinwiddie,4,A
+51057,Virginia,Essex,4,A
+51059,Virginia,Fairfax,4,A
+51061,Virginia,Fauquier,4,A
+51063,Virginia,Floyd,4,A
+51065,Virginia,Fluvanna,4,A
+51067,Virginia,Franklin,3,A
+51069,Virginia,Frederick,4,A
+51071,Virginia,Giles,4,A
+51073,Virginia,Gloucester,4,A
+51075,Virginia,Goochland,4,A
+51077,Virginia,Grayson,4,A
+51079,Virginia,Greene,4,A
+51081,Virginia,Greensville,3,A
+51083,Virginia,Halifax,3,A
+51085,Virginia,Hanover,4,A
+51087,Virginia,Henrico,4,A
+51089,Virginia,Henry,4,A
+51091,Virginia,Highland,5,A
+51093,Virginia,Isle of Wight,3,A
+51095,Virginia,James City,4,A
+51097,Virginia,King and Queen,4,A
+51099,Virginia,King George,4,A
+51101,Virginia,King William,4,A
+51103,Virginia,Lancaster,4,A
+51105,Virginia,Lee,4,A
+51107,Virginia,Loudoun,4,A
+51109,Virginia,Louisa,4,A
+51111,Virginia,Lunenburg,4,A
+51113,Virginia,Madison,4,A
+51115,Virginia,Mathews,4,A
+51117,Virginia,Mecklenburg,3,A
+51119,Virginia,Middlesex,4,A
+51121,Virginia,Montgomery,4,A
+51125,Virginia,Nelson,4,A
+51127,Virginia,New Kent,4,A
+51131,Virginia,Northampton,4,A
+51133,Virginia,Northumberland,4,A
+51135,Virginia,Nottoway,4,A
+51137,Virginia,Orange,4,A
+51139,Virginia,Page,4,A
+51141,Virginia,Patrick,4,A
+51143,Virginia,Pittsylvania,3,A
+51145,Virginia,Powhatan,4,A
+51147,Virginia,Prince Edward,4,A
+51149,Virginia,Prince George,4,A
+51153,Virginia,Prince William,4,A
+51155,Virginia,Pulaski,4,A
+51157,Virginia,Rappahannock,4,A
+51159,Virginia,Richmond,4,A
+51161,Virginia,Roanoke,4,A
+51163,Virginia,Rockbridge,4,A
+51165,Virginia,Rockingham,4,A
+51167,Virginia,Russell,4,A
+51169,Virginia,Scott,4,A
+51171,Virginia,Shenandoah,4,A
+51173,Virginia,Smyth,4,A
+51175,Virginia,Southampton,3,A
+51177,Virginia,Spotsylvania,4,A
+51179,Virginia,Stafford,4,A
+51181,Virginia,Surry,3,A
+51183,Virginia,Sussex,3,A
+51185,Virginia,Tazewell,4,A
+51187,Virginia,Warren,4,A
+51191,Virginia,Washington,4,A
+51193,Virginia,Westmoreland,4,A
+51195,Virginia,Wise,4,A
+51197,Virginia,Wythe,4,A
+51199,Virginia,York,4,A
+51510,Virginia,Alexandria,4,A
+51520,Virginia,Bristol,4,A
+51530,Virginia,Buena Vista,4,A
+51540,Virginia,Charlottesville,4,A
+51550,Virginia,Chesapeake,3,A
+51570,Virginia,Colonial Heights,4,A
+51580,Virginia,Covington,5,A
+51590,Virginia,Danville,4,A
+51595,Virginia,Emporia,3,A
+51600,Virginia,Fairfax,4,A
+51610,Virginia,Falls Church,4,A
+51620,Virginia,Franklin,3,A
+51630,Virginia,Fredericksburg,4,A
+51640,Virginia,Galax,4,A
+51650,Virginia,Hampton,3,A
+51660,Virginia,Harrisonburg,4,A
+51670,Virginia,Hopewell,4,A
+51678,Virginia,Lexington,4,A
+51680,Virginia,Lynchburg,4,A
+51683,Virginia,Manassas,4,A
+51685,Virginia,Manassas Park,4,A
+51690,Virginia,Martinsville,4,A
+51700,Virginia,Newport News,3,A
+51710,Virginia,Norfolk,3,A
+51720,Virginia,Norton,4,A
+51730,Virginia,Petersburg,4,A
+51735,Virginia,Poquoson,4,A
+51740,Virginia,Portsmouth,3,A
+51750,Virginia,Radford,4,A
+51760,Virginia,Richmond,4,A
+51770,Virginia,Roanoke,4,A
+51775,Virginia,Salem,4,A
+51790,Virginia,Staunton,4,A
+51800,Virginia,Suffolk,3,A
+51810,Virginia,Virginia Beach,3,A
+51820,Virginia,Waynesboro,4,A
+51830,Virginia,Williamsburg,4,A
+51840,Virginia,Winchester,4,A
+53001,Washington,Adams,5,B
+53003,Washington,Asotin,5,B
+53005,Washington,Benton,5,B
+53007,Washington,Chelan,5,B
+53009,Washington,Clallam,5,C
+53011,Washington,Clark,4,C
+53013,Washington,Columbia,5,B
+53015,Washington,Cowlitz,4,C
+53017,Washington,Douglas,5,B
+53019,Washington,Ferry,6,B
+53021,Washington,Franklin,5,B
+53023,Washington,Garfield,5,B
+53025,Washington,Grant,5,B
+53027,Washington,Grays Harbor,4,C
+53029,Washington,Island,5,C
+53031,Washington,Jefferson,4,C
+53033,Washington,King,4,C
+53035,Washington,Kitsap,5,C
+53037,Washington,Kittitas,5,B
+53039,Washington,Klickitat,5,B
+53041,Washington,Lewis,4,C
+53043,Washington,Lincoln,5,B
+53045,Washington,Mason,4,C
+53047,Washington,Okanogan,5,B
+53049,Washington,Pacific,4,C
+53051,Washington,Pend Oreille,6,B
+53053,Washington,Pierce,4,C
+53055,Washington,San Juan,5,C
+53057,Washington,Skagit,4,C
+53059,Washington,Skamania,5,B
+53061,Washington,Snohomish,4,C
+53063,Washington,Spokane,5,B
+53065,Washington,Stevens,6,B
+53067,Washington,Thurston,4,C
+53069,Washington,Wahkiakum,4,C
+53071,Washington,Walla Walla,5,B
+53073,Washington,Whatcom,4,C
+53075,Washington,Whitman,5,B
+53077,Washington,Yakima,5,B
+54001,West Virginia,Barbour,5,A
+54003,West Virginia,Berkeley,4,A
+54005,West Virginia,Boone,4,A
+54007,West Virginia,Braxton,4,A
+54009,West Virginia,Brooke,5,A
+54011,West Virginia,Cabell,4,A
+54013,West Virginia,Calhoun,4,A
+54015,West Virginia,Clay,4,A
+54017,West Virginia,Doddridge,4,A
+54019,West Virginia,Fayette,4,A
+54021,West Virginia,Gilmer,4,A
+54023,West Virginia,Grant,5,A
+54025,West Virginia,Greenbrier,4,A
+54027,West Virginia,Hampshire,5,A
+54029,West Virginia,Hancock,5,A
+54031,West Virginia,Hardy,5,A
+54033,West Virginia,Harrison,5,A
+54035,West Virginia,Jackson,4,A
+54037,West Virginia,Jefferson,4,A
+54039,West Virginia,Kanawha,4,A
+54041,West Virginia,Lewis,4,A
+54043,West Virginia,Lincoln,4,A
+54045,West Virginia,Logan,4,A
+54047,West Virginia,McDowell,4,A
+54049,West Virginia,Marion,5,A
+54051,West Virginia,Marshall,5,A
+54053,West Virginia,Mason,4,A
+54055,West Virginia,Mercer,4,A
+54057,West Virginia,Mineral,5,A
+54059,West Virginia,Mingo,4,A
+54061,West Virginia,Monongalia,5,A
+54063,West Virginia,Monroe,4,A
+54065,West Virginia,Morgan,4,A
+54067,West Virginia,Nicholas,4,A
+54069,West Virginia,Ohio,5,A
+54071,West Virginia,Pendleton,5,A
+54073,West Virginia,Pleasants,4,A
+54075,West Virginia,Pocahontas,5,A
+54077,West Virginia,Preston,5,A
+54079,West Virginia,Putnam,4,A
+54081,West Virginia,Raleigh,4,A
+54083,West Virginia,Randolph,5,A
+54085,West Virginia,Ritchie,4,A
+54087,West Virginia,Roane,4,A
+54089,West Virginia,Summers,4,A
+54091,West Virginia,Taylor,5,A
+54093,West Virginia,Tucker,5,A
+54095,West Virginia,Tyler,4,A
+54097,West Virginia,Upshur,4,A
+54099,West Virginia,Wayne,4,A
+54101,West Virginia,Webster,4,A
+54103,West Virginia,Wetzel,5,A
+54105,West Virginia,Wirt,4,A
+54107,West Virginia,Wood,4,A
+54109,West Virginia,Wyoming,4,A
+55001,Wisconsin,Adams,5,A
+55003,Wisconsin,Ashland,6,A
+55005,Wisconsin,Barron,6,A
+55007,Wisconsin,Bayfield,6,A
+55009,Wisconsin,Brown,6,A
+55011,Wisconsin,Buffalo,6,A
+55013,Wisconsin,Burnett,6,A
+55015,Wisconsin,Calumet,5,A
+55017,Wisconsin,Chippewa,6,A
+55019,Wisconsin,Clark,6,A
+55021,Wisconsin,Columbia,5,A
+55023,Wisconsin,Crawford,5,A
+55025,Wisconsin,Dane,5,A
+55027,Wisconsin,Dodge,5,A
+55029,Wisconsin,Door,6,A
+55031,Wisconsin,Douglas,6,A
+55033,Wisconsin,Dunn,6,A
+55035,Wisconsin,Eau Claire,6,A
+55037,Wisconsin,Florence,6,A
+55039,Wisconsin,Fond du Lac,5,A
+55041,Wisconsin,Forest,6,A
+55043,Wisconsin,Grant,5,A
+55045,Wisconsin,Green,5,A
+55047,Wisconsin,Green Lake,5,A
+55049,Wisconsin,Iowa,5,A
+55051,Wisconsin,Iron,6,A
+55053,Wisconsin,Jackson,6,A
+55055,Wisconsin,Jefferson,5,A
+55057,Wisconsin,Juneau,5,A
+55059,Wisconsin,Kenosha,5,A
+55061,Wisconsin,Kewaunee,6,A
+55063,Wisconsin,La Crosse,5,A
+55065,Wisconsin,Lafayette,5,A
+55067,Wisconsin,Langlade,6,A
+55069,Wisconsin,Lincoln,6,A
+55071,Wisconsin,Manitowoc,6,A
+55073,Wisconsin,Marathon,6,A
+55075,Wisconsin,Marinette,6,A
+55077,Wisconsin,Marquette,6,A
+55078,Wisconsin,Menominee,6,A
+55079,Wisconsin,Milwaukee,5,A
+55081,Wisconsin,Monroe,5,A
+55083,Wisconsin,Oconto,6,A
+55085,Wisconsin,Oneida,6,A
+55087,Wisconsin,Outagamie,5,A
+55089,Wisconsin,Ozaukee,5,A
+55091,Wisconsin,Pepin,6,A
+55093,Wisconsin,Pierce,6,A
+55095,Wisconsin,Polk,6,A
+55097,Wisconsin,Portage,6,A
+55099,Wisconsin,Price,6,A
+55101,Wisconsin,Racine,5,A
+55103,Wisconsin,Richland,5,A
+55105,Wisconsin,Rock,5,A
+55107,Wisconsin,Rusk,6,A
+55109,Wisconsin,St. Croix,6,A
+55111,Wisconsin,Sauk,5,A
+55113,Wisconsin,Sawyer,6,A
+55115,Wisconsin,Shawano,6,A
+55117,Wisconsin,Sheboygan,6,A
+55119,Wisconsin,Taylor,6,A
+55121,Wisconsin,Trempealeau,6,A
+55123,Wisconsin,Vernon,5,A
+55125,Wisconsin,Vilas,6,A
+55127,Wisconsin,Walworth,5,A
+55129,Wisconsin,Washburn,6,A
+55131,Wisconsin,Washington,5,A
+55133,Wisconsin,Waukesha,5,A
+55135,Wisconsin,Waupaca,6,A
+55137,Wisconsin,Waushara,5,A
+55139,Wisconsin,Winnebago,5,A
+55141,Wisconsin,Wood,6,A
+56001,Wyoming,Albany,6,B
+56003,Wyoming,Big Horn,6,B
+56005,Wyoming,Campbell,6,B
+56007,Wyoming,Carbon,6,B
+56009,Wyoming,Converse,6,B
+56011,Wyoming,Crook,6,B
+56013,Wyoming,Fremont,6,B
+56015,Wyoming,Goshen,5,B
+56017,Wyoming,Hot Springs,6,B
+56019,Wyoming,Johnson,6,B
+56021,Wyoming,Laramie,5,B
+56023,Wyoming,Lincoln,7,
+56025,Wyoming,Natrona,6,B
+56027,Wyoming,Niobrara,6,B
+56029,Wyoming,Park,6,B
+56031,Wyoming,Platte,5,B
+56033,Wyoming,Sheridan,6,B
+56035,Wyoming,Sublette,7,
+56037,Wyoming,Sweetwater,6,B
+56039,Wyoming,Teton,7,
+56041,Wyoming,Uinta,6,B
+56043,Wyoming,Washakie,6,B
+56045,Wyoming,Weston,6,B

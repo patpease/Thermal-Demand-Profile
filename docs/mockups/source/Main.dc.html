@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thermal Demand Profile Studio · desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F2EFE7}
+a{color:#2F6E8A}a:hover{color:#0C2A24}
+input,select,button{font-family:inherit}
+</style>
+</helmet>
+<div style="background: #F2EFE7; color: #0C2A24; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.5; min-height: 100vh; box-sizing: border-box; padding: 20px">
+<div style="max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid #CBD3CB">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<a href="https://peasestudio.com" style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #5B6E66; text-decoration: none">Pease Studio</a>
+<h1 style="margin: 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 400; font-size: 32px; letter-spacing: -0.01em">Thermal Demand Profile Studio</h1>
+<p style="margin: 0; color: #3C534B; font-size: 12px">Hourly heating, cooling and hot water demand for a year.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px">
+<div role="group" aria-label="Units" style="display: flex; border: 1px solid #CBD3CB; border-radius: 6px; overflow: hidden">
+<button aria-pressed="true" style="min-height: 36px; padding: 0 14px; border: 0; background: #0C2A24; color: #FBF9F3; font-size: 12px">IP</button>
+<button aria-pressed="false" style="min-height: 36px; padding: 0 14px; border: 0; background: #FBF9F3; color: #3C534B; font-size: 12px">SI</button>
+</div>
+<button aria-label="Toggle theme" style="min-height: 36px; width: 36px; border: 1px solid #CBD3CB; border-radius: 6px; background: #FBF9F3; color: #3C534B; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 7v10" ></path><path d="M12 7a5 5 0 0 1 0 10z" fill="currentColor"></path></svg></button>
+<button style="min-height: 36px; padding: 0 14px; border: 1px solid #CBD3CB; border-radius: 6px; background: #FBF9F3; color: #0C2A24; font-size: 12px">Share link</button>
+<a href="Api.dc.html" style="min-height: 36px; padding: 0 14px; border: 1px solid #CBD3CB; border-radius: 6px; background: #FBF9F3; color: #0C2A24; font-size: 12px; display: flex; align-items: center; gap: 6px; text-decoration: none; box-sizing: border-box"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 7l-5 5 5 5"></path><path d="M16 7l5 5-5 5"></path></svg>API</a>
+<button style="min-height: 36px; padding: 0 16px; border: 0; border-radius: 6px; background: #2F6E8A; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Export 8760 CSV</button>
+</div>
+</header>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+
+<aside aria-label="Inputs" style="flex: 1 1 320px; max-width: 360px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+
+<section style="background: #FBF9F3; border: 1px solid #D8DED6; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5B6E66; font-weight: 500">1 · Location</h2><span style="font-size: 11px; color: #5B6E66">required</span></div>
+<label for="loc" style="font-size: 11px; color: #3C534B">City or lat, lon</label>
+<input id="loc" value="Boston, Massachusetts" style="min-height: 36px; padding: 0 10px; border: 1px solid #CBD3CB; border-radius: 6px; background: #FFFFFF; color: #0C2A24; font-size: 13px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 11px">
+<span style="padding: 2px 8px; border-radius: 999px; background: #E4E0D6; color: #0C2A24">Matched: Boston, MA · 42.36, −71.06</span>
+<span style="padding: 2px 8px; border-radius: 999px; border: 1px solid #CBD3CB; color: #3C534B">CZ 5A</span>
+<a href="#" style="font-size: 11px">2 other matches</a>
+</div>
+</section>
+
+<section style="background: #FBF9F3; border: 1px solid #D8DED6; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5B6E66; font-weight: 500">2 · Building</h2><span style="font-size: 11px; color: #5B6E66">required</span></div>
+<span style="font-size: 11px; color: #3C534B">Type mix, % of gross floor area</span>
+<sc-for list="{{mix}}" as="t" hint-placeholder-count="3">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 64px 24px 32px; align-items: center; gap: 6px">
+<select aria-label="{{t.aria}}" style="min-height: 36px; padding: 0 8px; border: 1px solid #CBD3CB; border-radius: 6px; background: #FFFFFF; color: #0C2A24; font-size: 12px"><option>{{t.name}}</option></select>
+<input aria-label="{{t.pctAria}}" value="{{t.pct}}" style="min-height: 36px; padding: 0 8px; border: 1px solid #CBD3CB; border-radius: 6px; background: #FFFFFF; color: #0C2A24; font-size: 13px; text-align: right">
+<span style="font-size: 11px; color: #5B6E66">%</span>
+<button aria-label="{{t.removeAria}}" style="min-height: 32px; width: 32px; border: 0; background: transparent; color: #5B6E66; font-size: 16px">×</button>
+</div>
+</sc-for>
+<div style="height: 8px; border-radius: 4px; overflow: hidden; display: flex; background: #E4E0D6" aria-hidden="true"><span style="width: 80%; background: #3C534B"></span><span style="width: 15%; background: #8FA39A"></span><span style="width: 5%; background: #C9D3CE"></span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px"><button style="min-height: 32px; padding: 0 10px; border: 1px dashed #CBD3CB; border-radius: 6px; background: transparent; color: #2F6E8A; font-size: 11px">+ Add type</button><span style="color: #2F7D6E">Total 100% ✓</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="vintage" style="font-size: 11px; color: #3C534B">Code basis</label><select id="vintage" style="min-height: 36px; padding: 0 8px; border: 1px solid #CBD3CB; border-radius: 6px; background: #FFFFFF; color: #0C2A24; font-size: 13px"><option>90.1-2019</option></select></div>
+</section>
+
+<section style="background: #FBF9F3; border: 1px solid #D8DED6; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5B6E66; font-weight: 500">3 · Geometry</h2><span style="font-size: 11px; color: #5B6E66">1 default</span></div>
+<sc-for list="{{geometry}}" as="g" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) 112px 56px; align-items: center; gap: 8px; min-height: 36px; border-bottom: 1px dashed #E4E0D6">
+<label for="{{g.id}}" style="font-size: 12px; color: #3C534B">{{g.label}}<span style="display: block; font-size: 10.5px; color: #5B6E66">{{g.note}}</span></label>
+<input id="{{g.id}}" value="{{g.value}}" style="min-height: 30px; padding: 0 8px; border: 1px solid #CBD3CB; border-radius: 4px; background: #FFFFFF; color: #0C2A24; font-size: 13px; text-align: right; font-family: inherit">
+<span style="font-size: 11px; color: #5B6E66">{{g.unit}}</span>
+</div>
+</sc-for>
+<p style="margin: 4px 0 0; font-size: 11px; color: #5B6E66">Envelope 155,000 ft² = walls 113,333 (windows 45,333) + roof and ground floor 20,833 each</p>
+</section>
+
+<section style="background: #FBF9F3; border: 1px solid #D8DED6; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{collapsed}}" as="c" hint-placeholder-count="2">
+<button style="display: flex; justify-content: space-between; align-items: center; min-height: 40px; padding: 0; border: 0; background: transparent; color: #0C2A24; text-align: left; font-size: 12px; width: 100%"><span><span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5B6E66">{{c.title}}</span><span style="display: block; font-size: 11px; color: #3C534B">{{c.summary}}</span></span><span style="font-size: 11px; color: #2F6E8A">{{c.state}} ▸</span></button>
+</sc-for>
+</section>
+
+<section style="background: #FBF9F3; border: 1px solid #D8DED6; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #5B6E66; font-weight: 500">6 · Weather</h2><span style="font-size: 11px; color: #5B6E66">default</span></div>
+<div role="radiogroup" aria-label="Weather source" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+<button role="radio" aria-checked="true" style="min-height: 40px; border: 1px solid #2F6E8A; background: #E3EDF1; color: #0C2A24; border-radius: 6px; font-size: 12px; text-align: left; padding: 4px 10px">Current<span style="display: block; font-size: 10.5px; color: #3C534B">10-yr TMY</span></button>
+<button role="radio" aria-checked="false" style="min-height: 40px; border: 1px solid #CBD3CB; background: #FFFFFF; color: #0C2A24; border-radius: 6px; font-size: 12px; text-align: left; padding: 4px 10px">Historic<span style="display: block; font-size: 10.5px; color: #5B6E66">TMY3 / TMYx</span></button>
+<button role="radio" aria-checked="false" style="min-height: 40px; border: 1px solid #CBD3CB; background: #FFFFFF; color: #0C2A24; border-radius: 6px; font-size: 12px; text-align: left; padding: 4px 10px">Actual year<span style="display: block; font-size: 10.5px; color: #5B6E66">1940–2025</span></button>
+<button role="radio" aria-checked="false" style="min-height: 40px; border: 1px solid #CBD3CB; background: #FFFFFF; color: #0C2A24; border-radius: 6px; font-size: 12px; text-align: left; padding: 4px 10px">Future<span style="display: block; font-size: 10.5px; color: #5B6E66">2050 / 2080</span></button>
+</div>
+<p style="margin: 0; font-size: 11px; color: #3C534B">Open-Meteo ERA5, 2016–2025 composite · heating 99.6% 7.4 °F · cooling 0.4% 89.6 °F</p>
+<div style="border: 1px dashed #CBD3CB; border-radius: 6px; padding: 10px; text-align: center; font-size: 11px; color: #5B6E66">Drop an EPW or DDY — read in your browser, never uploaded</div>
+</section>
+</aside>
+
+<main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<sc-for list="{{metrics}}" as="m" hint-placeholder-count="6">
+<div style="background: #FBF9F3; border: 1px solid #D8DED6; border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 2px; border-top: 3px solid {{m.color}}">
+<span style="font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #5B6E66">{{m.label}}</span>
+<span style="font-size: 22px; font-weight: 500; color: #0C2A24">{{m.value}}<span style="font-size: 11px; color: #5B6E66; font-weight: 400"> {{m.unit}}</span></span>
+<span style="font-size: 11px; color: #3C534B">{{m.sub}}</span>
+</div>
+</sc-for>
+</div>
+
+<nav aria-label="Results" style="display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #CBD3CB">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="7">
+<a href="#" aria-current="{{t.current}}" style="padding: 8px 14px; font-size: 12px; text-decoration: none; color: {{t.color}}; border-bottom: 2px solid {{t.line}}; margin-bottom: -1px">{{t.label}}</a>
+</sc-for>
+<span style="margin-left: auto; align-self: center; font-size: 11px; color: #5B6E66">Illustrative values · Office 80 / retail 15 / restaurant 5 · Boston · Current weather</span>
+</nav>
+
+<section style="background: #FBF9F3; border: 1px solid #D8DED6; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline">
+<h2 style="margin: 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 400; font-size: 18px">The year: daily peak heating below the line, cooling above</h2>
+<div style="display: flex; gap: 14px; font-size: 11px; color: #3C534B">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #A8462E; border-radius: 2px"></span>Heating</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #2F6E8A; border-radius: 2px"></span>Cooling</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; background: #2F7D6E; border-radius: 2px"></span>Simultaneous</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px">
+<div style="display: flex; flex-direction: column; justify-content: space-between; text-align: right; font-size: 10.5px; color: #5B6E66; height: 240px"><span>{{yAxis.top}}</span><span>0</span><span>{{yAxis.bottom}}</span></div>
+<svg viewBox="0 0 730 240" preserveAspectRatio="none" role="img" aria-label="Daily peak heating and cooling load across the year" style="width: 100%; height: 240px; display: block">
+<line x1="0" y1="60" x2="730" y2="60" stroke="#E4E0D6" vector-effect="non-scaling-stroke"></line>
+<line x1="0" y1="180" x2="730" y2="180" stroke="#E4E0D6" vector-effect="non-scaling-stroke"></line>
+<path d="{{year.cool}}" fill="#2F6E8A" fill-opacity="0.55"></path>
+<path d="{{year.heat}}" fill="#A8462E" fill-opacity="0.55"></path>
+<path d="{{year.simUp}}" fill="#2F7D6E" fill-opacity="0.85"></path>
+<path d="{{year.simDown}}" fill="#2F7D6E" fill-opacity="0.85"></path>
+<line x1="0" y1="120" x2="730" y2="120" stroke="#5B6E66" vector-effect="non-scaling-stroke"></line>
+</svg>
+<span></span>
+<div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); font-size: 10.5px; color: #5B6E66">
+<sc-for list="{{months}}" as="mo" hint-placeholder-count="12"><span style="border-left: 1px solid #E4E0D6; padding-left: 4px">{{mo.short}}</span></sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 8px; align-items: center">
+<span style="font-size: 10.5px; color: #5B6E66; text-align: right">hour × day<br>net load</span>
+<div style="display: grid; grid-template-columns: repeat(52, minmax(0, 1fr)); grid-auto-rows: 5px; gap: 1px">
+<sc-for list="{{heatmap}}" as="cell" hint-placeholder-count="200"><span style="background: {{cell.c}}"></span></sc-for>
+</div>
+</div>
+<p style="margin: 0; font-size: 11px; color: #3C534B">Heat map: 52 weeks across, 24 hours down (midnight at top). Red where heating dominates, blue where cooling does, green where both run at once. Drag to zoom; click a day to open it.</p>
+</section>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
+
+<section style="background: #FBF9F3; border: 1px solid #D8DED6; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 400; font-size: 18px">Design days</h2>
+<div role="group" aria-label="Detail level" style="display: flex; gap: 4px; font-size: 11px"><button aria-pressed="false" style="min-height: 28px; padding: 0 10px; border: 1px solid #CBD3CB; border-radius: 999px; background: #FFFFFF; color: #3C534B; font-size: 11px">Simple</button><button aria-pressed="true" style="min-height: 28px; padding: 0 10px; border: 1px solid #0C2A24; border-radius: 999px; background: #0C2A24; color: #FBF9F3; font-size: 11px">Detailed</button></div></div>
+<span style="font-size: 11px; color: #5B6E66">Heating: ASHRAE steady state · Cooling: RTS, worst month (Aug)</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; color: #3C534B">Heating 99.6% · 7.4 °F · peak <strong style="color: #A8462E">{{dd.heatPeak}}</strong> at 07:00</span>
+<svg viewBox="0 0 240 150" role="img" aria-label="Heating design day stacked by component" style="width: 100%; height: auto; display: block">
+<line x1="0" y1="140" x2="240" y2="140" stroke="#5B6E66"></line>
+<sc-for list="{{dd.heatStack}}" as="s" hint-placeholder-count="3"><path d="{{s.d}}" fill="{{s.c}}"></path></sc-for>
+</svg>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; color: #3C534B">Cooling 0.4% · 89.6 °F · peak <strong style="color: #2F6E8A">{{dd.coolPeak}}</strong> at 15:00</span>
+<svg viewBox="0 0 240 150" role="img" aria-label="Cooling design day stacked by component" style="width: 100%; height: auto; display: block">
+<line x1="0" y1="140" x2="240" y2="140" stroke="#5B6E66"></line>
+<sc-for list="{{dd.coolStack}}" as="s" hint-placeholder-count="5"><path d="{{s.d}}" fill="{{s.c}}"></path></sc-for>
+</svg>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 10.5px; color: #5B6E66"><span>00</span><span>06</span><span>12</span><span>18</span><span>24 h</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #3C534B">
+<sc-for list="{{dd.legend}}" as="l" hint-placeholder-count="8"><span style="display: flex; align-items: center; gap: 5px"><span style="width: 9px; height: 9px; border-radius: 2px; background: {{l.c}}"></span>{{l.label}}</span></sc-for>
+</div>
+</section>
+
+<section style="background: #FBF9F3; border: 1px solid #D8DED6; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap"><h2 style="margin: 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 400; font-size: 18px">Load frequency · HRC sizing</h2>
+<div role="group" aria-label="Load shown" style="display: flex; gap: 4px"><button aria-pressed="false" style="min-height: 28px; padding: 0 10px; border: 1px solid #CBD3CB; border-radius: 999px; background: #FFFFFF; color: #3C534B; font-size: 11px">Heating</button><button aria-pressed="false" style="min-height: 28px; padding: 0 10px; border: 1px solid #CBD3CB; border-radius: 999px; background: #FFFFFF; color: #3C534B; font-size: 11px">Cooling</button><button aria-pressed="true" style="min-height: 28px; padding: 0 10px; border: 1px solid #2F7D6E; border-radius: 999px; background: #2F7D6E; color: #FFFFFF; font-size: 11px">Simultaneous</button></div></div>
+<span style="font-size: 11px; color: #3C534B">Simultaneous load, sorted high to low. Shaded: heat a {{hrc.size}} recovery chiller would move.</span>
+<svg viewBox="0 0 300 160" role="img" aria-label="Simultaneous heating and cooling load duration curve with suggested heat recovery chiller capacity" style="width: 100%; height: auto; display: block; touch-action: pan-y">
+<line x1="0" y1="140" x2="300" y2="140" stroke="#5B6E66"></line>
+<path d="{{hrc.area}}" fill="#2F7D6E" fill-opacity="0.28"></path>
+<path d="{{hrc.curve}}" fill="none" stroke="#2F7D6E" stroke-width="1.6"></path>
+<line x1="0" y1="{{hrc.y}}" x2="300" y2="{{hrc.y}}" stroke="#0C2A24" stroke-dasharray="4 3"></line>
+<line x1="{{hrc.x}}" y1="{{hrc.y}}" x2="{{hrc.x}}" y2="140" stroke="#0C2A24" stroke-dasharray="2 3"></line>
+<circle cx="{{hrc.x}}" cy="{{hrc.y}}" r="3.5" fill="#0C2A24"></circle>
+</svg>
+<div style="display: flex; justify-content: space-between; font-size: 10.5px; color: #5B6E66"><span>0 h</span><span>{{hrc.hoursWithLoad}} h with simultaneous load</span><span>8,760 h</span></div>
+<label for="hrc-cap" style="display: flex; align-items: center; gap: 10px; font-size: 11px; color: #3C534B">HRC capacity<input id="hrc-cap" type="range" min="0" max="100" value="{{hrc.slider}}" style="flex: 1; accent-color: #2F7D6E"><strong style="color: #0C2A24; font-weight: 500">{{hrc.size}}</strong></label>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 11px">
+<div style="padding: 8px; background: #F2EFE7; border-radius: 6px"><strong style="display: block; font-size: 15px; font-weight: 500">{{hrc.fullHours}} h</strong>at full capacity</div>
+<div style="padding: 8px; background: #F2EFE7; border-radius: 6px"><strong style="display: block; font-size: 15px; font-weight: 500">{{hrc.eflh}} h</strong>equivalent full load</div>
+<div style="padding: 8px; background: #F2EFE7; border-radius: 6px"><strong style="display: block; font-size: 15px; font-weight: 500">{{hrc.energy}}</strong>MMBtu/yr recovered</div>
+</div>
+<span style="font-size: 11px; color: #5B6E66">Marked: suggested size, the largest capacity × full-load hours under the curve.</span>
+</section>
+</div>
+
+<section style="background: #FBF9F3; border: 1px solid #D8DED6; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 400; font-size: 18px">Typical days by month</h2>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><div role="group" aria-label="Day type" style="display: flex; gap: 4px"><button aria-pressed="true" style="min-height: 28px; padding: 0 10px; border: 1px solid #0C2A24; border-radius: 999px; background: #0C2A24; color: #FBF9F3; font-size: 11px">Weekday</button><button aria-pressed="false" style="min-height: 28px; padding: 0 10px; border: 1px solid #CBD3CB; border-radius: 999px; background: #FFFFFF; color: #3C534B; font-size: 11px">Weekend</button></div><div role="group" aria-label="Detail level" style="display: flex; gap: 4px"><button aria-pressed="true" style="min-height: 28px; padding: 0 10px; border: 1px solid #0C2A24; border-radius: 999px; background: #0C2A24; color: #FBF9F3; font-size: 11px">Simple</button><button aria-pressed="false" style="min-height: 28px; padding: 0 10px; border: 1px solid #CBD3CB; border-radius: 999px; background: #FFFFFF; color: #3C534B; font-size: 11px">Detailed</button></div></div></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px">
+<sc-for list="{{typical}}" as="t" hint-placeholder-count="12">
+<div style="border: 1px solid #E4E0D6; border-radius: 6px; padding: 6px 8px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; color: #0C2A24">{{t.name}}</span>
+<svg viewBox="0 0 120 60" role="img" aria-label="{{t.aria}}" style="width: 100%; height: auto; display: block"><line x1="0" y1="58" x2="120" y2="58" stroke="#E4E0D6"></line><path d="{{t.heat}}" fill="none" stroke="#A8462E" stroke-width="1.6"></path><path d="{{t.cool}}" fill="none" stroke="#2F6E8A" stroke-width="1.6"></path><path d="{{t.dhw}}" fill="none" stroke="#B07A12" stroke-width="1.4" stroke-dasharray="3 2"></path></svg>
+</div>
+</sc-for>
+</div>
+<span style="font-size: 11px; color: #5B6E66">Hour-of-day mean of each month · shared scale, peak {{yAxis.top}} · <span style="color: #A8462E">heating</span> · <span style="color: #2F6E8A">cooling</span> · <span style="color: #8A5F0E">DHW (dashed)</span></span>
+</section>
+
+<section style="background: #FBF9F3; border: 1px solid #D8DED6; border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-family: 'IBM Plex Serif', Georgia, serif; font-weight: 400; font-size: 18px">Summary</h2><button style="min-height: 28px; padding: 0 10px; border: 1px solid #CBD3CB; border-radius: 6px; background: #FFFFFF; color: #0C2A24; font-size: 11px">Copy table</button></div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 12px; min-width: 520px">
+<thead><tr><th scope="col" style="text-align: left; padding: 6px 8px; border-bottom: 1px solid #CBD3CB; color: #5B6E66; font-weight: 500">Metric</th><th scope="col" style="text-align: right; padding: 6px 8px; border-bottom: 1px solid #CBD3CB; color: #A8462E; font-weight: 500">Heating</th><th scope="col" style="text-align: right; padding: 6px 8px; border-bottom: 1px solid #CBD3CB; color: #2F6E8A; font-weight: 500">Cooling</th><th scope="col" style="text-align: left; padding: 6px 8px; border-bottom: 1px solid #CBD3CB; color: #5B6E66; font-weight: 500">Note</th></tr></thead>
+<tbody>
+<sc-for list="{{table}}" as="r" hint-placeholder-count="8">
+<tr><th scope="row" style="text-align: left; padding: 6px 8px; border-bottom: 1px solid #E4E0D6; font-weight: 400; color: #0C2A24">{{r.k}}</th><td style="text-align: right; padding: 6px 8px; border-bottom: 1px solid #E4E0D6">{{r.h}}</td><td style="text-align: right; padding: 6px 8px; border-bottom: 1px solid #E4E0D6">{{r.c}}</td><td style="padding: 6px 8px; border-bottom: 1px solid #E4E0D6; color: #5B6E66">{{r.n}}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid #CBD3CB; font-size: 11px; color: #5B6E66">
+<a href="#">Learn: method, scope and limitations</a>
+<span>Weather © Open-Meteo (ERA5), CC BY 4.0 · MIT</span>
+</footer>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  model() {
+    if (this._m) return this._m;
+    var HOURS = 8760, UA = 46, i;
+    var heat = new Array(HOURS), cool = new Array(HOURS), sim = new Array(HOURS), tout = new Array(HOURS), dhw = new Array(HOURS);
+    var DRAW = [0.1, 0.1, 0.1, 0.1, 0.15, 0.3, 0.6, 0.9, 0.8, 0.6, 0.7, 1, 0.9, 0.6, 0.5, 0.5, 0.6, 0.7, 0.6, 0.4, 0.3, 0.2, 0.15, 0.1];
+    function tmean(d) {
+      return 51 - 22 * Math.cos(2 * Math.PI * (d - 20) / 365) + 6 * Math.sin(d * 1.7) + 4 * Math.sin(d * 0.37 + 1) + 3 * Math.sin(d * 2.9);
+    }
+    for (i = 0; i < HOURS; i++) {
+      var d = Math.floor(i / 24), h = i % 24, wd = (d % 7) < 5;
+      var occ = wd && h >= 7 && h < 19;
+      var T = tmean(d) + 8 * Math.sin(2 * Math.PI * (h - 9) / 24);
+      tout[i] = T;
+      var gain = occ ? 1400 : 250;
+      var solar = Math.max(0, Math.sin(Math.PI * (h - 6) / 13)) * (900 + 500 * Math.sin(2 * Math.PI * (d - 80) / 365));
+      var warm = (wd && h === 6) ? 1.35 : 1;
+      var hh = Math.max(0, (UA * (65 - T) - 0.45 * gain - 0.3 * solar) * warm);
+      var core = occ ? 900 : 140;
+      var perim = Math.max(0, UA * (T - 62) + 0.8 * gain + solar - 600);
+      var cc = (T > 45 || occ) ? core + perim : 0;
+      heat[i] = hh; cool[i] = cc; sim[i] = Math.min(hh, cc);
+      dhw[i] = 180 * DRAW[h] * (wd ? 1 : 0.45) * (1 + 0.2 * Math.cos(2 * Math.PI * (d - 20) / 365));
+    }
+    this._m = { heat: heat, cool: cool, sim: sim, tout: tout, dhw: dhw };
+    return this._m;
+  }
+  fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+  renderVals() {
+    var m = this.model(), self = this, d, h, i;
+    var heat = m.heat, cool = m.cool, sim = m.sim, dhw = m.dhw;
+    var pH = 0, pC = 0, iH = 0, iC = 0, eH = 0, eC = 0, eS = 0, sH = 0, nH = 0, nC = 0, pD = 0, eD = 0;
+    for (i = 0; i < 8760; i++) {
+      if (dhw[i] > pD) pD = dhw[i];
+      eD += dhw[i];
+      if (heat[i] > pH) { pH = heat[i]; iH = i; }
+      if (cool[i] > pC) { pC = cool[i]; iC = i; }
+      eH += heat[i]; eC += cool[i]; eS += sim[i];
+      if (sim[i] > 0) sH++;
+      if (heat[i] > 0) nH++;
+      if (cool[i] > 0) nC++;
+    }
+    var GFA = 250000;
+    var monthsN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var mdays = [31,28,31,30,31,30,31,31,30,31,30,31];
+    function when(ix) {
+      var day = Math.floor(ix / 24), mo = 0, acc = 0;
+      while (day >= acc + mdays[mo]) { acc += mdays[mo]; mo++; }
+      return monthsN[mo].slice(0, 3) + ' ' + (day - acc + 1) + ' ' + String(ix % 24).padStart(2, '0') + ':00';
+    }
+    var peak = Math.max(pH, pC);
+    var s = 112 / peak;
+    var dHeat = [], dCool = [], dSim = [];
+    for (d = 0; d < 365; d++) {
+      var a = 0, b = 0, c = 0;
+      for (h = 0; h < 24; h++) { i = d * 24 + h; if (heat[i] > a) a = heat[i]; if (cool[i] > b) b = cool[i]; if (sim[i] > c) c = sim[i]; }
+      dHeat.push(a); dCool.push(b); dSim.push(c);
+    }
+    function area(vals, sign) {
+      var p = 'M0 120';
+      for (var k = 0; k < vals.length; k++) p += 'L' + (k * 2) + ' ' + (120 + sign * vals[k] * s).toFixed(1);
+      return p + 'L728 120Z';
+    }
+    var heatmap = [];
+    for (h = 0; h < 24; h++) {
+      for (var w = 0; w < 52; w++) {
+        var hs = 0, cs = 0, ss = 0;
+        for (var dd = 0; dd < 7; dd++) { i = (w * 7 + dd) * 24 + h; hs += heat[i]; cs += cool[i]; ss += sim[i]; }
+        var col;
+        if (ss / 7 > 250) col = 'rgba(47,125,110,' + Math.min(1, 0.25 + ss / 7 / 900).toFixed(2) + ')';
+        else if (hs > cs) col = 'rgba(168,70,46,' + Math.min(1, 0.12 + hs / 7 / pH).toFixed(2) + ')';
+        else col = 'rgba(47,110,138,' + Math.min(1, 0.12 + cs / 7 / pC).toFixed(2) + ')';
+        heatmap.push({ c: col });
+      }
+    }
+    function stack(series, colors, scaleMax) {
+      var base = new Array(24).fill(0), out = [];
+      var sc = 130 / scaleMax;
+      for (var k = 0; k < series.length; k++) {
+        var top = base.map(function (v, j) { return v + series[k][j]; });
+        var p = 'M' + 0 + ' ' + (140 - base[0] * sc).toFixed(1);
+        for (var j = 0; j < 24; j++) p += 'L' + (j * 240 / 23).toFixed(1) + ' ' + (140 - top[j] * sc).toFixed(1);
+        for (var j2 = 23; j2 >= 0; j2--) p += 'L' + (j2 * 240 / 23).toFixed(1) + ' ' + (140 - base[j2] * sc).toFixed(1);
+        out.push({ d: p + 'Z', c: colors[k] });
+        base = top;
+      }
+      return { out: out, peak: Math.max.apply(null, base) };
+    }
+    var env = [], inf = [], ven = [], cEnv = [], cSol = [], cPpl = [], cLt = [], cEq = [], cVen = [];
+    for (h = 0; h < 24; h++) {
+      var occ = h >= 7 && h < 19;
+      var Th = 7.4 + 4 * Math.sin(2 * Math.PI * (h - 9) / 24);
+      var warm = h === 6 || h === 7 ? 1.3 : 1;
+      env.push(26 * (65 - Th) * warm); inf.push(10 * (65 - Th)); ven.push(occ || h === 6 ? 10 * (65 - Th) : 0);
+      var Tc = 82 + 7.6 * Math.sin(2 * Math.PI * (h - 9) / 24);
+      var sun = Math.max(0, Math.sin(Math.PI * (h - 6) / 13));
+      cEnv.push(Math.max(0, 26 * (Tc - 72))); cSol.push(1500 * sun);
+      cPpl.push(occ ? 950 : 40); cLt.push(occ ? 700 : 120); cEq.push(occ ? 1100 : 350); cVen.push(occ ? 1300 : 0);
+    }
+    var hs1 = stack([env, inf, ven], ['#A8462E', '#C8775C', '#E2B19C'], 4200);
+    var cs1 = stack([cEnv, cSol, cPpl, cLt, cEq, cVen], ['#D3E2EA', '#2F6E8A', '#4F8AA5', '#7AA8BF', '#A9C7D6', '#1E4A5E'], 7000);
+    var bins = [], hb = new Array(10).fill(0), cb = new Array(10).fill(0), hTop = 0, cTop = 0;
+    for (i = 0; i < 8760; i++) {
+      if (heat[i] > 0) { hb[Math.min(9, Math.floor(heat[i] / pH * 10))]++; if (heat[i] > 0.75 * pH) hTop++; }
+      if (cool[i] > 0) { cb[Math.min(9, Math.floor(cool[i] / pC * 10))]++; if (cool[i] > 0.75 * pC) cTop++; }
+    }
+    var bmax = Math.max.apply(null, hb.concat(cb));
+    for (var k = 0; k < 10; k++) {
+      var x0 = k * 30 + 3;
+      bins.push({ x: x0, w: 11, y: (140 - hb[k] / bmax * 130).toFixed(1), h: (hb[k] / bmax * 130).toFixed(1), c: '#A8462E' });
+      bins.push({ x: x0 + 12, w: 11, y: (140 - cb[k] / bmax * 130).toFixed(1), h: (cb[k] / bmax * 130).toFixed(1), c: '#2F6E8A' });
+    }
+    var typical = [], start = 0;
+    for (var mo = 0; mo < 12; mo++) {
+      var th = new Array(24).fill(0), tc = new Array(24).fill(0), td = new Array(24).fill(0), n = 0;
+      for (d = start; d < start + mdays[mo]; d++) {
+        if (d % 7 >= 5) continue;
+        n++;
+        for (h = 0; h < 24; h++) { th[h] += heat[d * 24 + h]; tc[h] += cool[d * 24 + h]; td[h] += dhw[d * 24 + h]; }
+      }
+      start += mdays[mo];
+      var ph = 'M', pc = 'M', pd = 'M';
+      for (h = 0; h < 24; h++) {
+        var x = (h * 120 / 23).toFixed(1);
+        ph += (h ? 'L' : '') + x + ' ' + (58 - th[h] / n / peak * 54).toFixed(1);
+        pc += (h ? 'L' : '') + x + ' ' + (58 - tc[h] / n / peak * 54).toFixed(1);
+        pd += (h ? 'L' : '') + x + ' ' + (58 - td[h] / n / peak * 54).toFixed(1);
+      }
+      typical.push({ name: monthsN[mo], heat: ph, cool: pc, dhw: pd, aria: monthsN[mo] + ' typical weekday heating, cooling and hot water' });
+    }
+    var tons = pC / 12;
+    var simSorted = sim.filter(function (v) { return v > 0; }).sort(function (a, b) { return b - a; });
+    var simMax = simSorted[0] || 1, best = 0, bestK = 0;
+    for (var q = 0; q < simSorted.length; q++) { var rect = simSorted[q] * (q + 1); if (rect > best) { best = rect; bestK = q; } }
+    var cap = simSorted[bestK], rec = 0;
+    for (q = 0; q < simSorted.length; q++) rec += Math.min(simSorted[q], cap);
+    var X = function (k) { return (k / 8760 * 300).toFixed(1); }, Y = function (v) { return (140 - v / simMax * 130).toFixed(1); };
+    var curve = 'M0 ' + Y(simSorted[0]), hrcArea = 'M0 140';
+    for (q = 0; q < simSorted.length; q += 12) { curve += 'L' + X(q) + ' ' + Y(simSorted[q]); hrcArea += 'L' + X(q) + ' ' + Y(Math.min(simSorted[q], cap)); }
+    hrcArea += 'L' + X(simSorted.length) + ' 140Z';
+    var hrc = { size: this.fmt(cap / 12) + ' ton', y: Y(cap), x: X(bestK + 1), curve: curve, area: hrcArea, fullHours: this.fmt(bestK + 1), eflh: this.fmt(rec / cap), energy: this.fmt(rec / 1000), hoursWithLoad: this.fmt(simSorted.length), slider: Math.round(cap / simMax * 100) };
+    return {
+      hrc: hrc,
+      mix: [
+        { name: 'Medium or large office', pct: '80', aria: 'Building type 1', pctAria: 'Share of GFA, type 1', removeAria: 'Remove type 1' },
+        { name: 'Standalone retail', pct: '15', aria: 'Building type 2', pctAria: 'Share of GFA, type 2', removeAria: 'Remove type 2' },
+        { name: 'Restaurant', pct: '5', aria: 'Building type 3', pctAria: 'Share of GFA, type 3', removeAria: 'Remove type 3' }
+      ],
+      geometry: [
+        { id: 'gfa', label: 'Gross floor area', note: '', value: '250,000', unit: 'ft²' },
+        { id: 'storeys', label: 'Storeys', note: '', value: '12', unit: '' },
+        { id: 'ftf', label: 'Floor-to-floor', note: 'default', value: '13.0', unit: 'ft' },
+        { id: 'wwr', label: 'Window-to-wall ratio', note: 'all orientations', value: '40', unit: '%' },
+        { id: 'ff', label: 'Form factor', note: 'envelope area ÷ GFA', value: '0.62', unit: '' }
+      ],
+      collapsed: [
+        { title: '4 · Envelope and air', summary: 'Wall U-0.064 · window U-0.38, SHGC 0.38 · 0.25 ACH · ERV 70%', state: '3 defaults' },
+        { title: '5 · Gains, DHW and schedules', summary: 'Blended by mix · LPD 0.66 · EPD 0.78 W/ft² · DHW 140 °F · 70/75 °F', state: 'all defaults' }
+      ],
+      metrics: [
+        { label: 'Peak heating', value: this.fmt(hs1.peak), unit: 'kBtu/h', sub: 'design day · coincident 8760: ' + this.fmt(pH), color: '#A8462E' },
+        { label: 'Peak cooling', value: this.fmt(cs1.peak / 12), unit: 'tons', sub: 'design day · coincident 8760: ' + this.fmt(tons), color: '#2F6E8A' },
+        { label: 'Annual heating', value: this.fmt(eH / 1000), unit: 'MMBtu', sub: (eH / GFA).toFixed(1) + ' kBtu/ft²·yr', color: '#A8462E' },
+        { label: 'Annual cooling', value: this.fmt(eC / 1000), unit: 'MMBtu', sub: (eC / GFA).toFixed(1) + ' kBtu/ft²·yr', color: '#2F6E8A' },
+        { label: 'Domestic hot water', value: this.fmt(pD), unit: 'kBtu/h', sub: 'peak · ' + this.fmt(eD / 1000) + ' MMBtu/yr', color: '#B07A12' },
+        { label: 'Process cooling', value: '—', unit: '', sub: 'coming in v2', color: '#CBD3CB' },
+        { label: 'Simultaneous', value: this.fmt(sH), unit: 'h', sub: this.fmt(eS / 1000) + ' MMBtu/yr overlap', color: '#2F7D6E' },
+        { label: 'Suggested HRC', value: hrc.size, unit: '', sub: hrc.fullHours + ' h at full capacity', color: '#2F7D6E' }
+      ],
+      tabs: [
+        { label: 'Overview', current: 'page', color: '#0C2A24', line: '#0C2A24' },
+        { label: 'Year', current: 'false', color: '#3C534B', line: 'transparent' },
+        { label: 'Design days', current: 'false', color: '#3C534B', line: 'transparent' },
+        { label: 'Typical days', current: 'false', color: '#3C534B', line: 'transparent' },
+        { label: 'Frequency', current: 'false', color: '#3C534B', line: 'transparent' },
+        { label: 'Monthly', current: 'false', color: '#3C534B', line: 'transparent' },
+        { label: 'Table', current: 'false', color: '#3C534B', line: 'transparent' },
+        { label: 'Learn', current: 'false', color: '#3C534B', line: 'transparent' }
+      ],
+      yAxis: { top: this.fmt(peak) + ' kBtu/h', bottom: this.fmt(peak) },
+      year: { heat: area(dHeat, 1), cool: area(dCool, -1), simUp: area(dSim, -1), simDown: area(dSim, 1) },
+      months: monthsN.map(function (n) { return { short: n.slice(0, 3) }; }),
+      heatmap: heatmap,
+      dd: {
+        heatPeak: this.fmt(hs1.peak) + ' kBtu/h',
+        coolPeak: this.fmt(cs1.peak / 12) + ' tons',
+        heatStack: hs1.out, coolStack: cs1.out,
+        legend: [
+          { label: 'Envelope', c: '#A8462E' }, { label: 'Infiltration', c: '#C8775C' }, { label: 'Ventilation', c: '#E2B19C' },
+          { label: 'Solar', c: '#2F6E8A' }, { label: 'People', c: '#4F8AA5' }, { label: 'Lighting', c: '#7AA8BF' }, { label: 'Equipment', c: '#A9C7D6' }, { label: 'Outdoor air', c: '#1E4A5E' }
+        ]
+      },
+      freq: { bars: bins, heatHours: this.fmt(nH), coolHours: this.fmt(nC), heatTop: this.fmt(hTop), coolTop: this.fmt(cTop) },
+      typical: typical,
+      table: [
+        { k: 'Design-day peak', h: this.fmt(hs1.peak) + ' kBtu/h', c: this.fmt(cs1.peak) + ' kBtu/h', n: 'sizing peak · ASHRAE heating 99.6%, RTS cooling 0.4%' },
+        { k: 'Coincident peak', h: this.fmt(pH) + ' kBtu/h', c: this.fmt(pC) + ' kBtu/h', n: 'highest hour in the 8760 · ' + when(iH) + ' / ' + when(iC) },
+        { k: 'Peak intensity', h: (hs1.peak * 1000 / GFA).toFixed(1) + ' Btu/h·ft²', c: this.fmt(GFA / (cs1.peak / 12)) + ' ft²/ton', n: 'design day, per gross floor area' },
+        { k: 'Annual load', h: this.fmt(eH / 1000) + ' MMBtu · ' + (eH / GFA).toFixed(1) + ' kBtu/ft²', c: this.fmt(eC / 1000) + ' MMBtu · ' + (eC / GFA).toFixed(1) + ' kBtu/ft²', n: 'thermal, not fuel' },
+        { k: 'Hours with load', h: this.fmt(nH), c: this.fmt(nC), n: 'of 8,760' },
+        { k: 'Full-load equivalent hours', h: this.fmt(eH / pH), c: this.fmt(eC / pC), n: 'annual ÷ peak' },
+        { k: 'Simultaneous', h: this.fmt(sH) + ' h', c: this.fmt(eS / 1000) + ' MMBtu', n: 'heat-recovery chiller opportunity' },
+        { k: 'Domestic hot water peak', h: this.fmt(pD) + ' kBtu/h', c: '', n: 'one peak for the year · ' + this.fmt(eD / 1000) + ' MMBtu/yr' },
+        { k: 'Process cooling', h: '', c: '—', n: 'v2' },
+        { k: 'Suggested HRC', h: hrc.size, c: hrc.energy + ' MMBtu/yr', n: hrc.fullHours + ' h at full capacity, ' + hrc.eflh + ' h equivalent' },
+        { k: 'Load balance index', h: Math.round(eH / (eH + eC) * 100) + '%', c: Math.round(eC / (eH + eC) * 100) + '%', n: 'share of annual thermal load' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
