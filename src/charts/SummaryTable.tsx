@@ -10,7 +10,7 @@ import { CHARTS as C, SUMMARY as S } from '../config/copy';
 import type { Metrics } from '../engine/metrics';
 import { withUnit } from '../model/units';
 import type { UnitSystem } from '../model/units';
-import { hourLabel } from '../ui/LearnPanel';
+import { hourLabel } from '../ui/StatsPanel';
 
 type Row = readonly [string, string, string, string];
 

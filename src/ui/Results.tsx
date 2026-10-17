@@ -1,7 +1,8 @@
 /**
  * The results tabs (phase 07): Overview gathers the year, the design days,
  * load frequency, typical days and the summary, as the mockup lays them out;
- * every other tab is one of them on its own. Learn is phase 04's.
+ * every other tab is one of them on its own. Stats is `StatsPanel`; Learn
+ * opens from the header.
  */
 import { DesignDayChart } from '../charts/DesignDayChart';
 import { FrequencyChart } from '../charts/FrequencyChart';
@@ -15,7 +16,7 @@ import { buildingType } from '../model/buildingTypes';
 import type { UnitSystem } from '../model/units';
 import type { Workspace } from './useWorkspace';
 
-export function Results({ tab, w, units }: { tab: Exclude<TabId, 'learn'>; w: Workspace; units: UnitSystem }) {
+export function Results({ tab, w, units }: { tab: Exclude<TabId, 'stats'>; w: Workspace; units: UnitSystem }) {
   const r = w.run.result;
   const input = w.run.input;
   const weather = w.run.weather;

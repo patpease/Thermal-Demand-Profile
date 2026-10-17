@@ -10,6 +10,8 @@ export const HEADER = {
   tagline: 'Hourly heating, cooling and hot water demand for a year.',
   units: 'Units',
   theme: 'Toggle theme',
+  /** Learn sits beside units and theme (owner, R1), not in the tab row. */
+  learn: 'Learn',
 } as const;
 
 export const FOOTER = {
@@ -27,7 +29,7 @@ export const TABS = {
   frequency: 'Frequency',
   monthly: 'Monthly',
   table: 'Table',
-  learn: 'Learn',
+  stats: 'Stats',
 } as const;
 
 export type TabId = Exclude<keyof typeof TABS, 'label'>;

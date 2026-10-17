@@ -211,6 +211,13 @@ button, input, select {
   color: var(--panel);
 }
 
+/* Learn open (owner, R1): a selection, so the accent (rule 10), as a selected tab is. */
+.header-actions .btn[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--ink);
+}
+
 .workbench {
   flex: 1;
   display: flex;
