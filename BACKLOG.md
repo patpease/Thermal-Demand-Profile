@@ -19,6 +19,15 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 | 09 | Future weather: morphed EPW path, labelled | **Moved to v2** (owner, 16 Oct 2026) — a dropped EPW, future or not, already runs; v2 adds the scenario and horizon labels |
 | 10 | Validation and launch: EnergyPlus spot checks, custom domain | Mark settled (17 Oct); waits on Cloudflare setup and the EnergyPlus method |
 
+## Review — owner comments (post-launch)
+
+Logged as raised; no code changes until the owner says go. Read: bug, UX,
+method or question. Status: fix now, needs a decision, later/v2, done.
+
+| # | Comment (owner) | Read | Status |
+|---|---|---|---|
+| R1 | Move the Learn tab, on mobile, up to the row with units and light/dark. Replace the inline building info with a Stats tab. Do the same on desktop. | UX. Learn leaves the tab row and becomes a button beside IP/SI and the theme toggle (header, desk and phone). Its "This building's numbers" section (envelope, heating terms, design vs coincident peaks) moves out of Learn into a new **Stats** tab, last in the tab row where Learn was. Learn keeps method, sources, scope and limitations only. | Needs a decision: confirm this read, and whether the phone's dark summary card (type · area · place · weather) stays as is |
+
 ## Phase 00 — done
 
 - npm workspace: `packages/weather` is `@peasestudio/weather`, holding only
