@@ -346,8 +346,15 @@ Found here:
   cold isolate is still ~28 ms: see BACKLOG.
 - **Open-Meteo counts a year of eight variables as many calls.** The
   sandbox hit "Daily API request limit exceeded" after one ten-year build.
-- **ComStock reports zero hot water for standalone retail and warehouses.**
-  The DHW default for those types is the stock's 0, shown as such.
+- **ComStock reports zero hot water for standalone retail and warehouses**
+  (and 61 kWh/m² for strip malls against PNNL's 1.9). Since 17 Oct (owner)
+  commercial DHW defaults come from PNNL's 90.1-2019 prototypes
+  (`data/dhw/` → `import:dhw` → `model/generated/dhwPnnl.ts`, `dhwDefault`
+  in `defaults.ts`); homes and the supermarket keep the stock's.
+- **PNNL's Hospital has a `DUMMY WATER HEATER`** on the heat-recovery loop:
+  ~3 TJ/yr on its use side, ~0 heat. Summing every water heater put the
+  hospital at ~50 kWh/m² instead of ~11; `scripts/dhw/lib.ts` excludes it
+  and refuses any heater it does not recognise as service water.
 - **Open-Meteo's geocoder searches by name only.** "Boston, Massachusetts" is
   sent as "Boston"; the relay ranks the state or country named after the comma
   first and keeps every other match as an alternative.

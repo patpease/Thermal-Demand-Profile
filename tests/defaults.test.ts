@@ -26,6 +26,8 @@ describe('type defaults carry their sources', () => {
 
   it('says where a type borrows', () => {
     expect(typeDefaults('supermarket', '5A').sources['gains']).toMatch(/no supermarket model/);
-    expect(typeDefaults('hospital', '1A').sources['dhw.annualKWhPerM2']).toMatch(/zone 2A/);
+    // Hot water: the stock's borrowing shows where the stock is still the source.
+    expect(typeDefaults('supermarket', '8').sources['dhw.annualKWhPerM2']).toMatch(/zone 6B/);
+    expect(typeDefaults('hospital', '1A').sources['dhw.annualKWhPerM2']).toMatch(/Hospital prototype, Miami \(zone 1A\)/);
   });
 });

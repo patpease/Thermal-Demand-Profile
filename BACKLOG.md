@@ -31,8 +31,14 @@ tuned to.
   gains; ×0.92–1.22 with the tool's type defaults.
 - **Heating**: office ×0.69–0.85 (low); retail ×1.26–1.44 in 5A/3A and
   ×4.7 in Tucson (1.1 kWh/m² published — a small number).
-- **DHW**: office ×1.5–1.6 (the ComStock default); **retail 0 against PNNL's
-  2–3 kWh/m²** — ComStock's zero for standalone retail (known, CLAUDE.md).
+- **DHW**: office ×1.5–1.6 and retail 0 on the ComStock default. **Replaced
+  (owner, 17 Oct)**: commercial DHW defaults are now PNNL 90.1-2019's
+  (`data/dhw/pnnl-dhw.csv`, 14 prototypes × 15 zones; office = Medium +
+  Large, restaurant = sit-down + fast food, hotel = small + large,
+  floor-area-weighted — the tool's choice; 1A is Miami). The DHW rows of
+  this check are now circular (retail 1.00, office 0.91 from the blend).
+  Moves: strip mall 61 → 1.9, primary school 10.4 → 4.0, hospital 17 → 11
+  kWh/m² (3A). Supermarket and homes keep the stock.
 - **Design days**: 0.38–0.63 of PNNL's summed heating coils, 0.80–0.95 of its
   cooling coils; close to PNNL's zone sensible design sums.
 - Not matched (listed in the report): schedules, scheduled/wind infiltration,
@@ -49,6 +55,7 @@ method or question. Status: fix now, needs a decision, later/v2, done.
 | # | Comment (owner) | Read | Status |
 |---|---|---|---|
 | R1 | Move the Learn tab, on mobile, up to the row with units and light/dark. Replace the inline building info with a Stats tab. Do the same on desktop. | UX. Learn is a header button beside IP/SI and the theme toggle (desk and phone), pressed while open (accent, a selection); "This building's numbers" is the new **Stats** tab, last in the tab row (`ui/StatsPanel.tsx`). Learn keeps method, sources, scope and limitations. Phone summary card unchanged. | **Done** (owner confirmed the read) |
+| R2 | Replace the hot water assumptions often blank in ComStock with PNNL's, resolving retail's blank and refining the rest. | Method. Commercial types with a PNNL 90.1-2019 prototype take its delivered water-heater energy per m², by zone; supermarket (no prototype) and residential keep the stock. | **Done on the branch** — merge after the PNNL check is re-run (owner) |
 
 ## Phase 00 — done
 

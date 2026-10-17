@@ -25,22 +25,22 @@ PNNL **delivered** = heat moved by every heating coil, total (sensible + latent)
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|
 | Medium office, Buffalo (5A) | Heating | 26.2 | 26.2 | 19.2 | 0.73 | -7.0 | 0.73 | 23.3 | 0.89 |
 | Medium office, Buffalo (5A) | Cooling | 30.6 | 25.4 | 42.2 | 1.38 | +11.6 | 1.66 | 33.9 | 1.11 |
-| Medium office, Buffalo (5A) | DHW | 2.9 | 6.1 | 4.5 | 1.52 | +1.5 | 0.73 | 4.5 | 1.52 |
+| Medium office, Buffalo (5A) | DHW | 2.9 | 6.1 | 2.7 | 0.91 | -0.3 | 0.44 | 2.7 | 0.91 |
 | Medium office, Atlanta (3A) | Heating | 7.3 | 7.3 | 5.1 | 0.69 | -2.2 | 0.69 | 6.4 | 0.88 |
 | Medium office, Atlanta (3A) | Cooling | 69.8 | 60.3 | 75.2 | 1.08 | +5.4 | 1.25 | 64.0 | 0.92 |
-| Medium office, Atlanta (3A) | DHW | 2.5 | 5.6 | 3.9 | 1.60 | +1.5 | 0.70 | 3.9 | 1.60 |
+| Medium office, Atlanta (3A) | DHW | 2.5 | 5.6 | 2.3 | 0.91 | -0.2 | 0.40 | 2.3 | 0.91 |
 | Medium office, Tucson (2B) | Heating | 0.7 | 0.7 | 0.6 | 0.85 | -0.1 | 0.85 | 0.7 | 1.00 |
 | Medium office, Tucson (2B) | Cooling | 85.9 | 83.5 | 101.0 | 1.18 | +15.1 | 1.21 | 87.6 | 1.02 |
-| Medium office, Tucson (2B) | DHW | 2.1 | 5.3 | 3.5 | 1.63 | +1.3 | 0.66 | 3.5 | 1.63 |
+| Medium office, Tucson (2B) | DHW | 2.1 | 5.3 | 2.0 | 0.91 | -0.2 | 0.37 | 2.0 | 0.91 |
 | Stand-alone retail, Buffalo (5A) | Heating | 65.6 | 65.6 | 82.4 | 1.26 | +16.7 | 1.26 | 54.6 | 0.83 |
 | Stand-alone retail, Buffalo (5A) | Cooling | 34.1 | 31.5 | 46.3 | 1.36 | +12.2 | 1.47 | 41.8 | 1.22 |
-| Stand-alone retail, Buffalo (5A) | DHW | 3.2 | 9.6 | 0.0 | 0.00 | -3.2 | 0.00 | 0.0 | 0.00 |
+| Stand-alone retail, Buffalo (5A) | DHW | 3.2 | 9.6 | 3.2 | 1.00 | -0.0 | 0.33 | 3.2 | 1.00 |
 | Stand-alone retail, Atlanta (3A) | Heating | 19.1 | 19.1 | 27.5 | 1.44 | +8.4 | 1.44 | 17.0 | 0.89 |
 | Stand-alone retail, Atlanta (3A) | Cooling | 89.0 | 83.0 | 123.7 | 1.39 | +34.8 | 1.49 | 103.8 | 1.17 |
-| Stand-alone retail, Atlanta (3A) | DHW | 2.7 | 9.1 | 0.0 | 0.00 | -2.7 | 0.00 | 0.0 | 0.00 |
+| Stand-alone retail, Atlanta (3A) | DHW | 2.7 | 9.1 | 2.7 | 1.00 | +0.0 | 0.29 | 2.7 | 1.00 |
 | Stand-alone retail, Tucson (2B) | Heating | 1.1 | 1.1 | 5.3 | 4.73 | +4.2 | 4.73 | 2.9 | 2.56 |
 | Stand-alone retail, Tucson (2B) | Cooling | 114.9 | 120.0 | 140.6 | 1.22 | +25.7 | 1.17 | 125.9 | 1.10 |
-| Stand-alone retail, Tucson (2B) | DHW | 2.3 | 8.7 | 0.0 | 0.00 | -2.3 | 0.00 | 0.0 | 0.00 |
+| Stand-alone retail, Tucson (2B) | DHW | 2.3 | 8.7 | 2.3 | 1.00 | -0.0 | 0.27 | 2.3 | 1.00 |
 
 Cooling's sensible part, kWh/m²·yr (PNNL: coil sensible; tool: 8760 sensible):
 
@@ -178,7 +178,7 @@ Capacity-weighted where a building has several. The DX COP is the coil's gross r
 - Surface colour: PNNL publishes solar reflectance 0.30 (absorptance 0.70) on walls and roof; the tool takes only "light" or "dark" and is left at its default, dark. No published value maps onto either class.
 - Mass class: not published as an ISO 13790 class; the tool's default, medium. Wall and roof CTS take the steel-stud wall and metal-deck roof, the published layers' nearest representative assemblies.
 - HVAC system effects are in PNNL's delivered heat and not in the tool's ideal loads: VAV reheat after cooling to 12.8 °C (office), economizers, supply-fan heat in the airstream (counted by PNNL in the cooling coil load), DCV and part-load cycling. The tool reports building loads with outdoor air brought to 55 °F at the coil.
-- DHW: the tool's annual hot water is an input (the ComStock stock default per type), not a calculation — so this compares the DEFAULT against PNNL's modelled water heater use side. For Stand-alone retail the stock default is 0 (ComStock models none).
+- DHW: the tool's annual hot water is an input, not a calculation. Since 17 Oct 2026 the commercial default IS PNNL's 90.1-2019 water heater use side (data/dhw/, owner's decision), so this row is circular: Stand-alone retail is 1.00 by construction, and the Medium office reads below 1 because the tool's office-large blends the Medium and Large Office prototypes floor-area-weighted.
 - Peak loads: PNNL publishes autosized coil capacities and zone sensible design loads, not a whole-building design load. The coils carry PNNL's sizing factors (1.0 for the office, 1.2 for retail; Sizing:Parameters), shown divided out in their own column. The coil sums are non-coincident across zones and AHUs and include fan heat and VAV reheat sizing; the zone sums exclude outdoor air. Neither is the tool's design-day quantity; both are shown beside it.
 - Design weather: heating takes the TMY3 EPW header's 99.6% dry bulb (2009 Handbook), the same value PNNL sized on. Cooling takes its dry bulb from the year's own monthly 0.4% (the tool reads monthly cooling days only from a DDY, and none is published with the prototypes), within about 1 K of PNNL's annual 0.4% day (both printed in each case). The cooling design day's clear-sky τb/τd are fitted to the year.
 

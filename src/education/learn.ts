@@ -36,6 +36,7 @@ export const SOURCES = {
   'pnnl-prototypes': 'PNNL prototype building scorecards, ASHRAE 90.1-2004 models: occupancy, equipment and schedules (via Heat Balance Studio’s cited sheet).',
   'ashrae-90.1-bam': 'ASHRAE 90.1 Building Area Method: lighting power densities (via Heat Balance Studio’s cited sheet).',
   'burch-2007': 'Burch and Christensen, Towards Development of an Algorithm for Mains Water Temperature, NREL (2007): the mains correlation EnergyPlus also uses.',
+  'pnnl-901-2019': 'PNNL / U.S. DOE Building Energy Codes Program, ASHRAE 90.1-2019 commercial prototype building models (EnergyPlus), published results (energycodes.gov/prototype-building-models): annual service hot water delivered by the water heaters (use side), per m² of building area, for each commercial type with a prototype.',
   'nlr-stock': 'ComStock™ 2025 Release 3 and ResStock™ 2025 Release 1, National Laboratory of the Rockies (NLR), with funding from the U.S. Department of Energy: annual thermal intensities, via Thermal Network Studio. CC BY 4.0.',
   'open-meteo': 'Open-Meteo.com, ERA5 reanalysis (Copernicus), CC BY 4.0: hourly weather years and the place search.',
   'iso-15927-4': 'ISO 15927-4, Hygrothermal performance of buildings — Calculation and presentation of climatic data — Part 4: Hourly data for assessing the annual energy use for heating and cooling: typical-month selection.',
@@ -106,9 +107,9 @@ export const LEARN: readonly LearnSection[] = [
     id: 'dhw',
     title: 'Domestic hot water',
     paragraphs: [
-      'Hot water is its own column and never part of space heating. The annual quantity is the building stock’s for the type and climate zone; the hour-by-hour shape is a daily draw profile, scaled day by day by how far the mains water must be lifted to the supply temperature.',
+      'Hot water is its own column and never part of space heating. The annual quantity for a commercial type is PNNL’s 90.1-2019 prototype result for the climate zone: the heat its water heaters delivered to the draws. Homes, and the supermarket (no prototype), take the building stock’s; the hour-by-hour shape is a daily draw profile, scaled day by day by how far the mains water must be lifted to the supply temperature.',
     ],
-    sources: ['nlr-stock', 'burch-2007'],
+    sources: ['pnnl-901-2019', 'nlr-stock', 'burch-2007'],
   },
   {
     id: 'weather',

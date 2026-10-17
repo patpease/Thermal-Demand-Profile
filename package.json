@@ -27,7 +27,9 @@
     "import:climate-zones": "node scripts/climate-zones/import.ts",
     "budget": "node scripts/budget.ts",
     "check:rts-example": "node scripts/rts-example.ts",
-    "validate:pnnl": "node scripts/validate/pnnl.ts"
+    "validate:pnnl": "node scripts/validate/pnnl.ts",
+    "dhw:extract-pnnl": "node scripts/dhw/extract-pnnl.ts",
+    "import:dhw": "node scripts/dhw/import.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",

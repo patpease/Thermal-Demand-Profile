@@ -100,7 +100,7 @@ describe('the 8760 (two-zone 5R1C)', () => {
       {
         "coolingLatent": 8.8,
         "coolingSensible": 45.7,
-        "dhw": 4.48,
+        "dhw": 2.7,
         "heating": 12.3,
       }
     `);

@@ -9,6 +9,7 @@
 import { buildingType, ARCHETYPE_SOURCE, DHW_PROFILES } from './buildingTypes.ts';
 import { PEOPLE_DEFAULT, peopleW, TABLE_1_SOURCE } from './ch18Gains.ts';
 import { GAIN_PRESETS } from './generated/gainPresets.ts';
+import { DHW_PNNL, DHW_PNNL_SOURCE } from './generated/dhwPnnl.ts';
 import { STOCK, STOCK_RELEASES } from './generated/stock.ts';
 import type { RoofConstructionId, WallConstructionId } from './constructions.ts';
 import type { BuildingTypeId, MassClass, TypeParams } from './types.ts';
@@ -75,11 +76,56 @@ export interface ResolvedType {
   readonly missing: readonly string[];
 }
 
+/** PNNL's names for its prototypes, as the source line prints them. */
+const PROTOTYPE_NAMES: Record<string, string> = {
+  OfficeSmall: 'Small Office',
+  OfficeMedium: 'Medium Office',
+  OfficeLarge: 'Large Office',
+  RetailStandalone: 'Stand-alone Retail',
+  RetailStripmall: 'Strip Mall',
+  RestaurantSitDown: 'Sit-down Restaurant',
+  RestaurantFastFood: 'Quick Service Restaurant',
+  SchoolPrimary: 'Primary School',
+  SchoolSecondary: 'Secondary School',
+  Hospital: 'Hospital',
+  OutPatientHealthCare: 'Outpatient Health Care',
+  HotelSmall: 'Small Hotel',
+  HotelLarge: 'Large Hotel',
+  Warehouse: 'Warehouse',
+};
+
+const CITY_NAMES: Record<string, string> = { ElPaso: 'El Paso', SanDiego: 'San Diego', NewYork: 'New York', GreatFalls: 'Great Falls', InternationalFalls: 'International Falls' };
+
+/**
+ * The annual hot water default (owner, 17 Oct 2026): for a commercial type
+ * with a PNNL prototype, PNNL's published 90.1-2019 result — the water
+ * heaters' delivered (use side) heat per m² for the zone's city
+ * (generated/dhwPnnl.ts). Otherwise — residential types, the supermarket, or
+ * a cell PNNL's files lack — the stock's intensity, as before.
+ */
+export function dhwDefault(id: BuildingTypeId, zone: ClimateZone): { value: number; source: string } {
+  const stock = STOCK[id][zone];
+  const pnnl = DHW_PNNL[id]?.[zone];
+  if (pnnl) {
+    const names = pnnl.prototypes.map((p) => PROTOTYPE_NAMES[p] ?? p);
+    const combined = names.length > 1 ? `${names.join(' + ')} prototypes, floor-area-weighted` : `${names[0]} prototype`;
+    return { value: pnnl.kWhPerM2, source: `${DHW_PNNL_SOURCE} ${combined}, ${CITY_NAMES[pnnl.city] ?? pnnl.city} (zone ${zone}): water heater delivered (use side)` };
+  }
+  const borrowed = stock.borrowedFrom ? `, zone ${stock.borrowedFrom}'s numbers (too few models in ${zone})` : '';
+  const why =
+    id in DHW_PNNL
+      ? ` (PNNL's 90.1-2019 files have no ${zone} result for this type)`
+      : buildingType(id).sector === 'commercial'
+        ? ' (PNNL publishes no prototype for this type)'
+        : '';
+  return { value: stock.dhw, source: `${STOCK_RELEASES}, via Thermal Network Studio${borrowed}${why}` };
+}
+
 export function typeDefaults(id: BuildingTypeId, zone: ClimateZone, share = 1): ResolvedType {
   const t = buildingType(id);
   const g = GAIN_PRESETS.find((p) => p.id === t.gainPreset);
   if (!g) throw new Error(`No gain preset "${t.gainPreset}" for ${id}`);
-  const stock = STOCK[id][zone];
+  const dhw = dhwDefault(id, zone);
   const missing: string[] = [];
   const need = (v: number | null, field: string) => {
     if (v === null) missing.push(field);
@@ -101,9 +147,8 @@ export function typeDefaults(id: BuildingTypeId, zone: ClimateZone, share = 1): 
     weekend: t.weekend,
     control: { ...t.setpoints, hvac: t.hvac },
     ventilation: { perPerson: VENTILATION_62_1_OFFICE.perPerson, perArea: VENTILATION_62_1_OFFICE.perArea },
-    dhw: { annualKWhPerM2: stock.dhw, profile: DHW_PROFILES[t.dhwProfile] },
+    dhw: { annualKWhPerM2: dhw.value, profile: DHW_PROFILES[t.dhwProfile] },
   };
-  const borrowed = stock.borrowedFrom ? `, zone ${stock.borrowedFrom}'s numbers (too few models in ${zone})` : '';
   return {
     params,
     sources: {
@@ -119,7 +164,7 @@ export function typeDefaults(id: BuildingTypeId, zone: ClimateZone, share = 1): 
       control: ARCHETYPE_SOURCE,
       weekend: ARCHETYPE_SOURCE,
       ventilation: VENTILATION_62_1_OFFICE.source,
-      'dhw.annualKWhPerM2': `${STOCK_RELEASES}, via Thermal Network Studio${borrowed}`,
+      'dhw.annualKWhPerM2': dhw.source,
       'dhw.profile': ARCHETYPE_SOURCE,
     },
     missing,
