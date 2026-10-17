@@ -339,8 +339,30 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
   `model/ch18Gains.ts` (as printed, IP; SI by accessor), checked in
   `tests/ch18Gains.test.ts` (Table 1's sensible + latent = total on every
   row; 99 LPD rows counted on the page). None is wired to a default yet.
-  Still needed: **Ch. 15 Tables 14A–14G** (interior shading's solar split),
-  and the **worked RTS example** (inputs and results) for the 1% golden case.
+  Still needed: **Ch. 15 Tables 14A–14G** (interior shading's solar split)
+  and **Ch. 15 Table 10** (SHGC(θ) and ⟨SHGC⟩_D by glazing type).
+- **The Ch. 18 worked example is in (17 Oct)**: §9.1, Tables 26–33B and 35,
+  `tests/fixtures/ch18Example.ts`, checked by `tests/rtsExample.test.ts`,
+  printed by `npm run check:rts-example`. What it found:
+  - **The method's arithmetic reproduces the page** on the page's own
+    gains: CTS < 1 Btu/h every hour, RTS beam < 1, wall load within 2.4
+    (the page prints whole Btu/h). Table 19/20's transcription matches its
+    Table 31.
+  - **A Handbook slip**: Tables 30 (lighting) and 35 (window diffuse +
+    conduction) were run on the SOLAR RTS, where the text and Table 26 say
+    nonsolar — on solar they match within 2.5 / 3.2 Btu/h, on nonsolar they
+    sit 9 / 14 away. The engine follows the text (nonsolar).
+  - **Sun position and clear sky match** (beam, horizontal diffuse, ground
+    within 2%). The page's AST runs 1.6 min behind its own formula.
+  - **Sky diffuse on a wall is the gap**: the engine uses the 2017 chapter's
+    Y ratio; the 2021 example uses E_d[AI·R_b + (1 − AI)(1 + cos Σ)/2].
+    At 3 PM 42.0 against 27.5 Btu/h·ft², so the wall load is 11% high
+    end to end; with the 2021 model it is within 0.2%.
+  - **Sun at the half hour**: the design day evaluates hour i at i + 0.5 h
+    (the 8760's convention, right for interval means); the Handbook
+    evaluates hour k at k:00. At 3 PM the wall load moves 109 → 107.
+  - **Window SHGC**: the engine's 0.9 × SHGC is 0.441 against the page's
+    SHGC(58.7°) = 0.400 — beam +11% at 3 PM until Ch. 15 Table 10 arrives.
 - **RTF choices, owner to decide**: (1) the five ISO mass classes onto
   Ch. 18's three (very-light → light, very-heavy → heavy?); (2) carpet:
   an input, or a stated default; (3) % glass from WWR: nearest of

@@ -185,7 +185,13 @@ reaches for a default.
   (Ch. 14), the daily-range profile, sol-air through the CTS, glass through
   solar.ts's `windowSolar` (the 8760's own), radiant parts through the RTF,
   periodic. Ground floors carry no cooling load. Components sum exactly.
-- **The Ch. 18 tables are not in the repo** (`tables.ts`, `RTS_TABLES =
+- **Ch. 18's RTF (Tables 19–21) and gain tables (1, 2, 3, 11, 12, 14, 15)
+  are transcribed** (`rts/ch18.ts`, `model/ch18Gains.ts`, owner's copy, 17
+  Oct) but not wired: choices are open in BACKLOG. The worked example
+  (§9.1) is `tests/rtsExample.test.ts`; `npm run check:rts-example` prints
+  it. Its Tables 30 and 35 were run on the SOLAR RTS where its text says
+  nonsolar — a Handbook slip; follow the text.
+- **The Ch. 18 tables were not in the repo** (`tables.ts`, `RTS_TABLES =
   null`): cooling reports `awaiting-tables` until the owner supplies the RTF
   and radiant splits. Tests run the method on SYNTHETIC series.
 - **CTS are generated here** (owner, 15 Oct, interim until the Ch. 18

@@ -25,7 +25,8 @@
     "generate:cts": "node scripts/generate-cts.ts",
     "climate-zones:extract": "node scripts/climate-zones/extract.ts",
     "import:climate-zones": "node scripts/climate-zones/import.ts",
-    "budget": "node scripts/budget.ts"
+    "budget": "node scripts/budget.ts",
+    "check:rts-example": "node scripts/rts-example.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",
