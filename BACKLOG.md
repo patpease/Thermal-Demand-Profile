@@ -48,7 +48,7 @@ method or question. Status: fix now, needs a decision, later/v2, done.
 
 | # | Comment (owner) | Read | Status |
 |---|---|---|---|
-| R1 | Move the Learn tab, on mobile, up to the row with units and light/dark. Replace the inline building info with a Stats tab. Do the same on desktop. | UX. Learn leaves the tab row and becomes a button beside IP/SI and the theme toggle (header, desk and phone). Its "This building's numbers" section (envelope, heating terms, design vs coincident peaks) moves out of Learn into a new **Stats** tab, last in the tab row where Learn was. Learn keeps method, sources, scope and limitations only. | Needs a decision: confirm this read, and whether the phone's dark summary card (type · area · place · weather) stays as is |
+| R1 | Move the Learn tab, on mobile, up to the row with units and light/dark. Replace the inline building info with a Stats tab. Do the same on desktop. | UX. Learn is a header button beside IP/SI and the theme toggle (desk and phone), pressed while open (accent, a selection); "This building's numbers" is the new **Stats** tab, last in the tab row (`ui/StatsPanel.tsx`). Learn keeps method, sources, scope and limitations. Phone summary card unchanged. | **Done** (owner confirmed the read) |
 
 ## Phase 00 — done
 

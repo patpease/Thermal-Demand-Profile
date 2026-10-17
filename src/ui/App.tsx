@@ -18,6 +18,7 @@ import type { Notice } from './Actions';
 import { fieldLabel, InputRail } from './InputRail';
 import { InputSheet } from './InputSheet';
 import { LearnPanel } from './LearnPanel';
+import { StatsPanel } from './StatsPanel';
 import { Results } from './Results';
 import { Mark } from './Mark';
 import { browserServices } from './services';
@@ -29,7 +30,10 @@ import { usePhone } from './usePhone';
 import { useWorkspace } from './useWorkspace';
 import type { Workspace } from './useWorkspace';
 
-const TAB_ORDER: readonly TabId[] = ['overview', 'year', 'design', 'typical', 'frequency', 'monthly', 'table', 'learn'];
+const TAB_ORDER: readonly TabId[] = ['overview', 'year', 'design', 'typical', 'frequency', 'monthly', 'table', 'stats'];
+
+/** What the results area shows: a tab, or Learn (opened from the header, owner R1). */
+type View = TabId | 'learn';
 
 /** What the results say while there is nothing to show yet. */
 function RunStatus({ w }: { w: Workspace }) {
@@ -51,7 +55,7 @@ export function App({ services = browserServices }: { services?: Services }) {
   const w = useWorkspace(services);
   // Default display is IP (PLAN D5). Canonical SI underneath, always.
   const [units, setUnits] = useState<UnitSystem>(DEFAULT_UNITS);
-  const [tab, setTab] = useState<TabId>('overview');
+  const [tab, setTab] = useState<View>('overview');
   const theme = useTheme();
   const next = theme.resolved === 'dark' ? 'light' : 'dark';
   const phone = usePhone();
@@ -116,6 +120,9 @@ export function App({ services = browserServices }: { services?: Services }) {
           <button type="button" className="btn btn-icon" aria-label={HEADER.theme} onClick={() => theme.setPreference(next)}>
             <ThemeIcon name={next === 'dark' ? 'moon' : 'sun'} />
           </button>
+          <button type="button" id="learn-button" className="btn" aria-pressed={tab === 'learn'} aria-controls="tab-panel" onClick={() => setTab('learn')}>
+            {HEADER.learn}
+          </button>
           {!phone && (
             <>
               {shareButton}
@@ -164,10 +171,17 @@ export function App({ services = browserServices }: { services?: Services }) {
               </button>
             ))}
           </div>
-          <div className={tab !== 'learn' && w.run.result ? 'tab-panel tab-panel-results' : 'tab-panel'} role="tabpanel" id="tab-panel" aria-labelledby={`tab-${tab}`}>
+          <div
+            className={tab !== 'learn' && tab !== 'stats' && w.run.result ? 'tab-panel tab-panel-results' : 'tab-panel'}
+            role={tab === 'learn' ? 'region' : 'tabpanel'}
+            id="tab-panel"
+            aria-labelledby={tab === 'learn' ? 'learn-button' : `tab-${tab}`}
+          >
             {tab === 'learn' ? (
-              <LearnPanel units={units} building={w.run.result && w.run.input ? { input: w.run.input, ...w.run.result } : undefined} />
-            ) : w.run.result ? (
+              <LearnPanel units={units} />
+            ) : tab === 'stats' && w.run.result && w.run.input ? (
+              <StatsPanel b={{ input: w.run.input, ...w.run.result }} units={units} />
+            ) : w.run.result && tab !== 'stats' ? (
               <Results tab={tab} w={w} units={units} />
             ) : (
               <p className="empty">{TAB_PENDING}</p>

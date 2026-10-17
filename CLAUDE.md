@@ -226,8 +226,10 @@ reaches for a default.
   typical-day stacks, Simple (totals) and Detailed (terms + latent), layers
   summing to totals. Drawn by `src/charts/` (phase 07).
 - **Learn** (`education/learn.ts`, `ui/LearnPanel.tsx`): the method, every
-  source, and the scope and limitations (here only, rule 9); with a run, this
-  building's envelope, heating terms, and design vs coincident peaks.
+  source, and the scope and limitations (here only, rule 9). Opened from a
+  header button beside units and theme, not a tab (owner, R1). This
+  building's envelope, heating terms and design vs coincident peaks are the
+  **Stats** tab (`ui/StatsPanel.tsx`).
 - **Default assemblies** for the generated CTS by mass class:
   `CONSTRUCTION_BY_MASS` in `model/defaults.ts` (the tool's choice).
 
