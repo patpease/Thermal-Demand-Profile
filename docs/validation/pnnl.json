@@ -1,0 +1,907 @@
+{
+ "generated": "2026-10-17",
+ "source": "Prototype Building Models — Commercial, Table 1: ANSI/ASHRAE/IES Standard 90.1 Prototype Building Models (U.S. DOE Building Energy Codes Program; models by PNNL, EnergyPlus 22.1.0) (https://www.energycodes.gov/prototype-building-models)",
+ "units": "annual kWh/m2/yr; peaks W/m2; facts in SI as published (m2, W/m2K, W/m2, m3, J, GJ)",
+ "cases": [
+  {
+   "prototype": "OfficeMedium",
+   "label": "Medium office",
+   "city": "Buffalo",
+   "zone": "5A",
+   "conversions": [
+    "Storeys 3 = GFA 4982.2 m² ÷ slab 1660.7 m².",
+    "Floor-to-floor 3.962 m = gross wall 1977.7 m² ÷ (exposed perimeter 166.37 m × 3).",
+    "Form factor 1.0636 = (wall 1977.7 + 2 × footprint 1660.7) m² ÷ GFA; the roof is taken as the footprint.",
+    "WWR per face N 39.6%, E 26.4%, S 39.6%, W 26.4%: each face's published window area over a quarter of the wall, since the tool splits the wall equally (published gross wall N/E/S/W 593.3 / 395.5 / 593.3 / 395.5 m²).",
+    "Leakage 0.6730 L/s·m² at 75 Pa: the published annual infiltration 8.649 × 10⁶ m³ as a mean 0.2743 m³/s, over 0.112 × the above-grade envelope (3638.4 m²). PNNL's is scheduled and wind-driven; the tool's is constant. That is 0.132 cfm/ft², set beside the tool's grades (leaky 1.8, typical 0.4, tight 0.08 cfm/ft², PNNL-18898 basis): the published mean is used, not a grade."
+   ],
+   "pnnl": {
+    "delivered": {
+     "heating": 26.189661964807534,
+     "cooling": 30.59971841923153,
+     "dhw": 2.949054532243853
+    },
+    "fuel": {
+     "heating": 26.189509254185634,
+     "cooling": 25.414861068459185,
+     "dhw": 6.1089099371962945
+    },
+    "coolingSensible": 23.134572012174033
+   },
+   "peaks": {
+    "heatingCoils": 70.33251441635103,
+    "coolingCoils": 57.46604404890219,
+    "zoneHeating": 35.69572818379066,
+    "zoneCooling": 43.8486308229915
+   },
+   "tool": {
+    "published": {
+     "annual": {
+      "heating": 19.237280226159175,
+      "cooling": 42.2300212867543,
+      "dhw": 4.480000000000014
+     },
+     "coolingSensible": 38.01469682493579,
+     "designHeating": 42.48792710614025,
+     "designCooling": 51.349763298414366,
+     "coincidentHeating": 68.86203477615344,
+     "coincidentCooling": 57.099113522927574,
+     "designBasis": {
+      "heating": "-16.3 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
+      "cooling": "month 7, 30.6 °C (Monthly 0.4% derived from EPW, Buffalo Niagara Intl AP, NY, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
+     },
+     "warnings": []
+    },
+    "defaults": {
+     "annual": {
+      "heating": 23.282978025437668,
+      "cooling": 33.907433514233226,
+      "dhw": 4.480000000000014
+     },
+     "coolingSensible": 29.692183067098338,
+     "designHeating": 42.487927111494734,
+     "designCooling": 48.4573236749144,
+     "coincidentHeating": 74.13883397601379,
+     "coincidentCooling": 55.2983664390361,
+     "designBasis": {
+      "heating": "-16.3 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
+      "cooling": "month 7, 30.6 °C (Monthly 0.4% derived from EPW, Buffalo Niagara Intl AP, NY, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
+     },
+     "warnings": []
+    }
+   },
+   "weather": {
+    "label": "EPW, Buffalo Niagara Intl AP, NY, USA",
+    "filled": 0
+   },
+   "facts": {
+    "prototype": "OfficeMedium",
+    "city": "Buffalo",
+    "zone": "5A",
+    "weatherFile": "Buffalo Niagara Intl AP NY USA TMY3 WMO#=725280",
+    "engine": "EnergyPlus, Version 22.1.0-ed759b17ee, YMD=2023.10.16 08:31",
+    "gfa": 4982.19,
+    "groundFloorArea": 1660.7286318000001,
+    "storeys": 3,
+    "exposedPerimeter": 166.3696,
+    "wallGross": {
+     "N": 593.3,
+     "E": 395.53,
+     "S": 593.3,
+     "W": 395.53
+    },
+    "windowArea": {
+     "N": 195.79,
+     "E": 130.53,
+     "S": 195.79,
+     "W": 130.53
+    },
+    "skylightArea": 0,
+    "uWall": 0.7721625778549346,
+    "uRoof": 0.182,
+    "uGround": 0.22065175209320873,
+    "uWindow": 2.061999999999999,
+    "shgc": 0.37899999999999995,
+    "wallReflectance": 0.29999999999999993,
+    "roofReflectance": 0.3,
+    "slabF": 0.9001200000000001,
+    "lighting": 6.6636,
+    "plugProcess": 11.3794,
+    "areaPerPerson": 18.58,
+    "outdoorAirPerArea": 0.00043180000000000014,
+    "infiltrationAnnualM3": 8648843.76,
+    "heatRecoveryJ": 0,
+    "efficiency": {
+     "fuelHeating": 0.8,
+     "electricHeating": 1,
+     "coolingCop": 3.4,
+     "waterHeater": 0.81,
+     "notes": []
+    },
+    "energy": {
+     "heatingElectric": 243.18,
+     "heatingGas": 283.19,
+     "coolingElectric": 134.07,
+     "dhwElectric": 0,
+     "dhwGas": 135.27
+    },
+    "delivered": {
+     "heating": 469734739000,
+     "coolingTotal": 548833000000,
+     "coolingSensible": 414939000000,
+     "dhw": 52893900000
+    },
+    "sizing": {
+     "heatingCoilCapacity": 350409.94999999995,
+     "coolingCoilCapacity": 286306.75,
+     "zoneHeatingDesign": 177842.9,
+     "zoneCoolingDesign": 218462.21000000002,
+     "heatingFactor": 1,
+     "coolingFactor": 1
+    },
+    "designDays": {
+     "heating": {
+      "name": "BUFFALO.NIAGARA.INTL.AP_NY_USA ANN HTG 99.6% CONDNS DB",
+      "dryBulb": -16.3
+     },
+     "cooling": {
+      "name": "BUFFALO.NIAGARA.INTL.AP_NY_USA ANN CLG .4% CONDNS DB=>MWB",
+      "dryBulb": 30.3,
+      "range": 9.3
+     }
+    },
+    "supplyAirC": 12.8
+   }
+  },
+  {
+   "prototype": "OfficeMedium",
+   "label": "Medium office",
+   "city": "Atlanta",
+   "zone": "3A",
+   "conversions": [
+    "Storeys 3 = GFA 4982.2 m² ÷ slab 1660.7 m².",
+    "Floor-to-floor 3.962 m = gross wall 1977.7 m² ÷ (exposed perimeter 166.37 m × 3).",
+    "Form factor 1.0636 = (wall 1977.7 + 2 × footprint 1660.7) m² ÷ GFA; the roof is taken as the footprint.",
+    "WWR per face N 39.6%, E 26.4%, S 39.6%, W 26.4%: each face's published window area over a quarter of the wall, since the tool splits the wall equally (published gross wall N/E/S/W 593.3 / 395.5 / 593.3 / 395.5 m²).",
+    "Leakage 0.5521 L/s·m² at 75 Pa: the published annual infiltration 7.095 × 10⁶ m³ as a mean 0.2250 m³/s, over 0.112 × the above-grade envelope (3638.4 m²). PNNL's is scheduled and wind-driven; the tool's is constant. That is 0.109 cfm/ft², set beside the tool's grades (leaky 1.8, typical 0.4, tight 0.08 cfm/ft², PNNL-18898 basis): the published mean is used, not a grade."
+   ],
+   "pnnl": {
+    "delivered": {
+     "heating": 7.34003487087673,
+     "cooling": 69.76650830257377,
+     "dhw": 2.4652757566897736
+    },
+    "fuel": {
+     "heating": 7.340145598622292,
+     "cooling": 60.3098235916334,
+     "dhw": 5.618914573711562
+    },
+    "coolingSensible": 50.24045650607464
+   },
+   "peaks": {
+    "heatingCoils": 56.22202083822576,
+    "coolingCoils": 60.52727415052417,
+    "zoneHeating": 30.414661022562363,
+    "zoneCooling": 40.27886531826366
+   },
+   "tool": {
+    "published": {
+     "annual": {
+      "heating": 5.090134121696368,
+      "cooling": 75.1998698524966,
+      "dhw": 3.9429999999999645
+     },
+     "coolingSensible": 62.316311376296255,
+     "designHeating": 33.44520769412399,
+     "designCooling": 54.07985646375929,
+     "coincidentHeating": 52.51817637975076,
+     "coincidentCooling": 61.1318948486654,
+     "designBasis": {
+      "heating": "-6.3 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
+      "cooling": "month 7, 35.6 °C (Monthly 0.4% derived from EPW, Atlanta-Hartsfield Jackson Intl AP, GA, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
+     },
+     "warnings": []
+    },
+    "defaults": {
+     "annual": {
+      "heating": 6.437572114053747,
+      "cooling": 64.01849992253072,
+      "dhw": 3.9429999999999645
+     },
+     "coolingSensible": 51.13507672804853,
+     "designHeating": 33.44520769799972,
+     "designCooling": 51.18741684098263,
+     "coincidentHeating": 57.68210006331951,
+     "coincidentCooling": 58.62715294912782,
+     "designBasis": {
+      "heating": "-6.3 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
+      "cooling": "month 7, 35.6 °C (Monthly 0.4% derived from EPW, Atlanta-Hartsfield Jackson Intl AP, GA, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
+     },
+     "warnings": []
+    }
+   },
+   "weather": {
+    "label": "EPW, Atlanta-Hartsfield Jackson Intl AP, GA, USA",
+    "filled": 0
+   },
+   "facts": {
+    "prototype": "OfficeMedium",
+    "city": "Atlanta",
+    "zone": "3A",
+    "weatherFile": "Atlanta-Hartsfield Jackson Intl AP GA USA TMY3 WMO#=722190",
+    "engine": "EnergyPlus, Version 22.1.0-ed759b17ee, YMD=2023.10.16 08:31",
+    "gfa": 4982.19,
+    "groundFloorArea": 1660.7286318000001,
+    "storeys": 3,
+    "exposedPerimeter": 166.3696,
+    "wallGross": {
+     "N": 593.3,
+     "E": 395.53,
+     "S": 593.3,
+     "W": 395.53
+    },
+    "windowArea": {
+     "N": 195.79,
+     "E": 130.53,
+     "S": 195.79,
+     "W": 130.53
+    },
+    "skylightArea": 0,
+    "uWall": 0.8971625778549347,
+    "uRoof": 0.22100000000000003,
+    "uGround": 0.3102023361242783,
+    "uWindow": 2.4090000000000003,
+    "shgc": 0.25,
+    "wallReflectance": 0.29999999999999993,
+    "roofReflectance": 0.55,
+    "slabF": 1.2636300000000003,
+    "lighting": 6.6636,
+    "plugProcess": 11.3794,
+    "areaPerPerson": 18.58,
+    "outdoorAirPerArea": 0.00043180000000000014,
+    "infiltrationAnnualM3": 7095457.52,
+    "heatRecoveryJ": 0,
+    "efficiency": {
+     "fuelHeating": 0.8,
+     "electricHeating": 1,
+     "coolingCop": 3.4000000000000004,
+     "waterHeater": 0.81,
+     "notes": []
+    },
+    "energy": {
+     "heatingElectric": 101.7,
+     "heatingGas": 37.44,
+     "coolingElectric": 318.15,
+     "dhwElectric": 0,
+     "dhwGas": 124.42
+    },
+    "delivered": {
+     "heating": 131650014000,
+     "coolingTotal": 1251324000000,
+     "coolingSensible": 901107000000,
+     "dhw": 44216900000
+    },
+    "sizing": {
+     "heatingCoilCapacity": 280108.79,
+     "coolingCoilCapacity": 301558.38,
+     "zoneHeatingDesign": 151531.61999999997,
+     "zoneCoolingDesign": 200676.96000000002,
+     "heatingFactor": 1,
+     "coolingFactor": 1
+    },
+    "designDays": {
+     "heating": {
+      "name": "ATLANTA-HARTSFIELD.JACKSON.INTL.AP_GA_USA ANN HTG 99.6% CONDNS DB",
+      "dryBulb": -6.3
+     },
+     "cooling": {
+      "name": "ATLANTA-HARTSFIELD.JACKSON.INTL.AP_GA_USA ANN CLG .4% CONDNS DB=>MWB",
+      "dryBulb": 34.4,
+      "range": 9.5
+     }
+    },
+    "supplyAirC": 12.8
+   }
+  },
+  {
+   "prototype": "OfficeMedium",
+   "label": "Medium office",
+   "city": "Tucson",
+   "zone": "2B",
+   "conversions": [
+    "Storeys 3 = GFA 4982.2 m² ÷ slab 1660.7 m².",
+    "Floor-to-floor 3.962 m = gross wall 1977.7 m² ÷ (exposed perimeter 166.37 m × 3).",
+    "Form factor 1.0636 = (wall 1977.7 + 2 × footprint 1660.7) m² ÷ GFA; the roof is taken as the footprint.",
+    "WWR per face N 39.6%, E 26.4%, S 39.6%, W 26.4%: each face's published window area over a quarter of the wall, since the tool splits the wall equally (published gross wall N/E/S/W 593.3 / 395.5 / 593.3 / 395.5 m²).",
+    "Leakage 0.5948 L/s·m² at 75 Pa: the published annual infiltration 7.644 × 10⁶ m³ as a mean 0.2424 m³/s, over 0.112 × the above-grade envelope (3638.4 m²). PNNL's is scheduled and wind-driven; the tool's is constant. That is 0.117 cfm/ft², set beside the tool's grades (leaky 1.8, typical 0.4, tight 0.08 cfm/ft², PNNL-18898 basis): the published mean is used, not a grade."
+   ],
+   "pnnl": {
+    "delivered": {
+     "heating": 0.6940627349290395,
+     "cooling": 85.86256467760386,
+     "dhw": 2.1448399197943075
+    },
+    "fuel": {
+     "heating": 0.6943622070704739,
+     "cooling": 83.4973062939078,
+     "dhw": 5.291498317005173
+    },
+    "coolingSensible": 82.3769823667459
+   },
+   "peaks": {
+    "heatingCoils": 39.96239404759754,
+    "coolingCoils": 61.79700693871571,
+    "zoneHeating": 22.320874956595397,
+    "zoneCooling": 43.858220983141955
+   },
+   "tool": {
+    "published": {
+     "annual": {
+      "heating": 0.5934068824428191,
+      "cooling": 100.9593181578339,
+      "dhw": 3.486999999999994
+     },
+     "coolingSensible": 98.66607353705282,
+     "designHeating": 25.221970210151923,
+     "designCooling": 49.81631393322203,
+     "coincidentHeating": 14.86334595989308,
+     "coincidentCooling": 57.85102497017882,
+     "designBasis": {
+      "heating": "0.5 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
+      "cooling": "month 8, 41 °C (Monthly 0.4% derived from EPW, Tucson-Davis Monthan AFB, AZ, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
+     },
+     "warnings": []
+    },
+    "defaults": {
+     "annual": {
+      "heating": 0.6942371218848324,
+      "cooling": 87.64283518832005,
+      "dhw": 3.486999999999994
+     },
+     "coolingSensible": 85.34964205236471,
+     "designHeating": 25.221970212892362,
+     "designCooling": 46.92397684629655,
+     "coincidentHeating": 17.12384084089021,
+     "coincidentCooling": 55.93441117264226,
+     "designBasis": {
+      "heating": "0.5 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
+      "cooling": "month 8, 41 °C (Monthly 0.4% derived from EPW, Tucson-Davis Monthan AFB, AZ, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
+     },
+     "warnings": []
+    }
+   },
+   "weather": {
+    "label": "EPW, Tucson-Davis Monthan AFB, AZ, USA",
+    "filled": 0
+   },
+   "facts": {
+    "prototype": "OfficeMedium",
+    "city": "Tucson",
+    "zone": "2B",
+    "weatherFile": "Tucson-Davis Monthan AFB AZ USA TMY3 WMO#=722745",
+    "engine": "EnergyPlus, Version 22.1.0-ed759b17ee, YMD=2023.10.16 08:32",
+    "gfa": 4982.19,
+    "groundFloorArea": 1660.7286318000001,
+    "storeys": 3,
+    "exposedPerimeter": 166.3696,
+    "wallGross": {
+     "N": 593.3,
+     "E": 395.53,
+     "S": 593.3,
+     "W": 395.53
+    },
+    "windowArea": {
+     "N": 195.79,
+     "E": 130.53,
+     "S": 195.79,
+     "W": 130.53
+    },
+    "skylightArea": 0,
+    "uWall": 0.9371625778549347,
+    "uRoof": 0.22100000000000003,
+    "uGround": 0.3102023361242783,
+    "uWindow": 2.5859999999999994,
+    "shgc": 0.25,
+    "wallReflectance": 0.29999999999999993,
+    "roofReflectance": 0.55,
+    "slabF": 1.2636300000000003,
+    "lighting": 6.6636,
+    "plugProcess": 11.3794,
+    "areaPerPerson": 18.58,
+    "outdoorAirPerArea": 0.00043180000000000014,
+    "infiltrationAnnualM3": 7643713.41,
+    "heatRecoveryJ": 0,
+    "efficiency": {
+     "fuelHeating": 0.8,
+     "electricHeating": 1,
+     "coolingCop": 3.4,
+     "waterHeater": 0.81,
+     "notes": []
+    },
+    "energy": {
+     "heatingElectric": 7.23,
+     "heatingGas": 6.53,
+     "coolingElectric": 440.47,
+     "dhwElectric": 0,
+     "dhwGas": 117.17
+    },
+    "delivered": {
+     "heating": 12448628702.41,
+     "coolingTotal": 1540021000000,
+     "coolingSensible": 1477504000000,
+     "dhw": 38469600000
+    },
+    "sizing": {
+     "heatingCoilCapacity": 199100.24,
+     "coolingCoilCapacity": 307884.43,
+     "zoneHeatingDesign": 111206.84000000001,
+     "zoneCoolingDesign": 218509.99,
+     "heatingFactor": 1,
+     "coolingFactor": 1
+    },
+    "designDays": {
+     "heating": {
+      "name": "TUCSON-DAVIS-MONTHAN.AFB_AZ_USA ANN HTG 99.6% CONDNS DB",
+      "dryBulb": 0.5
+     },
+     "cooling": {
+      "name": "TUCSON-DAVIS-MONTHAN.AFB_AZ_USA ANN CLG .4% CONDNS DB=>MWB",
+      "dryBulb": 40.8,
+      "range": 13.3
+     }
+    },
+    "supplyAirC": 12.8
+   }
+  },
+  {
+   "prototype": "RetailStandalone",
+   "label": "Stand-alone retail",
+   "city": "Buffalo",
+   "zone": "5A",
+   "conversions": [
+    "Storeys 1 = GFA 2294.0 m² ÷ slab 2294.0 m².",
+    "Floor-to-floor 6.096 m = gross wall 1177.0 m² ÷ (exposed perimeter 193.08 m × 1).",
+    "Form factor 2.5131 = (wall 1177.0 + 2 × footprint 2294.0) m² ÷ GFA; the roof is taken as the footprint, skylights (23.8 m²) included as roof.",
+    "WWR per face N 0.0%, E 0.0%, S 28.5%, W 0.0%: each face's published window area over a quarter of the wall, since the tool splits the wall equally (published gross wall N/E/S/W 330.8 / 257.7 / 330.8 / 257.7 m²).",
+    "Leakage 1.0233 L/s·m² at 75 Pa: the published annual infiltration 12.546 × 10⁶ m³ as a mean 0.3978 m³/s, over 0.112 × the above-grade envelope (3471.0 m²). PNNL's is scheduled and wind-driven; the tool's is constant. That is 0.201 cfm/ft², set beside the tool's grades (leaky 1.8, typical 0.4, tight 0.08 cfm/ft², PNNL-18898 basis): the published mean is used, not a grade."
+   ],
+   "pnnl": {
+    "delivered": {
+     "heating": 65.63947774643987,
+     "cooling": 34.12651706802946,
+     "dhw": 3.193380674428979
+    },
+    "fuel": {
+     "heating": 65.6391508051716,
+     "cooling": 31.491637238245286,
+     "dhw": 9.607617198757527
+    },
+    "coolingSensible": 24.541228747001224
+   },
+   "peaks": {
+    "heatingCoils": 170.48248684606298,
+    "coolingCoils": 97.6453820635661,
+    "zoneHeating": 83.91095863539076,
+    "zoneCooling": 60.14360568267518
+   },
+   "tool": {
+    "published": {
+     "annual": {
+      "heating": 82.38184890687583,
+      "cooling": 46.31057580500113,
+      "dhw": 0
+     },
+     "coolingSensible": 30.75391368854412,
+     "designHeating": 78.93638013360622,
+     "designCooling": 71.12803639757118,
+     "coincidentHeating": 97.02523644156379,
+     "coincidentCooling": 71.42004572540036,
+     "designBasis": {
+      "heating": "-16.3 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
+      "cooling": "month 7, 30.6 °C (Monthly 0.4% derived from EPW, Buffalo Niagara Intl AP, NY, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
+     },
+     "warnings": []
+    },
+    "defaults": {
+     "annual": {
+      "heating": 54.624706314616,
+      "cooling": 41.782142345279425,
+      "dhw": 0
+     },
+     "coolingSensible": 29.632092010057328,
+     "designHeating": 58.92066925576706,
+     "designCooling": 59.657987279750515,
+     "coincidentHeating": 77.70303723195057,
+     "coincidentCooling": 57.954953817749136,
+     "designBasis": {
+      "heating": "-16.3 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
+      "cooling": "month 7, 30.6 °C (Monthly 0.4% derived from EPW, Buffalo Niagara Intl AP, NY, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
+     },
+     "warnings": []
+    }
+   },
+   "weather": {
+    "label": "EPW, Buffalo Niagara Intl AP, NY, USA",
+    "filled": 0
+   },
+   "facts": {
+    "prototype": "RetailStandalone",
+    "city": "Buffalo",
+    "zone": "5A",
+    "weatherFile": "Buffalo Niagara Intl AP NY USA TMY3 WMO#=725280",
+    "engine": "EnergyPlus, Version 22.1.0-ed759b17ee, YMD=2023.10.16 08:28",
+    "gfa": 2293.99,
+    "groundFloorArea": 2293.9928999999997,
+    "storeys": 1,
+    "exposedPerimeter": 193.07999999999998,
+    "wallGross": {
+     "N": 330.83,
+     "E": 257.68,
+     "S": 330.83,
+     "W": 257.68
+    },
+    "windowArea": {
+     "N": 0,
+     "E": 0,
+     "S": 83.95,
+     "W": 0
+    },
+    "skylightArea": 23.839999999999993,
+    "uWall": 0.631,
+    "uRoof": 0.18200000000000002,
+    "uGround": 0.07587101077162499,
+    "uWindow": 2.0570000000000004,
+    "shgc": 0.38,
+    "wallReflectance": 0.29999999999999993,
+    "roofReflectance": 0.23000000000000004,
+    "slabF": 0.9001200000000001,
+    "lighting": 10.1847,
+    "plugProcess": 5.217,
+    "areaPerPerson": 7.23,
+    "outdoorAirPerArea": 0.0010864572905766806,
+    "infiltrationAnnualM3": 12545703.92,
+    "heatRecoveryJ": 0,
+    "efficiency": {
+     "fuelHeating": 0.8,
+     "electricHeating": null,
+     "coolingCop": 3.5533461302006324,
+     "waterHeater": 0.82,
+     "notes": []
+    },
+    "energy": {
+     "heatingElectric": 0,
+     "heatingGas": 677.59,
+     "coolingElectric": 73.19,
+     "dhwElectric": 0,
+     "dhwGas": 96.76
+    },
+    "delivered": {
+     "heating": 542074700000,
+     "coolingTotal": 281829200000,
+     "coolingSensible": 202670400000,
+     "dhw": 26372100000
+    },
+    "sizing": {
+     "heatingCoilCapacity": 391085.12,
+     "coolingCoilCapacity": 223997.53,
+     "zoneHeatingDesign": 192490.90000000002,
+     "zoneCoolingDesign": 137968.83000000002,
+     "heatingFactor": 1.2,
+     "coolingFactor": 1.2
+    },
+    "designDays": {
+     "heating": {
+      "name": "BUFFALO.NIAGARA.INTL.AP_NY_USA ANN HTG 99.6% CONDNS DB",
+      "dryBulb": -16.3
+     },
+     "cooling": {
+      "name": "BUFFALO.NIAGARA.INTL.AP_NY_USA ANN CLG .4% CONDNS DB=>MWB",
+      "dryBulb": 30.3,
+      "range": 9.3
+     }
+    },
+    "supplyAirC": 12.8
+   }
+  },
+  {
+   "prototype": "RetailStandalone",
+   "label": "Stand-alone retail",
+   "city": "Atlanta",
+   "zone": "3A",
+   "conversions": [
+    "Storeys 1 = GFA 2294.0 m² ÷ slab 2294.0 m².",
+    "Floor-to-floor 6.096 m = gross wall 1177.0 m² ÷ (exposed perimeter 193.08 m × 1).",
+    "Form factor 2.5131 = (wall 1177.0 + 2 × footprint 2294.0) m² ÷ GFA; the roof is taken as the footprint, skylights (23.8 m²) included as roof.",
+    "WWR per face N 0.0%, E 0.0%, S 28.5%, W 0.0%: each face's published window area over a quarter of the wall, since the tool splits the wall equally (published gross wall N/E/S/W 330.8 / 257.7 / 330.8 / 257.7 m²).",
+    "Leakage 0.9219 L/s·m² at 75 Pa: the published annual infiltration 11.303 × 10⁶ m³ as a mean 0.3584 m³/s, over 0.112 × the above-grade envelope (3471.0 m²). PNNL's is scheduled and wind-driven; the tool's is constant. That is 0.181 cfm/ft², set beside the tool's grades (leaky 1.8, typical 0.4, tight 0.08 cfm/ft², PNNL-18898 basis): the published mean is used, not a grade."
+   ],
+   "pnnl": {
+    "delivered": {
+     "heating": 19.06242568140615,
+     "cooling": 88.95040228306722,
+     "dhw": 2.6706258043360647
+    },
+    "fuel": {
+     "heating": 19.06237119119477,
+     "cooling": 82.96268047848052,
+     "dhw": 9.068454720571774
+    },
+    "coolingSensible": 60.89307761198224
+   },
+   "peaks": {
+    "heatingCoils": 148.27775622387196,
+    "coolingCoils": 105.11384094961181,
+    "zoneHeating": 69.10999612029696,
+    "zoneCooling": 61.126033679309856
+   },
+   "tool": {
+    "published": {
+     "annual": {
+      "heating": 27.459452088051922,
+      "cooling": 123.7316289018711,
+      "dhw": 0
+     },
+     "coolingSensible": 74.76434222392405,
+     "designHeating": 61.460735354294606,
+     "designCooling": 83.11275576063741,
+     "coincidentHeating": 89.31977358094717,
+     "coincidentCooling": 83.65489118740618,
+     "designBasis": {
+      "heating": "-6.3 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
+      "cooling": "month 7, 35.6 °C (Monthly 0.4% derived from EPW, Atlanta-Hartsfield Jackson Intl AP, GA, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
+     },
+     "warnings": []
+    },
+    "defaults": {
+     "annual": {
+      "heating": 17.015370862172205,
+      "cooling": 103.84482711156065,
+      "dhw": 0
+     },
+     "coolingSensible": 68.33534067614417,
+     "designHeating": 46.97275624732173,
+     "designCooling": 69.03506561744142,
+     "coincidentHeating": 71.13651187479262,
+     "coincidentCooling": 67.42135909795465,
+     "designBasis": {
+      "heating": "-6.3 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
+      "cooling": "month 7, 35.6 °C (Monthly 0.4% derived from EPW, Atlanta-Hartsfield Jackson Intl AP, GA, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
+     },
+     "warnings": []
+    }
+   },
+   "weather": {
+    "label": "EPW, Atlanta-Hartsfield Jackson Intl AP, GA, USA",
+    "filled": 0
+   },
+   "facts": {
+    "prototype": "RetailStandalone",
+    "city": "Atlanta",
+    "zone": "3A",
+    "weatherFile": "Atlanta-Hartsfield Jackson Intl AP GA USA TMY3 WMO#=722190",
+    "engine": "EnergyPlus, Version 22.1.0-ed759b17ee, YMD=2023.10.16 08:28",
+    "gfa": 2293.99,
+    "groundFloorArea": 2293.9928999999997,
+    "storeys": 1,
+    "exposedPerimeter": 193.07999999999998,
+    "wallGross": {
+     "N": 330.83,
+     "E": 257.68,
+     "S": 330.83,
+     "W": 257.68
+    },
+    "windowArea": {
+     "N": 0,
+     "E": 0,
+     "S": 83.95,
+     "W": 0
+    },
+    "skylightArea": 23.839999999999993,
+    "uWall": 0.818,
+    "uRoof": 0.221,
+    "uGround": 0.10606772915313492,
+    "uWindow": 2.404,
+    "shgc": 0.251,
+    "wallReflectance": 0.29999999999999993,
+    "roofReflectance": 0.55,
+    "slabF": 1.2636300000000003,
+    "lighting": 10.1847,
+    "plugProcess": 5.217,
+    "areaPerPerson": 7.23,
+    "outdoorAirPerArea": 0.0010864572905766806,
+    "infiltrationAnnualM3": 11302843.27,
+    "heatRecoveryJ": 0,
+    "efficiency": {
+     "fuelHeating": 0.8,
+     "electricHeating": null,
+     "coolingCop": 3.5169447862378025,
+     "waterHeater": 0.82,
+     "notes": []
+    },
+    "energy": {
+     "heatingElectric": 0,
+     "heatingGas": 196.78,
+     "coolingElectric": 194.81,
+     "dhwElectric": 0,
+     "dhwGas": 91.33
+    },
+    "delivered": {
+     "heating": 157424450000,
+     "coolingTotal": 734584800000,
+     "coolingSensible": 502877200000,
+     "dhw": 22055000000
+    },
+    "sizing": {
+     "heatingCoilCapacity": 340147.69,
+     "coolingCoilCapacity": 241130.09999999998,
+     "zoneHeatingDesign": 158537.63999999998,
+     "zoneCoolingDesign": 140222.51,
+     "heatingFactor": 1.2,
+     "coolingFactor": 1.2
+    },
+    "designDays": {
+     "heating": {
+      "name": "ATLANTA-HARTSFIELD.JACKSON.INTL.AP_GA_USA ANN HTG 99.6% CONDNS DB",
+      "dryBulb": -6.3
+     },
+     "cooling": {
+      "name": "ATLANTA-HARTSFIELD.JACKSON.INTL.AP_GA_USA ANN CLG .4% CONDNS DB=>MWB",
+      "dryBulb": 34.4,
+      "range": 9.5
+     }
+    },
+    "supplyAirC": 12.8
+   }
+  },
+  {
+   "prototype": "RetailStandalone",
+   "label": "Stand-alone retail",
+   "city": "Tucson",
+   "zone": "2B",
+   "conversions": [
+    "Storeys 1 = GFA 2294.0 m² ÷ slab 2294.0 m².",
+    "Floor-to-floor 6.096 m = gross wall 1177.0 m² ÷ (exposed perimeter 193.08 m × 1).",
+    "Form factor 2.5131 = (wall 1177.0 + 2 × footprint 2294.0) m² ÷ GFA; the roof is taken as the footprint, skylights (23.8 m²) included as roof.",
+    "WWR per face N 0.0%, E 0.0%, S 28.5%, W 0.0%: each face's published window area over a quarter of the wall, since the tool splits the wall equally (published gross wall N/E/S/W 330.8 / 257.7 / 330.8 / 257.7 m²).",
+    "Leakage 1.2077 L/s·m² at 75 Pa: the published annual infiltration 14.806 × 10⁶ m³ as a mean 0.4695 m³/s, over 0.112 × the above-grade envelope (3471.0 m²). PNNL's is scheduled and wind-driven; the tool's is constant. That is 0.238 cfm/ft², set beside the tool's grades (leaky 1.8, typical 0.4, tight 0.08 cfm/ft², PNNL-18898 basis): the published mean is used, not a grade."
+   ],
+   "pnnl": {
+    "delivered": {
+     "heating": 1.1166827184512575,
+     "cooling": 114.94218467483392,
+     "dhw": 2.324261802943053
+    },
+    "fuel": {
+     "heating": 1.1169282438991552,
+     "cooling": 120.00470661397412,
+     "dhw": 8.705041337485246
+    },
+    "coolingSensible": 108.6421475246187
+   },
+   "peaks": {
+    "heatingCoils": 148.76367377364332,
+    "coolingCoils": 105.664675957611,
+    "zoneHeating": 56.05979101914133,
+    "zoneCooling": 67.34605643442214
+   },
+   "tool": {
+    "published": {
+     "annual": {
+      "heating": 5.285713562979707,
+      "cooling": 140.62011280609255,
+      "dhw": 0
+     },
+     "coolingSensible": 132.35049101502773,
+     "designHeating": 47.189484210161666,
+     "designCooling": 70.8520636928027,
+     "coincidentHeating": 50.441753528792674,
+     "coincidentCooling": 79.86907286273781,
+     "designBasis": {
+      "heating": "0.5 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
+      "cooling": "month 6, 42 °C (Monthly 0.4% derived from EPW, Tucson-Davis Monthan AFB, AZ, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
+     },
+     "warnings": []
+    },
+    "defaults": {
+     "annual": {
+      "heating": 2.8541516076658464,
+      "cooling": 125.93199064239312,
+      "dhw": 0
+     },
+     "coolingSensible": 119.0615467675287,
+     "designHeating": 36.94540550805553,
+     "designCooling": 61.60217964509339,
+     "coincidentHeating": 36.42104361851231,
+     "coincidentCooling": 67.53715265841419,
+     "designBasis": {
+      "heating": "0.5 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
+      "cooling": "month 7, 40 °C (Monthly 0.4% derived from EPW, Tucson-Davis Monthan AFB, AZ, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
+     },
+     "warnings": []
+    }
+   },
+   "weather": {
+    "label": "EPW, Tucson-Davis Monthan AFB, AZ, USA",
+    "filled": 0
+   },
+   "facts": {
+    "prototype": "RetailStandalone",
+    "city": "Tucson",
+    "zone": "2B",
+    "weatherFile": "Tucson-Davis Monthan AFB AZ USA TMY3 WMO#=722745",
+    "engine": "EnergyPlus, Version 22.1.0-ed759b17ee, YMD=2023.10.16 08:28",
+    "gfa": 2293.99,
+    "groundFloorArea": 2293.9928999999997,
+    "storeys": 1,
+    "exposedPerimeter": 193.07999999999998,
+    "wallGross": {
+     "N": 330.83,
+     "E": 257.68,
+     "S": 330.83,
+     "W": 257.68
+    },
+    "windowArea": {
+     "N": 0,
+     "E": 0,
+     "S": 83.95,
+     "W": 0
+    },
+    "skylightArea": 23.839999999999993,
+    "uWall": 0.9769999999999998,
+    "uRoof": 0.221,
+    "uGround": 0.10606772915313492,
+    "uWindow": 2.574,
+    "shgc": 0.251,
+    "wallReflectance": 0.29999999999999993,
+    "roofReflectance": 0.55,
+    "slabF": 1.2636300000000003,
+    "lighting": 10.1847,
+    "plugProcess": 5.217,
+    "areaPerPerson": 7.23,
+    "outdoorAirPerArea": 0.0010864572905766806,
+    "infiltrationAnnualM3": 14806296.32,
+    "heatRecoveryJ": 0,
+    "efficiency": {
+     "fuelHeating": 0.8000000000000002,
+     "electricHeating": null,
+     "coolingCop": 3.5322470290173777,
+     "waterHeater": 0.82,
+     "notes": []
+    },
+    "energy": {
+     "heatingElectric": 0,
+     "heatingGas": 11.53,
+     "coolingElectric": 280.57,
+     "dhwElectric": 0,
+     "dhwGas": 87.67
+    },
+    "delivered": {
+     "heating": 9221972361.48,
+     "coolingTotal": 949234400000,
+     "coolingSensible": 897206400000,
+     "dhw": 19194600000
+    },
+    "sizing": {
+     "heatingCoilCapacity": 341262.38,
+     "coolingCoilCapacity": 242393.71000000002,
+     "zoneHeatingDesign": 128600.6,
+     "zoneCoolingDesign": 154491.18000000002,
+     "heatingFactor": 1.2,
+     "coolingFactor": 1.2
+    },
+    "designDays": {
+     "heating": {
+      "name": "TUCSON-DAVIS-MONTHAN.AFB_AZ_USA ANN HTG 99.6% CONDNS DB",
+      "dryBulb": 0.5
+     },
+     "cooling": {
+      "name": "TUCSON-DAVIS-MONTHAN.AFB_AZ_USA ANN CLG .4% CONDNS DB=>MWB",
+      "dryBulb": 40.8,
+      "range": 13.3
+     }
+    },
+    "supplyAirC": 12.8
+   }
+  }
+ ]
+}

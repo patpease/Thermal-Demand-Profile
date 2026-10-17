@@ -19,6 +19,28 @@ owner's go-ahead. Engine and tests before UI; live network calls last.
 | 09 | Future weather: morphed EPW path, labelled | **Moved to v2** (owner, 16 Oct 2026) — a dropped EPW, future or not, already runs; v2 adds the scenario and horizon labels |
 | 10 | Validation and launch: EnergyPlus spot checks, custom domain | Mark settled (17 Oct); waits on Cloudflare setup and the EnergyPlus method |
 
+## Phase 10 — PNNL prototype check (17 Oct 2026)
+
+`npm run validate:pnnl` → `docs/validation/pnnl.md` (back-end, never
+`npm test`). 90.1-2019 Medium office and Stand-alone retail in Buffalo 5A,
+Atlanta 3A, Tucson 2B, on PNNL's own TMY3 years, against PNNL's published
+EnergyPlus outputs (delivered coil and water-heater energy). Recorded, not
+tuned to.
+
+- **Cooling reads high in every case**: ×1.08–1.39 with the prototype's
+  gains; ×0.92–1.22 with the tool's type defaults.
+- **Heating**: office ×0.69–0.85 (low); retail ×1.26–1.44 in 5A/3A and
+  ×4.7 in Tucson (1.1 kWh/m² published — a small number).
+- **DHW**: office ×1.5–1.6 (the ComStock default); **retail 0 against PNNL's
+  2–3 kWh/m²** — ComStock's zero for standalone retail (known, CLAUDE.md).
+- **Design days**: 0.38–0.63 of PNNL's summed heating coils, 0.80–0.95 of its
+  cooling coils; close to PNNL's zone sensible design sums.
+- Not matched (listed in the report): schedules, scheduled/wind infiltration,
+  plenums, skylights, absorptance 0.70 vs light/dark, mass class, HVAC system
+  effects (reheat, economizer, fan heat). Hourly shape is not checked.
+- **For the owner**: whether any of these gaps should move the model (e.g.
+  retail DHW default, an absorptance input), or stay recorded.
+
 ## Review — owner comments (post-launch)
 
 Logged as raised; no code changes until the owner says go. Read: bug, UX,
