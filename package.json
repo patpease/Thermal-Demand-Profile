@@ -30,7 +30,8 @@
     "validate:pnnl": "node scripts/validate/pnnl.ts",
     "dhw:extract-pnnl": "node scripts/dhw/extract-pnnl.ts",
     "import:dhw": "node scripts/dhw/import.ts",
-    "experiment:optimal-start": "node scripts/experiments/optimal-start.ts"
+    "experiment:optimal-start": "node scripts/experiments/optimal-start.ts",
+    "experiment:peak-weather": "node scripts/experiments/peak-weather.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",

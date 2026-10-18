@@ -1,0 +1,182 @@
+{
+  "Boston 2024 (ERA5)": {
+    "today": {
+      "noMonday": {
+        "heat": {
+          "value": 1042169.8815272031,
+          "when": "Tue Jan 9 06:00"
+        },
+        "cool": {
+          "value": 1383585.221530889,
+          "when": "Tue Jul 10 11:00"
+        }
+      },
+      "heat": {
+        "design": 849880.0685731,
+        "designDb": -10.7,
+        "designBasis": "99.6% heating dry bulb derived from Open-Meteo ERA5, 2024 (1 year, 8,760 hours)",
+        "coincident": 1481879.9317965826,
+        "when": "Mon Jan 22 06:00",
+        "hourDb": -8.1,
+        "dayMin": -8.3,
+        "dayMean": -1.8791666666666662,
+        "prior24Mean": -7.070833333333333,
+        "atActual": 780826.4460543108,
+        "hoursBelowDesign": 35,
+        "yearMin": -14.3
+      },
+      "cool": {
+        "design": 1323053.2139634367,
+        "designMonth": 6,
+        "designMax": 34.8,
+        "designRange": 11.313333333333334,
+        "designWb": 24.579971777647735,
+        "designPeakHour": 14,
+        "coincident": 1640467.8746670429,
+        "when": "Mon Jul 9 08:00",
+        "hourDb": 30,
+        "dayMax": 31.3,
+        "dayRange": 8.5,
+        "dayWb": 24.16466969065368,
+        "ghiDayKWh": 5.375,
+        "atActual": 1264906.9911305888,
+        "atActualHour": 14,
+        "yearMax": 35.7
+      }
+    },
+    "warm-up 2 h": {
+      "noMonday": {
+        "heat": {
+          "value": 810168.2401746172,
+          "when": "Tue Jan 9 06:00"
+        },
+        "cool": {
+          "value": 1318290.064017952,
+          "when": "Tue Jul 10 11:00"
+        }
+      },
+      "heat": {
+        "design": 849880.0685731,
+        "designDb": -10.7,
+        "designBasis": "99.6% heating dry bulb derived from Open-Meteo ERA5, 2024 (1 year, 8,760 hours)",
+        "coincident": 1187719.8432698888,
+        "when": "Mon Jan 22 06:00",
+        "hourDb": -8.1,
+        "dayMin": -8.3,
+        "dayMean": -1.8791666666666662,
+        "prior24Mean": -7.070833333333333,
+        "atActual": 780826.4460543108,
+        "hoursBelowDesign": 35,
+        "yearMin": -14.3
+      },
+      "cool": {
+        "design": 1323053.2139634367,
+        "designMonth": 6,
+        "designMax": 34.8,
+        "designRange": 11.313333333333334,
+        "designWb": 24.579971777647735,
+        "designPeakHour": 14,
+        "coincident": 1416329.9917745772,
+        "when": "Mon Jul 9 08:00",
+        "hourDb": 30,
+        "dayMax": 31.3,
+        "dayRange": 8.5,
+        "dayWb": 24.16466969065368,
+        "ghiDayKWh": 5.375,
+        "atActual": 1264906.9911305888,
+        "atActualHour": 14,
+        "yearMax": 35.7
+      }
+    }
+  },
+  "Atlanta TMY3": {
+    "today": {
+      "noMonday": {
+        "heat": {
+          "value": 738268.9616009399,
+          "when": "Tue Jan 10 06:00"
+        },
+        "cool": {
+          "value": 1327086.3307394926,
+          "when": "Fri Jul 7 11:00"
+        }
+      },
+      "heat": {
+        "design": 709312.3802296254,
+        "designDb": -6.1,
+        "designBasis": "99.6% heating dry bulb derived from EPW, Atlanta-Hartsfield Jackson Intl AP, GA, USA (1 year, 8,760 hours)",
+        "coincident": 1315232.869657836,
+        "when": "Mon Jan 9 06:00",
+        "hourDb": -3.3,
+        "dayMin": -3.3,
+        "dayMean": -1.0416666666666667,
+        "prior24Mean": -1.5375000000000012,
+        "atActual": 636460.1541581994,
+        "hoursBelowDesign": 29,
+        "yearMin": -12.8
+      },
+      "cool": {
+        "design": 1294741.3137273716,
+        "designMonth": 7,
+        "designMax": 35.6,
+        "designRange": 10.745161290322578,
+        "designWb": 24.27165851065268,
+        "designPeakHour": 14,
+        "coincident": 1501614.016875955,
+        "when": "Mon Aug 7 08:00",
+        "hourDb": 27.8,
+        "dayMax": 32.8,
+        "dayRange": 10.599999999999998,
+        "dayWb": 24.29182292819023,
+        "ghiDayKWh": 5.029,
+        "atActual": 1301378.4713820023,
+        "atActualHour": 14,
+        "yearMax": 36.7
+      }
+    },
+    "warm-up 2 h": {
+      "noMonday": {
+        "heat": {
+          "value": 594067.0954134283,
+          "when": "Tue Jan 10 06:00"
+        },
+        "cool": {
+          "value": 1263449.0766669135,
+          "when": "Thu Aug 17 15:00"
+        }
+      },
+      "heat": {
+        "design": 709312.3802296254,
+        "designDb": -6.1,
+        "designBasis": "99.6% heating dry bulb derived from EPW, Atlanta-Hartsfield Jackson Intl AP, GA, USA (1 year, 8,760 hours)",
+        "coincident": 1030421.7948655213,
+        "when": "Mon Jan 9 06:00",
+        "hourDb": -3.3,
+        "dayMin": -3.3,
+        "dayMean": -1.0416666666666667,
+        "prior24Mean": -1.5375000000000012,
+        "atActual": 636460.1541581994,
+        "hoursBelowDesign": 29,
+        "yearMin": -12.8
+      },
+      "cool": {
+        "design": 1294741.3137273716,
+        "designMonth": 7,
+        "designMax": 35.6,
+        "designRange": 10.745161290322578,
+        "designWb": 24.27165851065268,
+        "designPeakHour": 14,
+        "coincident": 1325590.6014232058,
+        "when": "Mon Jul 31 13:00",
+        "hourDb": 30.6,
+        "dayMax": 31.1,
+        "dayRange": 10.5,
+        "dayWb": 23.8525727186352,
+        "ghiDayKWh": 6.345,
+        "atActual": 1223306.1764410846,
+        "atActualHour": 14,
+        "yearMax": 36.7
+      }
+    }
+  }
+}
