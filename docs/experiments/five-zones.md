@@ -34,6 +34,17 @@ Design days (unchanged by the zoning): heating 2900 kBtu/h (850 kW), cooling 376
 
 The rest of the simultaneous hours are the outdoor-air coil heating while a zone cools (or latent cooling against heating).
 
+### The peak rule: the sum of the zones at the worst hour
+
+The building's coincident peak is every zone plus the outdoor-air coil (and latent, for cooling) added at the ONE worst hour — five zones at 5 kBtu/h each at 06:00 make 25 kBtu/h. For contrast, the last columns add each zone's own peak, whenever it falls (a non-coincident sum, not used).
+
+| Case | Heating peak | Σ zones + coil at that hour | Σ of each zone's own peak | Cooling peak | Σ zones + coil + latent at that hour | Σ of each zone's own peak |
+|---|--:|--:|--:|--:|--:|--:|
+| today (two zones, no warm-up) | 5056 kBtu/h | 5056 | 5143 | 466.5 tons | 466.5 | 533.9 |
+| two zones + warm-up | 4053 kBtu/h | 4053 | 4774 | 402.7 tons | 402.7 | 544.7 |
+| five zones, 15 ft + warm-up | 3903 kBtu/h | 3903 | 4704 | 402.5 tons | 402.5 | 601.3 |
+| five zones, 20 ft + warm-up | 4085 kBtu/h | 4085 | 5000 | 403.5 tons | 403.5 | 581.5 |
+
 ### The peak hours by zone
 
 Heating at the coincident heating hour, kBtu/h; the zone with the most is bold, and the last column names the zone with the most per m² of its own floor:
@@ -176,6 +187,17 @@ Design days (unchanged by the zoning): heating 2420 kBtu/h (709 kW), cooling 368
 | five zones, 20 ft + warm-up | 477 h | 27 h | 0.76 kWh/m² (17.7 MWh) | 9.2 tons (32 kW) | 230 h | 11.0 MWh |
 
 The rest of the simultaneous hours are the outdoor-air coil heating while a zone cools (or latent cooling against heating).
+
+### The peak rule: the sum of the zones at the worst hour
+
+The building's coincident peak is every zone plus the outdoor-air coil (and latent, for cooling) added at the ONE worst hour — five zones at 5 kBtu/h each at 06:00 make 25 kBtu/h. For contrast, the last columns add each zone's own peak, whenever it falls (a non-coincident sum, not used).
+
+| Case | Heating peak | Σ zones + coil at that hour | Σ of each zone's own peak | Cooling peak | Σ zones + coil + latent at that hour | Σ of each zone's own peak |
+|---|--:|--:|--:|--:|--:|--:|
+| today (two zones, no warm-up) | 4488 kBtu/h | 4488 | 4711 | 427.0 tons | 427.0 | 510.4 |
+| two zones + warm-up | 3516 kBtu/h | 3516 | 4319 | 376.9 tons | 376.9 | 524.8 |
+| five zones, 15 ft + warm-up | 3520 kBtu/h | 3520 | 4327 | 376.8 tons | 376.8 | 578.5 |
+| five zones, 20 ft + warm-up | 3772 kBtu/h | 3772 | 4635 | 378.8 tons | 378.8 | 556.2 |
 
 ### The peak hours by zone
 

@@ -1,6 +1,10 @@
 {
   "Boston 2024 (ERA5)": {
     "today (two zones, no warm-up)": {
+      "heatingSumAtPeakW": 1481879.9317965826,
+      "coolingSumAtPeakW": 1640467.8746670429,
+      "heatingSumOfZonePeaksW": 1507274.4875214125,
+      "coolingSumOfZonePeaksW": 1877727.9519862942,
       "perimeterFloorShare": 0.48019438579021956,
       "heatingAnnualKWhM2": 12.292080317444073,
       "coolingAnnualKWhM2": 54.45999073654657,
@@ -138,6 +142,10 @@
       "componentClosureW": 2.3283064365386963e-10
     },
     "two zones + warm-up": {
+      "heatingSumAtPeakW": 1187719.8432698888,
+      "coolingSumAtPeakW": 1416329.9917745772,
+      "heatingSumOfZonePeaksW": 1399014.5868119488,
+      "coolingSumOfZonePeaksW": 1915684.777989023,
       "perimeterFloorShare": 0.48019438579021956,
       "heatingAnnualKWhM2": 13.123644513441306,
       "coolingAnnualKWhM2": 55.05716899338796,
@@ -275,6 +283,10 @@
       "componentClosureW": 3.4924596548080444e-10
     },
     "five zones, 15 ft + warm-up": {
+      "heatingSumAtPeakW": 1143953.8086173837,
+      "coolingSumAtPeakW": 1415626.8033163128,
+      "heatingSumOfZonePeaksW": 1378542.8034161017,
+      "coolingSumOfZonePeaksW": 2114837.341419071,
       "perimeterFloorShare": 0.48019438579021956,
       "heatingAnnualKWhM2": 13.995755037604898,
       "coolingAnnualKWhM2": 56.56521860215955,
@@ -478,6 +490,10 @@
       "componentClosureW": 2.3283064365386963e-10
     },
     "five zones, 20 ft + warm-up": {
+      "heatingSumAtPeakW": 1197298.607375865,
+      "coolingSumAtPeakW": 1419047.6896844706,
+      "heatingSumOfZonePeaksW": 1465352.4345888912,
+      "coolingSumOfZonePeaksW": 2045117.8451015945,
       "perimeterFloorShare": 0.6210593794519726,
       "heatingAnnualKWhM2": 13.871211685543432,
       "coolingAnnualKWhM2": 56.58090196075096,
@@ -683,6 +699,10 @@
   },
   "Atlanta TMY3": {
     "today (two zones, no warm-up)": {
+      "heatingSumAtPeakW": 1315232.869657836,
+      "coolingSumAtPeakW": 1501614.016875955,
+      "heatingSumOfZonePeaksW": 1380592.5505248583,
+      "coolingSumOfZonePeaksW": 1794920.5635609096,
       "perimeterFloorShare": 0.48019438579021956,
       "heatingAnnualKWhM2": 4.330655291391589,
       "coolingAnnualKWhM2": 84.55646766894185,
@@ -820,6 +840,10 @@
       "componentClosureW": 3.4924596548080444e-10
     },
     "two zones + warm-up": {
+      "heatingSumAtPeakW": 1030421.7948655213,
+      "coolingSumAtPeakW": 1325590.6014232058,
+      "heatingSumOfZonePeaksW": 1265854.0316350085,
+      "coolingSumOfZonePeaksW": 1845688.495792923,
       "perimeterFloorShare": 0.48019438579021956,
       "heatingAnnualKWhM2": 4.570371964745788,
       "coolingAnnualKWhM2": 85.41286561246977,
@@ -957,6 +981,10 @@
       "componentClosureW": 3.4924596548080444e-10
     },
     "five zones, 15 ft + warm-up": {
+      "heatingSumAtPeakW": 1031613.422120227,
+      "coolingSumAtPeakW": 1325246.2382264354,
+      "heatingSumOfZonePeaksW": 1268247.7037266893,
+      "coolingSumOfZonePeaksW": 2034485.784140593,
       "perimeterFloorShare": 0.48019438579021956,
       "heatingAnnualKWhM2": 4.79854171033592,
       "coolingAnnualKWhM2": 86.10990671500957,
@@ -1160,6 +1188,10 @@
       "componentClosureW": 4.656612873077393e-10
     },
     "five zones, 20 ft + warm-up": {
+      "heatingSumAtPeakW": 1105517.040268232,
+      "coolingSumAtPeakW": 1332219.7162432992,
+      "heatingSumOfZonePeaksW": 1358526.439640168,
+      "coolingSumOfZonePeaksW": 1956144.6957911262,
       "perimeterFloorShare": 0.6210593794519726,
       "heatingAnnualKWhM2": 4.6667120881676825,
       "coolingAnnualKWhM2": 86.32289926642389,

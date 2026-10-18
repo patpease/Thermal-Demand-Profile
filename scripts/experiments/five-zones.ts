@@ -116,7 +116,18 @@ function analyse(input: BuildingInput, options: RunOptions, w: WeatherYear, desi
   const af: Record<string, number> = options.zones === 'five'
     ? { north: s.perimeterFloor / 4, east: s.perimeterFloor / 4, south: s.perimeterFloor / 4, west: s.perimeterFloor / 4, core: s.coreFloor }
     : { perimeter: s.perimeterFloor, core: s.coreFloor };
+  // The owner's peak rule (R5, 18 Oct): the building's peak is the sum of
+  // every zone (and the coil) at the ONE worst hour, never each zone's own
+  // peak added up. Both are kept here so the report can show the difference.
+  const total = (o: Record<string, number>) => Object.values(o).reduce((a, b) => a + b, 0);
+  const yearMax = (a: ArrayLike<number>) => { let v = 0; for (let i = 0; i < a.length; i++) v = Math.max(v, a[i]!); return v; };
+  const sumOfPeaks = (side: 'heating' | 'cooling') =>
+    zones.reduce((a, z) => a + yearMax(z![side]), 0) + yearMax(p.coil[side]) + (side === 'cooling' ? yearMax(p.coolingLatent) : 0);
   return {
+    heatingSumAtPeakW: total(heatSplit),
+    coolingSumAtPeakW: total(coolSplit),
+    heatingSumOfZonePeaksW: sumOfPeaks('heating'),
+    coolingSumOfZonePeaksW: sumOfPeaks('cooling'),
     perimeterFloorShare: s.perimeterFloor / gfa,
     heatingAnnualKWhM2: m.heating.annual / 1000 / gfa,
     coolingAnnualKWhM2: m.cooling.annual / 1000 / gfa,
@@ -208,6 +219,13 @@ for (const [wName, rows] of Object.entries(results)) {
     );
   }
   L.push('', 'The rest of the simultaneous hours are the outdoor-air coil heating while a zone cools (or latent cooling against heating).', '');
+
+  L.push('### The peak rule: the sum of the zones at the worst hour', '', 'The building\'s coincident peak is every zone plus the outdoor-air coil (and latent, for cooling) added at the ONE worst hour — five zones at 5 kBtu/h each at 06:00 make 25 kBtu/h. For contrast, the last columns add each zone\'s own peak, whenever it falls (a non-coincident sum, not used).', '');
+  L.push('| Case | Heating peak | Σ zones + coil at that hour | Σ of each zone\'s own peak | Cooling peak | Σ zones + coil + latent at that hour | Σ of each zone\'s own peak |', '|---|--:|--:|--:|--:|--:|--:|');
+  for (const [c, r] of Object.entries(rows)) {
+    L.push(`| ${c} | ${kBtuh(r.heatingCoincidentW).toFixed(0)} kBtu/h | ${kBtuh(r.heatingSumAtPeakW).toFixed(0)} | ${kBtuh(r.heatingSumOfZonePeaksW).toFixed(0)} | ${tons(r.coolingCoincidentW).toFixed(1)} tons | ${tons(r.coolingSumAtPeakW).toFixed(1)} | ${tons(r.coolingSumOfZonePeaksW).toFixed(1)} |`);
+  }
+  L.push('');
 
   L.push('### The peak hours by zone', '', 'Heating at the coincident heating hour, kBtu/h; the zone with the most is bold, and the last column names the zone with the most per m² of its own floor:', '');
   const zoneCols = ['perimeter', 'north', 'east', 'south', 'west', 'core', 'coil'];

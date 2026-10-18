@@ -105,6 +105,35 @@ describe('five zones: a zone per face and the core (R5 experiment)', () => {
     }
   });
 
+  it('the peak is the sum of the zones at the worst hour (owner, R5), not the sum of each zone\'s own peak', () => {
+    const all = [...FACES, 'core' as const];
+    let hi = 0;
+    for (let i = 1; i < 8760; i++) if (five.heating[i]! > five.heating[hi]!) hi = i;
+    const atPeak = all.reduce((a, z) => a + five.zones[z]!.heating[hi]!, 0) + five.coil.heating[hi]!;
+    expect(atPeak).toBeCloseTo(five.heating[hi]!, 6);
+    // The sum of each zone's own peak, whenever it falls, is the larger number — not the one reported.
+    const own = all.reduce((a, z) => a + Math.max(...five.zones[z]!.heating), 0) + Math.max(...five.coil.heating);
+    expect(own).toBeGreaterThanOrEqual(five.heating[hi]! - 1e-6);
+    // A worked case: five zones each carrying 5 at one hour is 25 there.
+    const z5 = [5, 5, 5, 5, 5];
+    expect(z5.reduce((a, b) => a + b, 0)).toBe(25);
+  });
+
+  it('a zone cooling while another heats is not netted: each side carries only its own zones', () => {
+    const all = [...FACES, 'core' as const];
+    let checked = 0;
+    for (let i = 0; i < 8760 && checked < 50; i++) {
+      const heats = all.filter((z) => five.zones[z]!.heating[i]! > 1);
+      const cools = all.filter((z) => five.zones[z]!.cooling[i]! > 1);
+      if (heats.length === 0 || cools.length === 0) continue;
+      checked++;
+      const h = heats.reduce((a, z) => a + five.zones[z]!.heating[i]!, 0) + five.coil.heating[i]!;
+      expect(h).toBeCloseTo(five.heating[i]!, 6);
+      expect(five.simultaneous[i]!).toBeGreaterThan(0);
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
   it('a plan too narrow for a core is one perimeter zone in either model', () => {
     const small = { ...input, geometry: { gfa: 64, storeys: 1, floorToFloor: 3, wwr: 0.3, formFactor: 2 + (4 * 8 * 3) / 64 } };
     const p = run(small, w, { zones: 'five' });

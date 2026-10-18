@@ -112,9 +112,11 @@ export const INTERZONE_W_PER_M2K = 1 / (2 * 0.13);
 export const FACE_ZONE: Readonly<Record<Orientation, ZoneId>> = { N: 'perimeter-N', E: 'perimeter-E', S: 'perimeter-S', W: 'perimeter-W' };
 
 export function buildTerms(input: BuildingInput, s: Surfaces, b: BlendedHours, w: WeatherYear, zoning: Zoning = 'two'): TermSet {
-  // Five zones need a core to mitre against; a plan too narrow for one is
-  // one perimeter zone in either model.
-  if (zoning === 'five' && s.coreFloor > 0) return buildFiveZoneTerms(input, s, b, w);
+  // Five zones need a core to mitre against (owner, R5: too small for all
+  // five, fall back to the two-zone model — perimeter and core, or the
+  // perimeter alone when no core fits either). With equal faces, a core means
+  // every face is longer than two depths, so each trapezoid exists.
+  if (zoning === 'five' && s.coreFloor > 0 && s.perimeterLength / 4 > 2 * s.perimeterDepth) return buildFiveZoneTerms(input, s, b, w);
   const n = HOURS_PER_YEAR;
   const { envelope: e } = input;
   const gfa = input.geometry.gfa;
