@@ -28,7 +28,7 @@ import type { WeatherYear } from '@peasestudio/weather';
 import { metrics } from '../../src/engine/metrics.ts';
 import { designDays } from '../../src/engine/rts/designDays.ts';
 import { run } from '../../src/engine/run.ts';
-import type { BuildingInput, TypeParams } from '../../src/model/types.ts';
+import type { BuildingInput } from '../../src/model/types.ts';
 import { boston2024, bostonOffice } from '../../tests/helpers/fixtures.ts';
 import { readZipEntry } from '../validate/zip.ts';
 import { ON, rampFractions, stepFractions, withWarmup } from './warmup.ts';
