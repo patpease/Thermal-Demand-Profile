@@ -9,6 +9,8 @@
  *           from 06:00 (closed during warm-up).
  *   ramp    the setpoint ramps linearly from setback at 04:30 to occupied
  *           at 06:00, outdoor air from 06:00.
+ *   PNNL-23269 §2.4.5's two: 2 h of occupied setpoint (non-optimum), and
+ *           a 2 h ramp through 1/3 and 2/3 of the setback gap (optimum).
  * Built from the engine's own inputs, no engine change: an HVAC fraction of
  * 1e-9 gives occupied setpoints with no outdoor air, and identical copies of
  * the type blended by share give a part-hour start (the hour's mean
@@ -102,6 +104,10 @@ const variants = {
   today: base,
   step: { ...base, mix: withWarmup(t, stepFractions(ON - 1.5, ON)) },
   ramp: { ...base, mix: withWarmup(t, rampFractions(ON - 1.5, ON)) },
+  // PNNL-23269 §2.4.5: 2 h early; optimum start ramps through two intermediate
+  // setpoints (thirds), non-optimum steps to occupied for the 2 h.
+  'step 2 h (PNNL non-optimum)': { ...base, mix: withWarmup(t, stepFractions(ON - 2, ON)) },
+  'ramp 2 h in thirds (PNNL optimum)': { ...base, mix: withWarmup(t, Array.from({ length: 24 }, (_, h) => (h === ON - 2 ? 1 / 3 : h === ON - 1 ? 2 / 3 : 0))) },
 } satisfies Record<string, BuildingInput>;
 
 const atlantaZip = readFileSync(resolve(import.meta.dirname, '../../data/validation/cache/ASHRAE901_epw.zip'));
@@ -125,6 +131,20 @@ for (const [wName, w] of Object.entries(weathers)) {
   L.push('');
   json[wName] = rows;
 }
+L.push(
+  '## Sources (research, 18 Oct 2026)',
+  '',
+  '- ASHRAE 90.1-2016/2022 §6.4.3.3.3 Optimum Start Controls: required for systems with setback and DDC; an algorithm of space vs occupied setpoint, outdoor temperature and time to occupancy. No duration or ramp is set. (90.1-2019 not read; its neighbours match.)',
+  '- ASHRAE 90.1-2022 §6.4.3.4.2 Shutoff Damper Controls: outdoor air dampers shut during preoccupancy warm-up, cool-down and setback (except when outdoor air reduces energy cost).',
+  '- ASHRAE Guideline 36-2021 (Addendum e, 2024) §5.3.7: warm-up time computed per zone, under 3 h; occupied setpoint as a step at the computed start; minimum outdoor air off outside occupied mode.',
+  '- PNNL-23269 (2014) §2.4.5: prototypes start 2 h before occupancy — non-optimum steps to the occupied setpoint for 2 h, optimum ramps through two intermediate setpoints (thirds). <https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-23269.pdf>',
+  '- PNNL 90.1-2019 Medium Office IDF (Buffalo): 05–06 and 06–07 intermediate setpoints, fans from 06:00, outdoor air from 07:00; the winter design day carries the same ramp.',
+  '- EnergyPlus AvailabilityManager:OptimumStart: maximum start 6 h by default; steps to the occupied setpoint during the early start.',
+  '- ASHRAE Fundamentals 2013 Ch. 18 (heating safety factors and load allowances): historically 10–20% for warm-up; a combined warm-up/safety allowance of 20–25% is fairly common.',
+  '',
+  'No source gives 1.5 h; PNNL\'s 2 h is the cited fixed duration.',
+  '',
+);
 writeFileSync(resolve(import.meta.dirname, '../../docs/experiments/optimal-start.md'), L.join('\n') + '\n');
 writeFileSync(resolve(import.meta.dirname, '../../docs/experiments/optimal-start.json'), JSON.stringify(json, null, 2) + '\n');
 console.log(L.join('\n'));
