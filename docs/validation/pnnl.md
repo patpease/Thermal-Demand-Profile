@@ -1,6 +1,6 @@
 # PNNL prototype check
 
-Generated 2026-10-17 by `npm run validate:pnnl`. A back-end check: not part of the app, the Worker or `npm test`. **The gap is recorded, not tuned to** (PLAN §5 validation; owner, 17 Oct 2026: published PNNL results, option (b), no EnergyPlus run here).
+Generated 2026-10-18 by `npm run validate:pnnl`. A back-end check: not part of the app, the Worker or `npm test`. **The gap is recorded, not tuned to** (PLAN §5 validation; owner, 17 Oct 2026: published PNNL results, option (b), no EnergyPlus run here).
 
 Edition: ANSI/ASHRAE/IES Standard 90.1-2019 prototypes (PNNL, EnergyPlus, Version 22.1.0-ed759b17ee). Retrieved 2026-10-17.
 
@@ -23,35 +23,35 @@ PNNL **delivered** = heat moved by every heating coil, total (sensible + latent)
 
 | Case | End use | PNNL delivered | PNNL fuel × eff | Tool | Ratio | Gap | Ratio to fuel × eff | Tool (type defaults) | Ratio |
 |---|---|--:|--:|--:|--:|--:|--:|--:|--:|
-| Medium office, Buffalo (5A) | Heating | 26.2 | 26.2 | 19.2 | 0.73 | -7.0 | 0.73 | 23.3 | 0.89 |
-| Medium office, Buffalo (5A) | Cooling | 30.6 | 25.4 | 42.2 | 1.38 | +11.6 | 1.66 | 33.9 | 1.11 |
+| Medium office, Buffalo (5A) | Heating | 26.2 | 26.2 | 20.1 | 0.77 | -6.1 | 0.77 | 24.2 | 0.92 |
+| Medium office, Buffalo (5A) | Cooling | 30.6 | 25.4 | 42.7 | 1.40 | +12.1 | 1.68 | 34.2 | 1.12 |
 | Medium office, Buffalo (5A) | DHW | 2.9 | 6.1 | 2.7 | 0.91 | -0.3 | 0.44 | 2.7 | 0.91 |
-| Medium office, Atlanta (3A) | Heating | 7.3 | 7.3 | 5.1 | 0.69 | -2.2 | 0.69 | 6.4 | 0.88 |
-| Medium office, Atlanta (3A) | Cooling | 69.8 | 60.3 | 75.2 | 1.08 | +5.4 | 1.25 | 64.0 | 0.92 |
+| Medium office, Atlanta (3A) | Heating | 7.3 | 7.3 | 5.4 | 0.74 | -1.9 | 0.74 | 6.9 | 0.94 |
+| Medium office, Atlanta (3A) | Cooling | 69.8 | 60.3 | 76.0 | 1.09 | +6.2 | 1.26 | 64.6 | 0.93 |
 | Medium office, Atlanta (3A) | DHW | 2.5 | 5.6 | 2.3 | 0.91 | -0.2 | 0.40 | 2.3 | 0.91 |
-| Medium office, Tucson (2B) | Heating | 0.7 | 0.7 | 0.6 | 0.85 | -0.1 | 0.85 | 0.7 | 1.00 |
-| Medium office, Tucson (2B) | Cooling | 85.9 | 83.5 | 101.0 | 1.18 | +15.1 | 1.21 | 87.6 | 1.02 |
+| Medium office, Tucson (2B) | Heating | 0.7 | 0.7 | 0.6 | 0.89 | -0.1 | 0.89 | 0.7 | 1.07 |
+| Medium office, Tucson (2B) | Cooling | 85.9 | 83.5 | 101.9 | 1.19 | +16.0 | 1.22 | 88.5 | 1.03 |
 | Medium office, Tucson (2B) | DHW | 2.1 | 5.3 | 2.0 | 0.91 | -0.2 | 0.37 | 2.0 | 0.91 |
-| Stand-alone retail, Buffalo (5A) | Heating | 65.6 | 65.6 | 82.4 | 1.26 | +16.7 | 1.26 | 54.6 | 0.83 |
-| Stand-alone retail, Buffalo (5A) | Cooling | 34.1 | 31.5 | 46.3 | 1.36 | +12.2 | 1.47 | 41.8 | 1.22 |
+| Stand-alone retail, Buffalo (5A) | Heating | 65.6 | 65.6 | 84.0 | 1.28 | +18.4 | 1.28 | 56.4 | 0.86 |
+| Stand-alone retail, Buffalo (5A) | Cooling | 34.1 | 31.5 | 46.5 | 1.36 | +12.4 | 1.48 | 42.1 | 1.23 |
 | Stand-alone retail, Buffalo (5A) | DHW | 3.2 | 9.6 | 3.2 | 1.00 | -0.0 | 0.33 | 3.2 | 1.00 |
-| Stand-alone retail, Atlanta (3A) | Heating | 19.1 | 19.1 | 27.5 | 1.44 | +8.4 | 1.44 | 17.0 | 0.89 |
-| Stand-alone retail, Atlanta (3A) | Cooling | 89.0 | 83.0 | 123.7 | 1.39 | +34.8 | 1.49 | 103.8 | 1.17 |
+| Stand-alone retail, Atlanta (3A) | Heating | 19.1 | 19.1 | 28.6 | 1.50 | +9.6 | 1.50 | 18.2 | 0.95 |
+| Stand-alone retail, Atlanta (3A) | Cooling | 89.0 | 83.0 | 124.4 | 1.40 | +35.4 | 1.50 | 104.6 | 1.18 |
 | Stand-alone retail, Atlanta (3A) | DHW | 2.7 | 9.1 | 2.7 | 1.00 | +0.0 | 0.29 | 2.7 | 1.00 |
-| Stand-alone retail, Tucson (2B) | Heating | 1.1 | 1.1 | 5.3 | 4.73 | +4.2 | 4.73 | 2.9 | 2.56 |
-| Stand-alone retail, Tucson (2B) | Cooling | 114.9 | 120.0 | 140.6 | 1.22 | +25.7 | 1.17 | 125.9 | 1.10 |
+| Stand-alone retail, Tucson (2B) | Heating | 1.1 | 1.1 | 6.2 | 5.59 | +5.1 | 5.58 | 3.7 | 3.34 |
+| Stand-alone retail, Tucson (2B) | Cooling | 114.9 | 120.0 | 141.5 | 1.23 | +26.6 | 1.18 | 127.0 | 1.10 |
 | Stand-alone retail, Tucson (2B) | DHW | 2.3 | 8.7 | 2.3 | 1.00 | -0.0 | 0.27 | 2.3 | 1.00 |
 
 Cooling's sensible part, kWh/m²·yr (PNNL: coil sensible; tool: 8760 sensible):
 
 | Case | PNNL | Tool | Ratio |
 |---|--:|--:|--:|
-| Medium office, Buffalo | 23.1 | 38.0 | 1.64 |
-| Medium office, Atlanta | 50.2 | 62.3 | 1.24 |
-| Medium office, Tucson | 82.4 | 98.7 | 1.20 |
-| Stand-alone retail, Buffalo | 24.5 | 30.8 | 1.25 |
-| Stand-alone retail, Atlanta | 60.9 | 74.8 | 1.23 |
-| Stand-alone retail, Tucson | 108.6 | 132.4 | 1.22 |
+| Medium office, Buffalo | 23.1 | 38.5 | 1.66 |
+| Medium office, Atlanta | 50.2 | 63.0 | 1.25 |
+| Medium office, Tucson | 82.4 | 99.6 | 1.21 |
+| Stand-alone retail, Buffalo | 24.5 | 30.8 | 1.26 |
+| Stand-alone retail, Atlanta | 60.9 | 75.0 | 1.23 |
+| Stand-alone retail, Tucson | 108.6 | 133.1 | 1.23 |
 
 ## Peak loads, W/m²
 
@@ -59,18 +59,18 @@ PNNL: the sum of autosized heating / cooling coil capacities (Equipment Summary,
 
 | Case | Side | PNNL coils | PNNL coils ÷ sizing factor | PNNL zones (sensible) | Tool design day | Ratio to coils ÷ factor | Tool coincident (8760) |
 |---|---|--:|--:|--:|--:|--:|--:|
-| Medium office, Buffalo | Heating | 70.3 | 70.3 | 35.7 | 42.5 | 0.60 | 68.9 |
-| Medium office, Buffalo | Cooling | 57.5 | 57.5 | 43.8 | 51.3 | 0.89 | 57.1 |
-| Medium office, Atlanta | Heating | 56.2 | 56.2 | 30.4 | 33.4 | 0.59 | 52.5 |
-| Medium office, Atlanta | Cooling | 60.5 | 60.5 | 40.3 | 54.1 | 0.89 | 61.1 |
-| Medium office, Tucson | Heating | 40.0 | 40.0 | 22.3 | 25.2 | 0.63 | 14.9 |
-| Medium office, Tucson | Cooling | 61.8 | 61.8 | 43.9 | 49.8 | 0.81 | 57.9 |
-| Stand-alone retail, Buffalo | Heating | 170.5 | 142.1 | 83.9 | 78.9 | 0.56 | 97.0 |
-| Stand-alone retail, Buffalo | Cooling | 97.6 | 81.4 | 60.1 | 71.1 | 0.87 | 71.4 |
-| Stand-alone retail, Atlanta | Heating | 148.3 | 123.6 | 69.1 | 61.5 | 0.50 | 89.3 |
-| Stand-alone retail, Atlanta | Cooling | 105.1 | 87.6 | 61.1 | 83.1 | 0.95 | 83.7 |
-| Stand-alone retail, Tucson | Heating | 148.8 | 124.0 | 56.1 | 47.2 | 0.38 | 50.4 |
-| Stand-alone retail, Tucson | Cooling | 105.7 | 88.1 | 67.3 | 70.9 | 0.80 | 79.9 |
+| Medium office, Buffalo | Heating | 70.3 | 70.3 | 35.7 | 42.5 | 0.60 | 56.8 |
+| Medium office, Buffalo | Cooling | 57.5 | 57.5 | 43.8 | 51.3 | 0.89 | 49.5 |
+| Medium office, Atlanta | Heating | 56.2 | 56.2 | 30.4 | 33.4 | 0.59 | 41.5 |
+| Medium office, Atlanta | Cooling | 60.5 | 60.5 | 40.3 | 54.1 | 0.89 | 52.7 |
+| Medium office, Tucson | Heating | 40.0 | 40.0 | 22.3 | 25.2 | 0.63 | 13.8 |
+| Medium office, Tucson | Cooling | 61.8 | 61.8 | 43.9 | 49.8 | 0.81 | 51.5 |
+| Stand-alone retail, Buffalo | Heating | 170.5 | 142.1 | 83.9 | 78.9 | 0.56 | 84.6 |
+| Stand-alone retail, Buffalo | Cooling | 97.6 | 81.4 | 60.1 | 71.1 | 0.87 | 70.4 |
+| Stand-alone retail, Atlanta | Heating | 148.3 | 123.6 | 69.1 | 61.5 | 0.50 | 77.8 |
+| Stand-alone retail, Atlanta | Cooling | 105.1 | 87.6 | 61.1 | 83.1 | 0.95 | 83.0 |
+| Stand-alone retail, Tucson | Heating | 148.8 | 124.0 | 56.1 | 47.2 | 0.38 | 41.4 |
+| Stand-alone retail, Tucson | Cooling | 105.7 | 88.1 | 67.3 | 70.9 | 0.80 | 78.7 |
 
 ## Efficiencies used for fuel × eff (from PNNL's own Equipment Summary)
 

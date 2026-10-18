@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-17",
+ "generated": "2026-10-18",
  "source": "Prototype Building Models — Commercial, Table 1: ANSI/ASHRAE/IES Standard 90.1 Prototype Building Models (U.S. DOE Building Energy Codes Program; models by PNNL, EnergyPlus 22.1.0) (https://www.energycodes.gov/prototype-building-models)",
  "units": "annual kWh/m2/yr; peaks W/m2; facts in SI as published (m2, W/m2K, W/m2, m3, J, GJ)",
  "cases": [
@@ -37,15 +37,15 @@
    "tool": {
     "published": {
      "annual": {
-      "heating": 19.237280226159175,
-      "cooling": 42.2300212867543,
+      "heating": 20.09576306156614,
+      "cooling": 42.70600554860971,
       "dhw": 2.6959999999999775
      },
-     "coolingSensible": 38.01469682493579,
+     "coolingSensible": 38.46202293616912,
      "designHeating": 42.48792710614025,
      "designCooling": 51.349763298414366,
-     "coincidentHeating": 68.86203477615344,
-     "coincidentCooling": 57.099113522927574,
+     "coincidentHeating": 56.79006251763536,
+     "coincidentCooling": 49.53833722347738,
      "designBasis": {
       "heating": "-16.3 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
       "cooling": "month 7, 30.6 °C (Monthly 0.4% derived from EPW, Buffalo Niagara Intl AP, NY, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
@@ -54,15 +54,15 @@
     },
     "defaults": {
      "annual": {
-      "heating": 23.282978025437668,
-      "cooling": 33.907433514233226,
+      "heating": 24.199196587533958,
+      "cooling": 34.24935476064176,
       "dhw": 2.6959999999999775
      },
-     "coolingSensible": 29.692183067098338,
+     "coolingSensible": 30.005446162884727,
      "designHeating": 42.487927111494734,
      "designCooling": 48.4573236749144,
-     "coincidentHeating": 74.13883397601379,
-     "coincidentCooling": 55.2983664390361,
+     "coincidentHeating": 60.865941389550535,
+     "coincidentCooling": 46.51373805646161,
      "designBasis": {
       "heating": "-16.3 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
       "cooling": "month 7, 30.6 °C (Monthly 0.4% derived from EPW, Buffalo Niagara Intl AP, NY, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
@@ -187,15 +187,15 @@
    "tool": {
     "published": {
      "annual": {
-      "heating": 5.090134121696368,
-      "cooling": 75.1998698524966,
+      "heating": 5.440470983779359,
+      "cooling": 75.98112034443045,
       "dhw": 2.252999999999989
      },
-     "coolingSensible": 62.316311376296255,
+     "coolingSensible": 63.01363367832632,
      "designHeating": 33.44520769412399,
      "designCooling": 54.07985646375929,
-     "coincidentHeating": 52.51817637975076,
-     "coincidentCooling": 61.1318948486654,
+     "coincidentHeating": 41.457706321194415,
+     "coincidentCooling": 52.720603364924955,
      "designBasis": {
       "heating": "-6.3 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
       "cooling": "month 7, 35.6 °C (Monthly 0.4% derived from EPW, Atlanta-Hartsfield Jackson Intl AP, GA, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
@@ -204,15 +204,15 @@
     },
     "defaults": {
      "annual": {
-      "heating": 6.437572114053747,
-      "cooling": 64.01849992253072,
+      "heating": 6.87207927512604,
+      "cooling": 64.62041765460668,
       "dhw": 2.252999999999989
      },
-     "coolingSensible": 51.13507672804853,
+     "coolingSensible": 51.653066270220805,
      "designHeating": 33.44520769799972,
      "designCooling": 51.18741684098263,
-     "coincidentHeating": 57.68210006331951,
-     "coincidentCooling": 58.62715294912782,
+     "coincidentHeating": 45.33952603775293,
+     "coincidentCooling": 49.73531674331165,
      "designBasis": {
       "heating": "-6.3 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
       "cooling": "month 7, 35.6 °C (Monthly 0.4% derived from EPW, Atlanta-Hartsfield Jackson Intl AP, GA, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
@@ -337,15 +337,15 @@
    "tool": {
     "published": {
      "annual": {
-      "heating": 0.5934068824428191,
-      "cooling": 100.9593181578339,
+      "heating": 0.6162822088515302,
+      "cooling": 101.9036108536155,
       "dhw": 1.9599999999999942
      },
-     "coolingSensible": 98.66607353705282,
+     "coolingSensible": 99.58603284718342,
      "designHeating": 25.221970210151923,
      "designCooling": 49.81631393322203,
-     "coincidentHeating": 14.86334595989308,
-     "coincidentCooling": 57.85102497017882,
+     "coincidentHeating": 13.79127075793992,
+     "coincidentCooling": 51.462411195932965,
      "designBasis": {
       "heating": "0.5 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
       "cooling": "month 8, 41 °C (Monthly 0.4% derived from EPW, Tucson-Davis Monthan AFB, AZ, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
@@ -354,15 +354,15 @@
     },
     "defaults": {
      "annual": {
-      "heating": 0.6942371218848324,
-      "cooling": 87.64283518832005,
+      "heating": 0.7438919093252102,
+      "cooling": 88.45762537394249,
       "dhw": 1.9599999999999942
      },
-     "coolingSensible": 85.34964205236471,
+     "coolingSensible": 86.14009885233583,
      "designHeating": 25.221970212892362,
      "designCooling": 46.92397684629655,
-     "coincidentHeating": 17.12384084089021,
-     "coincidentCooling": 55.93441117264226,
+     "coincidentHeating": 15.471531509812557,
+     "coincidentCooling": 50.10015997038947,
      "designBasis": {
       "heating": "0.5 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
       "cooling": "month 8, 41 °C (Monthly 0.4% derived from EPW, Tucson-Davis Monthan AFB, AZ, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
@@ -487,15 +487,15 @@
    "tool": {
     "published": {
      "annual": {
-      "heating": 82.38184890687583,
-      "cooling": 46.31057580500113,
+      "heating": 84.01487175224732,
+      "cooling": 46.51642876249244,
       "dhw": 3.1929999999999836
      },
-     "coolingSensible": 30.75391368854412,
+     "coolingSensible": 30.812322823521153,
      "designHeating": 78.93638013360622,
      "designCooling": 71.12803639757118,
-     "coincidentHeating": 97.02523644156379,
-     "coincidentCooling": 71.42004572540036,
+     "coincidentHeating": 84.64085398653135,
+     "coincidentCooling": 70.44920090762224,
      "designBasis": {
       "heating": "-16.3 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
       "cooling": "month 7, 30.6 °C (Monthly 0.4% derived from EPW, Buffalo Niagara Intl AP, NY, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
@@ -504,15 +504,15 @@
     },
     "defaults": {
      "annual": {
-      "heating": 54.624706314616,
-      "cooling": 41.782142345279425,
+      "heating": 56.35189831469316,
+      "cooling": 42.0540526019047,
       "dhw": 3.1929999999999836
      },
-     "coolingSensible": 29.632092010057328,
+     "coolingSensible": 29.75655844416813,
      "designHeating": 58.92066925576706,
      "designCooling": 59.657987279750515,
-     "coincidentHeating": 77.70303723195057,
-     "coincidentCooling": 57.954953817749136,
+     "coincidentHeating": 65.27881772233562,
+     "coincidentCooling": 57.15924579816026,
      "designBasis": {
       "heating": "-16.3 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
       "cooling": "month 7, 30.6 °C (Monthly 0.4% derived from EPW, Buffalo Niagara Intl AP, NY, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
@@ -637,15 +637,15 @@
    "tool": {
     "published": {
      "annual": {
-      "heating": 27.459452088051922,
-      "cooling": 123.7316289018711,
+      "heating": 28.617029315981146,
+      "cooling": 124.3918114591287,
       "dhw": 2.6710000000000185
      },
-     "coolingSensible": 74.76434222392405,
+     "coolingSensible": 75.02196516314963,
      "designHeating": 61.460735354294606,
      "designCooling": 83.11275576063741,
-     "coincidentHeating": 89.31977358094717,
-     "coincidentCooling": 83.65489118740618,
+     "coincidentHeating": 77.78237037486743,
+     "coincidentCooling": 82.9722479489064,
      "designBasis": {
       "heating": "-6.3 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
       "cooling": "month 7, 35.6 °C (Monthly 0.4% derived from EPW, Atlanta-Hartsfield Jackson Intl AP, GA, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
@@ -654,15 +654,15 @@
     },
     "defaults": {
      "annual": {
-      "heating": 17.015370862172205,
-      "cooling": 103.84482711156065,
+      "heating": 18.19596722833635,
+      "cooling": 104.55682992650742,
       "dhw": 2.6710000000000185
      },
-     "coolingSensible": 68.33534067614417,
+     "coolingSensible": 68.64478387305952,
      "designHeating": 46.97275624732173,
      "designCooling": 69.03506561744142,
-     "coincidentHeating": 71.13651187479262,
-     "coincidentCooling": 67.42135909795465,
+     "coincidentHeating": 59.63393887820045,
+     "coincidentCooling": 66.85185555042312,
      "designBasis": {
       "heating": "-6.3 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
       "cooling": "month 7, 35.6 °C (Monthly 0.4% derived from EPW, Atlanta-Hartsfield Jackson Intl AP, GA, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
@@ -787,15 +787,15 @@
    "tool": {
     "published": {
      "annual": {
-      "heating": 5.285713562979707,
-      "cooling": 140.62011280609255,
+      "heating": 6.238013380116107,
+      "cooling": 141.5135809949142,
       "dhw": 2.3240000000000194
      },
-     "coolingSensible": 132.35049101502773,
+     "coolingSensible": 133.09187567828658,
      "designHeating": 47.189484210161666,
      "designCooling": 70.8520636928027,
-     "coincidentHeating": 50.441753528792674,
-     "coincidentCooling": 79.86907286273781,
+     "coincidentHeating": 41.43158288340558,
+     "coincidentCooling": 78.74757511627509,
      "designBasis": {
       "heating": "0.5 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
       "cooling": "month 6, 42 °C (Monthly 0.4% derived from EPW, Tucson-Davis Monthan AFB, AZ, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"
@@ -804,15 +804,15 @@
     },
     "defaults": {
      "annual": {
-      "heating": 2.8541516076658464,
-      "cooling": 125.93199064239312,
+      "heating": 3.734534380087615,
+      "cooling": 126.9534785250323,
       "dhw": 2.3240000000000194
      },
-     "coolingSensible": 119.0615467675287,
+     "coolingSensible": 119.9309511246058,
      "designHeating": 36.94540550805553,
      "designCooling": 61.60217964509339,
-     "coincidentHeating": 36.42104361851231,
-     "coincidentCooling": 67.53715265841419,
+     "coincidentHeating": 28.645861304719922,
+     "coincidentCooling": 66.43225715046415,
      "designBasis": {
       "heating": "0.5 °C, ASHRAE 99.6% heating dry bulb from the EPW header (Climate Design Data 2009 ASHRAE Handbook)",
       "cooling": "month 7, 40 °C (Monthly 0.4% derived from EPW, Tucson-Davis Monthan AFB, AZ, USA (1 year, 8,760 hours); τ Fitted to the clearest days of the weather year (derived))"

@@ -37,6 +37,7 @@ export function checkMix(mix: readonly TypeParams[]): void {
       if (p.length !== 24 || p.some((v) => !(v >= 0 && v <= 1))) throw new MixError(`${t.label}: every daily profile is 24 fractions from 0 to 1.`);
     }
     if (!(t.occupancy.areaPerPerson > 0)) throw new MixError(`${t.label}: floor area per person must be above zero.`);
+    if (!(t.control.warmupHours >= 0 && t.control.warmupHours <= 12)) throw new MixError(`${t.label}: the morning warm-up is 0 to 12 hours.`);
     if (t.control.heatOccupied > t.control.coolOccupied || t.control.heatSetback > t.control.coolSetback) {
       throw new MixError(`${t.label}: the heating setpoint is above the cooling setpoint.`);
     }
@@ -44,9 +45,48 @@ export function checkMix(mix: readonly TypeParams[]): void {
 }
 
 /**
+ * The type's HVAC fraction for every hour of the year: its daily profile, or
+ * 0 all day at a 'setback' weekend.
+ */
+export function hvacHours(t: TypeParams, firstWeekday: number): Float64Array {
+  const n = HOURS_PER_YEAR;
+  const out = new Float64Array(n);
+  for (let i = 0; i < n; i++) out[i] = t.weekend === 'setback' && weekdayOfHour(i, firstWeekday) >= 5 ? 0 : t.control.hvac[i % 24]!;
+  return out;
+}
+
+/**
+ * Morning warm-up, 0–1 per hour of the year: the `warmupHours` before each
+ * HVAC start (an hour on after an hour off) that are themselves off. The hour
+ * just before the start counts first; a part hour takes its share. A start
+ * before the warm-up's length wraps into the previous day (and hour 0 into
+ * the year's last hours: the year is periodic, as simulate.ts's 14-day
+ * settling run before 1 January already takes it). A day with no HVAC has
+ * no start and so no warm-up.
+ */
+export function warmupHours(t: TypeParams, hvac: Float64Array): Float64Array {
+  const n = hvac.length;
+  const out = new Float64Array(n);
+  const w = t.control.warmupHours;
+  if (!(w > 0)) return out;
+  const span = Math.ceil(w);
+  for (let i = 0; i < n; i++) {
+    if (!(hvac[i]! > 0) || hvac[(i - 1 + n) % n]! > 0) continue;
+    for (let k = 1; k <= span; k++) {
+      const j = (i - k + n) % n;
+      if (hvac[j]! > 0) break;
+      out[j] = Math.max(out[j]!, Math.min(1, w - (k - 1)));
+    }
+  }
+  return out;
+}
+
+/**
  * At a 'setback' weekend a type runs all day at its own 03:00 value, with
  * HVAC in setback (Thermal Network Studio's stated simplification; PNNL
- * publishes weekend profiles, not imported yet — BACKLOG).
+ * publishes weekend profiles, not imported yet — BACKLOG). Before each HVAC
+ * start the warm-up hours take the occupied setpoints, with no outdoor air
+ * and not counted as occupied (`warmupHours`).
  */
 export function blend(mix: readonly TypeParams[], firstWeekday: number): BlendedHours {
   checkMix(mix);
@@ -64,12 +104,15 @@ export function blend(mix: readonly TypeParams[], firstWeekday: number): Blended
   for (const t of mix) {
     const s = t.share;
     const perPersonArea = 1 / t.occupancy.areaPerPerson;
+    const hvacAt = hvacHours(t, firstWeekday);
+    const warm = warmupHours(t, hvacAt);
+    const c = t.control;
     for (let i = 0; i < n; i++) {
       const h = i % 24;
       const weekend = t.weekend === 'setback' && weekdayOfHour(i, firstWeekday) >= 5;
       const at = weekend ? 3 : h;
       const occ = t.occupancy.schedule[at]!;
-      const hvac = weekend ? 0 : t.control.hvac[h]!;
+      const hvac = hvacAt[i]!;
       const people = occ * perPersonArea;
       out.people[i]! += s * people * t.occupancy.sensiblePerPerson;
       out.peopleLatent[i]! += s * people * t.occupancy.latentPerPerson;
@@ -77,9 +120,11 @@ export function blend(mix: readonly TypeParams[], firstWeekday: number): Blended
       out.equipment[i]! += s * t.equipment.density * t.equipment.schedule[at]!;
       // Design occupancy, not the hour's: outdoor air is set for the people the
       // space is designed for and runs on the HVAC schedule (no demand control).
+      // Warm-up hours are off on that schedule, so their dampers stay closed.
       out.outdoorAir[i]! += s * hvac * (t.ventilation.perPerson * perPersonArea + t.ventilation.perArea);
-      out.heatSet[i]! += s * (hvac > 0 ? t.control.heatOccupied : t.control.heatSetback);
-      out.coolSet[i]! += s * (hvac > 0 ? t.control.coolOccupied : t.control.coolSetback);
+      const wu = warm[i]!;
+      out.heatSet[i]! += s * (hvac > 0 ? c.heatOccupied : c.heatSetback + wu * (c.heatOccupied - c.heatSetback));
+      out.coolSet[i]! += s * (hvac > 0 ? c.coolOccupied : c.coolSetback + wu * (c.coolOccupied - c.coolSetback));
       out.occupied[i]! += s * hvac;
     }
   }

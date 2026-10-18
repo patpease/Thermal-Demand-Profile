@@ -69,6 +69,12 @@ export interface TypeParams {
     readonly coolSetback: number;
     /** 1 = occupied setpoints and outdoor air, 0 = setback and no outdoor air. */
     readonly hvac: DayProfile;
+    /**
+     * Morning warm-up (optimal start), hours: before each HVAC start (hvac
+     * 0 → > 0) this many hours take the OCCUPIED setpoints with no outdoor
+     * air; a part hour takes its share. 0 turns it off. Never `occupied`.
+     */
+    readonly warmupHours: number;
   };
   /** ASHRAE 62.1 ventilation rate procedure: Rp × people + Ra × area, m³/s. */
   readonly ventilation: { readonly perPerson: number; readonly perArea: number };

@@ -30,6 +30,18 @@ export const VENTILATION_62_1_OFFICE = {
   source: 'ASHRAE 62.1 Table 6.2.2.1, office space (5 cfm/person, 0.06 cfm/ft²) — the office line, used for every type until per-type rows are supplied',
 } as const;
 
+/**
+ * Morning warm-up before each scheduled HVAC start (owner, 18 Oct 2026): the
+ * prototypes' 2 h early start (PNNL-23269 §2.4.5), stepped to the occupied
+ * setpoints (90.1 §6.4.3.3.3, Guideline 36 §5.3.7), outdoor air closed until
+ * occupancy (90.1-2022 §6.4.3.4.2). The design days do not use it.
+ */
+export const WARMUP = {
+  hours: 2,
+  source:
+    'PNNL-23269 (2014) §2.4.5: the prototypes start HVAC 2 h before occupancy; occupied setpoints as a step from the start, per ASHRAE 90.1-2016/2022 §6.4.3.3.3 (Optimum Start Controls) and ASHRAE Guideline 36-2021 §5.3.7; outdoor air closed until occupancy, per ASHRAE 90.1-2022 §6.4.3.4.2',
+} as const;
+
 /** PNNL-18898 leakage grades at 75 Pa, m³/s per m² of above-grade envelope (Heat Balance Studio). */
 export const LEAKAGE_GRADES = {
   leaky: { cfm75: 1.8, source: 'ASHRAE 90.1-2004 baseline; PNNL-18898 uses it as its modelling baseline' },
@@ -145,7 +157,7 @@ export function typeDefaults(id: BuildingTypeId, zone: ClimateZone, share = 1): 
     lighting: { density: need(g.lighting.value, 'lighting.density'), schedule: g.schedules.lighting.values },
     equipment: { density: need(g.miscEquipment.value, 'equipment.density') + (g.itEquipment.value ?? 0), schedule: g.schedules.miscEquipment.values },
     weekend: t.weekend,
-    control: { ...t.setpoints, hvac: t.hvac },
+    control: { ...t.setpoints, hvac: t.hvac, warmupHours: WARMUP.hours },
     ventilation: { perPerson: VENTILATION_62_1_OFFICE.perPerson, perArea: VENTILATION_62_1_OFFICE.perArea },
     dhw: { annualKWhPerM2: dhw.value, profile: DHW_PROFILES[t.dhwProfile] },
   };
@@ -162,6 +174,7 @@ export function typeDefaults(id: BuildingTypeId, zone: ClimateZone, share = 1): 
       'equipment.schedule': g.schedules.miscEquipment.source,
       gains: t.gainNote ?? `Heat Balance Studio gain sheet, ${g.label}`,
       control: ARCHETYPE_SOURCE,
+      'control.warmupHours': WARMUP.source,
       weekend: ARCHETYPE_SOURCE,
       ventilation: VENTILATION_62_1_OFFICE.source,
       'dhw.annualKWhPerM2': dhw.source,

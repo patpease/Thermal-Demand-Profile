@@ -31,6 +31,9 @@ export const SOURCES = {
   'iso-13786': 'ISO 13786, Thermal performance of building components — Dynamic thermal characteristics: the layer-matrix method, decrement factor and time lag.',
   'iso-6946': 'ISO 6946, Building components and building elements — Thermal resistance: surface resistances R_si and R_se.',
   'ashrae-90.1-g': 'ASHRAE 90.1 Appendix G, Table G3.1: 15 ft (4.57 m) perimeter zones.',
+  'pnnl-23269': 'Goel et al., Enhancements to ASHRAE Standard 90.1 Prototype Building Models, PNNL-23269 (2014), §2.4.5: the prototypes start HVAC 2 h before occupancy (pnnl.gov/main/publications/external/technical_reports/PNNL-23269.pdf).',
+  'ashrae-90.1-start': 'ASHRAE 90.1-2016 and 90.1-2022, §6.4.3.3.3 Optimum Start Controls: systems with setback start ahead of occupancy to reach the occupied setpoint; 90.1-2022 §6.4.3.4.2 Shutoff Damper Controls: outdoor air dampers closed during preoccupancy warm-up and cool-down.',
+  'ashrae-g36': 'ASHRAE Guideline 36-2021, High-Performance Sequences of Operation for HVAC Systems, §5.3.7: warm-up and cool-down to the occupied setpoint as a step, minimum outdoor air off outside occupied mode.',
   'ashrae-62.1': 'ASHRAE 62.1, Table 6.2.2.1: ventilation rate procedure, Rp × people + Ra × area.',
   'pnnl-18898': 'Gowri, Winiarski and Jarnagin, Infiltration Modeling Guidelines for Commercial Building Energy Analysis, PNNL-18898 (2009): 75 Pa leakage to in-service infiltration, × 0.112.',
   'pnnl-prototypes': 'PNNL prototype building scorecards, ASHRAE 90.1-2004 models: occupancy, equipment and schedules (via Heat Balance Studio’s cited sheet).',
@@ -54,9 +57,18 @@ export const LEARN: readonly LearnSection[] = [
     paragraphs: [
       'The headline peaks are design-day values. Heating is ASHRAE’s steady state at the 99.6% dry bulb: conduction through every surface, infiltration and outdoor air, with no credit for sun or internal gains. Cooling is the radiant time series method on the 21st of each month from May to October at that month’s 0.4% condition; the highest month is reported.',
       (u) => `The 8760 is a separate model: two zones — a ${withUnit('length', PERIMETER_M, u, 0)} perimeter ring and a core — each an ISO 13790 five-resistance, one-capacitance network, stepped hour by hour through a whole weather year with ideal loads. RTS is never used for the year: ASHRAE writes that it should not be used for annual energy simulation.`,
-      'The two peaks differ on purpose. The 8760’s highest hour — the coincident peak — includes the morning recovery from a night setback, which the steady-state heating method leaves out, and real weather rather than a design condition.',
+      'The two peaks differ on purpose. The 8760’s highest hour — the coincident peak — includes what the morning warm-up has not recovered from a night or weekend setback, which the steady-state heating method leaves out, and real weather rather than a design condition.',
     ],
     sources: ['ashrae-ch18', 'iso-13790', 'ashrae-90.1-g'],
+  },
+  {
+    id: 'warmup',
+    title: 'Morning warm-up',
+    paragraphs: [
+      'A type with scheduled HVAC starts it two hours before each scheduled start. In those two hours the zones take the occupied heating and cooling setpoints at once, as a step, and the outdoor air dampers stay closed. Outdoor air begins at the scheduled start, and the warm-up hours are not counted as occupied.',
+      'The warm-up runs on every day the HVAC starts, the first workday after a set-back weekend included. A day with no HVAC has none, and a type with HVAC on all day is unchanged. The design days do not use it: heating stays the steady state and cooling the radiant time series.',
+    ],
+    sources: ['pnnl-23269', 'ashrae-90.1-start', 'ashrae-g36'],
   },
   {
     id: 'geometry',

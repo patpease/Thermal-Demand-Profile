@@ -1,6 +1,6 @@
 {
   "Boston 2024 (ERA5)": {
-    "today": {
+    "no warm-up": {
       "noMonday": {
         "heat": {
           "value": 1042169.8815272031,
@@ -44,14 +44,14 @@
         "yearMax": 35.7
       }
     },
-    "warm-up 2 h": {
+    "app default (2 h warm-up)": {
       "noMonday": {
         "heat": {
-          "value": 810168.2401746172,
+          "value": 810168.2401597076,
           "when": "Tue Jan 9 06:00"
         },
         "cool": {
-          "value": 1318290.064017952,
+          "value": 1318290.0640179492,
           "when": "Tue Jul 10 11:00"
         }
       },
@@ -59,7 +59,7 @@
         "design": 849880.0685731,
         "designDb": -10.7,
         "designBasis": "99.6% heating dry bulb derived from Open-Meteo ERA5, 2024 (1 year, 8,760 hours)",
-        "coincident": 1187719.8432698888,
+        "coincident": 1187719.8432690138,
         "when": "Mon Jan 22 06:00",
         "hourDb": -8.1,
         "dayMin": -8.3,
@@ -90,7 +90,7 @@
     }
   },
   "Atlanta TMY3": {
-    "today": {
+    "no warm-up": {
       "noMonday": {
         "heat": {
           "value": 738268.9616009399,
@@ -134,14 +134,14 @@
         "yearMax": 36.7
       }
     },
-    "warm-up 2 h": {
+    "app default (2 h warm-up)": {
       "noMonday": {
         "heat": {
-          "value": 594067.0954134283,
+          "value": 594067.0954099202,
           "when": "Tue Jan 10 06:00"
         },
         "cool": {
-          "value": 1263449.0766669135,
+          "value": 1263449.0766669095,
           "when": "Thu Aug 17 15:00"
         }
       },
@@ -149,7 +149,7 @@
         "design": 709312.3802296254,
         "designDb": -6.1,
         "designBasis": "99.6% heating dry bulb derived from EPW, Atlanta-Hartsfield Jackson Intl AP, GA, USA (1 year, 8,760 hours)",
-        "coincident": 1030421.7948655213,
+        "coincident": 1030421.7948642478,
         "when": "Mon Jan 9 06:00",
         "hourDb": -3.3,
         "dayMin": -3.3,
@@ -166,7 +166,7 @@
         "designRange": 10.745161290322578,
         "designWb": 24.27165851065268,
         "designPeakHour": 14,
-        "coincident": 1325590.6014232058,
+        "coincident": 1325590.6014232016,
         "when": "Mon Jul 31 13:00",
         "hourDb": 30.6,
         "dayMax": 31.1,

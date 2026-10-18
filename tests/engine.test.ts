@@ -98,10 +98,10 @@ describe('the 8760 (two-zone 5R1C)', () => {
       dhw: Number(kwhPerM2(p.dhw).toFixed(2)),
     }).toMatchInlineSnapshot(`
       {
-        "coolingLatent": 8.8,
-        "coolingSensible": 45.7,
+        "coolingLatent": 8.9,
+        "coolingSensible": 46.2,
         "dhw": 2.7,
-        "heating": 12.3,
+        "heating": 13.1,
       }
     `);
   });

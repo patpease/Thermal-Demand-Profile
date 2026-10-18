@@ -145,7 +145,18 @@ reaches for a default.
   between perimeter and core by floor share, delivered at `supplyAirC`
   (55 °F); heating or cooling it to supply is the coil's load, beside the
   zones', never netted. This is what makes simultaneous load real: on the
-  test office 518 h and 0.7 kWh/m², mostly spring and autumn.
+  test office 560 h and 0.8 kWh/m² (518 h and 0.7 before the warm-up),
+  mostly spring and autumn.
+- **Morning warm-up** (`blend.ts`, owner 18 Oct 2026): the
+  `control.warmupHours` (2, `WARMUP` in `model/defaults.ts`: PNNL-23269
+  §2.4.5) before every HVAC start (hvac 0 → > 0, hour by hour through the
+  year) take the OCCUPIED setpoints as a step (90.1 §6.4.3.3.3, Guideline 36
+  §5.3.7) with outdoor air closed (90.1-2022 §6.4.3.4.2). Every workday,
+  the Monday after a setback weekend included; none on a day with no HVAC;
+  always-on types unchanged; a start before 02:00 wraps into the previous
+  day. Not `occupied`. Only `heatSet`/`coolSet` move, so the CSV, API and
+  Worker carry it; the design days do not (rule 4). 0 turns it off — the
+  experiments' "no warm-up" row.
 - **Network** (`iso13790.ts`): ISO 13790 Annex C 5R1C, Crank–Nicolson, ideal
   loads by the standard's two-evaluation slope; one extension — the opaque
   path has its own driving temperature (sol-air, ground). Node balances close
@@ -322,9 +333,12 @@ Found here:
   is a conductance on the air node to the neighbour's temperature, so each
   zone is implicit in its own air and only the neighbour's is iterated.
 - **The 8760's heating peak is above the design day.** On the test office
-  1,483 kW against ASHRAE's 850 kW: the morning recovery from the 60 °F
-  setback, which the steady-state method leaves out by design. Both are
-  shown, labelled (rule 5); the gap is a fact about setback, not a bug.
+  1,188 kW against ASHRAE's 850 kW (1,482 kW before the 2 h warm-up): the
+  morning recovery from the 60 °F setback, which the steady-state method
+  leaves out by design. Every coincident peak is a Monday, after the weekend
+  setback (R4); Mondays left out, the warm-up brings heating to 0.95 of
+  design. Cooling: 1,416 kW against 1,323 kW (1,640 before). Both are shown,
+  labelled (rule 5); the gap is a fact about setback, not a bug.
 - **A fine grid search for τb/τd took 8 s a month.** Coarse-to-fine (three
   passes) gives the same answer in milliseconds. On Boston 2024 ERA5 the fit
   lands within 0.03 (τb) and 0.09 (τd) of the published DDY's July and August.
