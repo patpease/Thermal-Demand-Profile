@@ -163,8 +163,8 @@ The day of each coincident peak, hours 03–10 (the warm-up runs 04:00–06:00, 
 |---|--:|--:|--:|--:|
 | today (two zones, no warm-up) | 5 | 0 | 20.1 W | 2.3e-10 W |
 | two zones + warm-up | 5 | 0 | 14.3 W | 3.5e-10 W |
-| five zones, 15 ft + warm-up | 5 | 0 | 22.5 W | 2.3e-10 W |
-| five zones, 20 ft + warm-up | 5 | 0 | 30.4 W | 2.3e-10 W |
+| five zones, 15 ft + warm-up | 5 | 0 | 22.5 W | 3.5e-10 W |
+| five zones, 20 ft + warm-up | 5 | 0 | 30.4 W | 4.7e-10 W |
 
 ## Atlanta TMY3
 
@@ -317,8 +317,8 @@ The day of each coincident peak, hours 03–10 (the warm-up runs 04:00–06:00, 
 |---|--:|--:|--:|--:|
 | today (two zones, no warm-up) | 5 | 0 | 8.4 W | 3.5e-10 W |
 | two zones + warm-up | 5 | 0 | 10.7 W | 3.5e-10 W |
-| five zones, 15 ft + warm-up | 5 | 0 | 14.5 W | 4.7e-10 W |
-| five zones, 20 ft + warm-up | 5 | 0 | 12.1 W | 3.5e-10 W |
+| five zones, 15 ft + warm-up | 5 | 0 | 14.5 W | 3.5e-10 W |
+| five zones, 20 ft + warm-up | 5 | 0 | 12.1 W | 4.7e-10 W |
 
 ## How the five zones are built
 

@@ -53,11 +53,13 @@ export interface Profile {
 }
 
 /**
- * EXPERIMENT options (owner R5, 18 October 2026), never set by the app, the
- * API or the CSV: the defaults are the shipped model.
+ * Model options, never set by the app, the API or the CSV: the defaults are
+ * the shipped model. Five zones (a perimeter zone per face + the core) is the
+ * default since 18 Oct 2026 (owner, R5); 'two' (one perimeter ring + core) is
+ * kept for comparison and is what a plan too small for five falls back to.
  */
 export interface RunOptions {
-  /** 'two' (perimeter ring + core, the shipped model) or 'five' (a zone per face + core). */
+  /** 'five' (default: a zone per face + core) or 'two' (perimeter ring + core). */
   readonly zones?: Zoning;
   /** Perimeter depth, m. Default 15 ft (90.1 Appendix G). */
   readonly perimeterDepthM?: number;
@@ -71,7 +73,7 @@ export function run(input: BuildingInput, weather: WeatherYear, options: RunOpti
   const n = HOURS_PER_YEAR;
   const s = surfaces(input.geometry, options.perimeterDepthM ?? PERIMETER_DEPTH_M);
   const b = blend(input.mix, weather.firstWeekday);
-  const set = buildTerms(input, s, b, weather, options.zones ?? 'two');
+  const set = buildTerms(input, s, b, weather, options.zones ?? 'five');
   const sim = simulate(set, input.mass, weather.dryBulbC, b.heatSet, b.coolSet);
 
   // The air-handling coil (owner, 15 October 2026): outdoor air, after any

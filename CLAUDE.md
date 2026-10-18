@@ -22,7 +22,7 @@ model — never ship them or test against them).
 packages/weather/   @peasestudio/weather (D10), an npm workspace. EPW, DDY,
                     the Open-Meteo year, TMY build, geocoder. Pure.
 src/model/          types, inputs, defaults, the 15 types, type mix. No React.
-src/engine/         geometry → surfaces → UA, two-zone 5R1C, DHW, the term
+src/engine/         geometry → surfaces → UA, five-zone 5R1C, DHW, the term
                     reducer, metrics, CSV. Pure: the SAME module runs in the
                     browser's Web Worker and in the Cloudflare Worker.
 src/engine/rts/     design days: ASHRAE heating, RTS cooling, CTS/RTF.
@@ -54,7 +54,8 @@ tests/              vitest. Node by default; a DOM test opts in with a docblock.
    `balance.ts`), never one UA and one gain. Every hour reports every term;
    stacked charts and CSV component columns sum to the totals.
 4. **Two calculations, one input set.** Design days: ASHRAE steady state for
-   heating, RTS for cooling. The 8760: two-zone ISO 13790 5R1C. **RTS never
+   heating, RTS for cooling. The 8760: five-zone ISO 13790 5R1C (owner, 18 Oct
+   2026; PLAN said two). **RTS never
    drives the 8760** (ASHRAE: it "should not be used for annual energy
    simulations").
 5. **Headline peaks are design-day values.** The 8760's highest hour is
@@ -145,7 +146,8 @@ reaches for a default.
   between perimeter and core by floor share, delivered at `supplyAirC`
   (55 °F); heating or cooling it to supply is the coil's load, beside the
   zones', never netted. This is what makes simultaneous load real: on the
-  test office 560 h and 0.8 kWh/m² (518 h and 0.7 before the warm-up),
+  test office 560 h and 0.8 kWh/m² on two zones (518 h and 0.7 before the
+  warm-up; 894 h on five zones),
   mostly spring and autumn.
 - **Morning warm-up** (`blend.ts`, owner 18 Oct 2026): the
   `control.warmupHours` (2, `WARMUP` in `model/defaults.ts`: PNNL-23269
@@ -161,8 +163,21 @@ reaches for a default.
   loads by the standard's two-evaluation slope; one extension — the opaque
   path has its own driving temperature (sol-air, ground). Node balances close
   to 1e-9 (`tests/iso13790.test.ts`).
-- **Two zones** (`simulate.ts`) coupled on the air node by a conductance to
-  the other zone's air temperature, solved Gauss–Seidel within the hour.
+- **Five zones** (owner R5, 18 Oct 2026; `run`'s `zones`, default `'five'`):
+  the core and a 15 ft perimeter zone per face (N/E/S/W), faces equal (a
+  quarter of the wall each), corners mitred at 45°, so each face zone is a
+  quarter of the perimeter floor. Each face takes its own wall, windows, sun
+  and wall infiltration; roof and ground by footprint share; gains and outdoor
+  air by floor share. Zones couple on the air node — face ↔ core across a
+  quarter of the core interface, face ↔ neighbour across the mitre (d·√2 ×
+  height) — solved Gauss–Seidel within the hour (≤ 5 sweeps on the test
+  office). A plan with no room for a core falls back to the two-zone model
+  (`zones: 'two'`: one perimeter ring + core, or the ring alone). **The peak
+  is every zone plus the coil at the ONE worst hour** (owner), never each
+  zone's own peak added (that runs 15–50% higher; `tests/fiveZones.test.ts`).
+  A zone heating while another cools is simultaneous load, never netted:
+  on the test office 894 h (560 h on two zones), HRC 14.4 tons (11.3).
+  `docs/experiments/five-zones.md` compares the two.
 - **Attribution**: a heating hour is shared among terms carrying heat out,
   a cooling hour among terms carrying heat in, pro rata — components sum to
   totals by construction.
@@ -333,7 +348,8 @@ Found here:
   is a conductance on the air node to the neighbour's temperature, so each
   zone is implicit in its own air and only the neighbour's is iterated.
 - **The 8760's heating peak is above the design day.** On the test office
-  1,188 kW against ASHRAE's 850 kW (1,482 kW before the 2 h warm-up): the
+  1,144 kW against ASHRAE's 850 kW (five zones; 1,188 on two, 1,482 before
+  the 2 h warm-up): the
   morning recovery from the 60 °F setback, which the steady-state method
   leaves out by design. Every coincident peak is a Monday, after the weekend
   setback (R4); Mondays left out, the warm-up brings heating to 0.95 of

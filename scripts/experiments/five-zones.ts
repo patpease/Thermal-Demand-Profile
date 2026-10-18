@@ -31,7 +31,7 @@ import { TERM_IDS } from '../../src/engine/simulate.ts';
 import type { BuildingInput, ZoneId } from '../../src/model/types.ts';
 import { boston2024, bostonOffice } from '../../tests/helpers/fixtures.ts';
 import { readZipEntry } from '../validate/zip.ts';
-import { ON, stepFractions, withWarmup } from './warmup.ts';
+import { noWarmup } from './warmup.ts';
 
 const kBtuh = (w: number) => (w * 3.412142) / 1000;
 const tons = (w: number) => w / 3516.853;
@@ -48,8 +48,9 @@ const date = (w: WeatherYear, i: number) => {
 const ZONE_LABEL: Record<ZoneId, string> = { perimeter: 'perimeter', core: 'core', 'perimeter-N': 'north', 'perimeter-E': 'east', 'perimeter-S': 'south', 'perimeter-W': 'west' };
 const MORNING = [3, 4, 5, 6, 7, 8, 9, 10];
 
-const base = bostonOffice();
-const warm: BuildingInput = { ...base, mix: withWarmup(base.mix[0]!, stepFractions(ON - 2, ON)) };
+// The fixture carries the app's 2 h warm-up (R3); "today" turns it off.
+const warm = bostonOffice();
+const base: BuildingInput = { ...warm, mix: warm.mix.map(noWarmup) };
 const FT = 0.3048;
 const cases: Record<string, { input: BuildingInput; options: RunOptions }> = {
   'today (two zones, no warm-up)': { input: base, options: { zones: 'two' } },

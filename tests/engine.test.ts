@@ -15,7 +15,7 @@ const sum = (a: ArrayLike<number>) => {
 };
 const kwhPerM2 = (a: ArrayLike<number>) => sum(a) / 1000 / input.geometry.gfa;
 
-describe('the 8760 (two-zone 5R1C)', () => {
+describe('the 8760 (five-zone 5R1C, the default)', () => {
   it('is 8760 hours of non-negative heating, cooling, latent and DHW', () => {
     for (const s of [p.heating, p.coolingSensible, p.coolingLatent, p.dhw, p.simultaneous]) {
       expect(s).toHaveLength(8760);
@@ -34,8 +34,9 @@ describe('the 8760 (two-zone 5R1C)', () => {
 
   it('the zones and the coil add to the building and are never netted', () => {
     for (let i = 0; i < 8760; i += 11) {
-      expect(p.zones.perimeter!.heating[i]! + p.zones.core!.heating[i]! + p.coil.heating[i]!).toBeCloseTo(p.heating[i]!, 6);
-      expect(p.zones.perimeter!.cooling[i]! + p.zones.core!.cooling[i]! + p.coil.cooling[i]!).toBeCloseTo(p.coolingSensible[i]!, 6);
+      const zones = Object.values(p.zones);
+      expect(zones.reduce((a, z) => a + z!.heating[i]!, 0) + p.coil.heating[i]!).toBeCloseTo(p.heating[i]!, 6);
+      expect(zones.reduce((a, z) => a + z!.cooling[i]!, 0) + p.coil.cooling[i]!).toBeCloseTo(p.coolingSensible[i]!, 6);
     }
   });
 
@@ -99,9 +100,9 @@ describe('the 8760 (two-zone 5R1C)', () => {
     }).toMatchInlineSnapshot(`
       {
         "coolingLatent": 8.9,
-        "coolingSensible": 46.2,
+        "coolingSensible": 47.7,
         "dhw": 2.7,
-        "heating": 13.1,
+        "heating": 14,
       }
     `);
   });

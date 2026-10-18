@@ -56,7 +56,7 @@ export const LEARN: readonly LearnSection[] = [
     title: 'Two calculations, one building',
     paragraphs: [
       'The headline peaks are design-day values. Heating is ASHRAE’s steady state at the 99.6% dry bulb: conduction through every surface, infiltration and outdoor air, with no credit for sun or internal gains. Cooling is the radiant time series method on the 21st of each month from May to October at that month’s 0.4% condition; the highest month is reported.',
-      (u) => `The 8760 is a separate model: two zones — a ${withUnit('length', PERIMETER_M, u, 0)} perimeter ring and a core — each an ISO 13790 five-resistance, one-capacitance network, stepped hour by hour through a whole weather year with ideal loads. RTS is never used for the year: ASHRAE writes that it should not be used for annual energy simulation.`,
+      (u) => `The 8760 is a separate model: five zones — a core and a ${withUnit('length', PERIMETER_M, u, 0)} perimeter zone on each face, north, east, south and west, mitred at the corners — each an ISO 13790 five-resistance, one-capacitance network, stepped hour by hour through a whole weather year with ideal loads. RTS is never used for the year: ASHRAE writes that it should not be used for annual energy simulation.`,
       'The two peaks differ on purpose. The 8760’s highest hour — the coincident peak — includes what the morning warm-up has not recovered from a night or weekend setback, which the steady-state heating method leaves out, and real weather rather than a design condition.',
     ],
     sources: ['ashrae-ch18', 'iso-13790', 'ashrae-90.1-g'],
@@ -146,7 +146,7 @@ export const LEARN: readonly LearnSection[] = [
     paragraphs: [
       'This is an early-stage, physically based load shape for plant sizing conversations, heat pump and thermal storage screening, and heat recovery screening, and a seed for later energy models. It is not a zone-by-zone ASHRAE load calculation, an energy model, or a compliance tool.',
       'It reports thermal loads — what the plant must deliver — never fuel or electricity. Process loads are not modelled in this version; process cooling is shown as a placeholder.',
-      'Each building is two zones on one envelope, with ideal loads: no system, no reheat, no economiser, no fan heat. Weekend operation follows simple rules. Values not yet supplied from their published sources are listed as missing rather than guessed.',
+      'Each building is five zones on one envelope (two, a perimeter ring and a core, when the plan is too small for a core with four faces), with ideal loads: no system, no reheat, no economiser, no fan heat. Weekend operation follows simple rules. Values not yet supplied from their published sources are listed as missing rather than guessed.',
     ],
     sources: [],
   },

@@ -3,11 +3,11 @@
     "no warm-up": {
       "noMonday": {
         "heat": {
-          "value": 1042169.8815272031,
+          "value": 1015407.0468388291,
           "when": "Tue Jan 9 06:00"
         },
         "cool": {
-          "value": 1383585.221530889,
+          "value": 1383554.8670528403,
           "when": "Tue Jul 10 11:00"
         }
       },
@@ -15,7 +15,7 @@
         "design": 849880.0685731,
         "designDb": -10.7,
         "designBasis": "99.6% heating dry bulb derived from Open-Meteo ERA5, 2024 (1 year, 8,760 hours)",
-        "coincident": 1481879.9317965826,
+        "coincident": 1429868.400410012,
         "when": "Mon Jan 22 06:00",
         "hourDb": -8.1,
         "dayMin": -8.3,
@@ -32,7 +32,7 @@
         "designRange": 11.313333333333334,
         "designWb": 24.579971777647735,
         "designPeakHour": 14,
-        "coincident": 1640467.8746670429,
+        "coincident": 1639317.994208423,
         "when": "Mon Jul 9 08:00",
         "hourDb": 30,
         "dayMax": 31.3,
@@ -47,11 +47,11 @@
     "app default (2 h warm-up)": {
       "noMonday": {
         "heat": {
-          "value": 810168.2401597076,
+          "value": 802873.3815981823,
           "when": "Tue Jan 9 06:00"
         },
         "cool": {
-          "value": 1318290.0640179492,
+          "value": 1318277.7375025302,
           "when": "Tue Jul 10 11:00"
         }
       },
@@ -59,7 +59,7 @@
         "design": 849880.0685731,
         "designDb": -10.7,
         "designBasis": "99.6% heating dry bulb derived from Open-Meteo ERA5, 2024 (1 year, 8,760 hours)",
-        "coincident": 1187719.8432690138,
+        "coincident": 1143953.8086164857,
         "when": "Mon Jan 22 06:00",
         "hourDb": -8.1,
         "dayMin": -8.3,
@@ -76,7 +76,7 @@
         "designRange": 11.313333333333334,
         "designWb": 24.579971777647735,
         "designPeakHour": 14,
-        "coincident": 1416329.9917745772,
+        "coincident": 1415626.803316311,
         "when": "Mon Jul 9 08:00",
         "hourDb": 30,
         "dayMax": 31.3,
@@ -93,11 +93,11 @@
     "no warm-up": {
       "noMonday": {
         "heat": {
-          "value": 738268.9616009399,
+          "value": 725439.3893270913,
           "when": "Tue Jan 10 06:00"
         },
         "cool": {
-          "value": 1327086.3307394926,
+          "value": 1327085.258585582,
           "when": "Fri Jul 7 11:00"
         }
       },
@@ -105,7 +105,7 @@
         "design": 709312.3802296254,
         "designDb": -6.1,
         "designBasis": "99.6% heating dry bulb derived from EPW, Atlanta-Hartsfield Jackson Intl AP, GA, USA (1 year, 8,760 hours)",
-        "coincident": 1315232.869657836,
+        "coincident": 1317434.6045869847,
         "when": "Mon Jan 9 06:00",
         "hourDb": -3.3,
         "dayMin": -3.3,
@@ -122,7 +122,7 @@
         "designRange": 10.745161290322578,
         "designWb": 24.27165851065268,
         "designPeakHour": 14,
-        "coincident": 1501614.016875955,
+        "coincident": 1501100.6105963083,
         "when": "Mon Aug 7 08:00",
         "hourDb": 27.8,
         "dayMax": 32.8,
@@ -137,11 +137,11 @@
     "app default (2 h warm-up)": {
       "noMonday": {
         "heat": {
-          "value": 594067.0954099202,
+          "value": 587744.3609277175,
           "when": "Tue Jan 10 06:00"
         },
         "cool": {
-          "value": 1263449.0766669095,
+          "value": 1263449.1212682282,
           "when": "Thu Aug 17 15:00"
         }
       },
@@ -149,7 +149,7 @@
         "design": 709312.3802296254,
         "designDb": -6.1,
         "designBasis": "99.6% heating dry bulb derived from EPW, Atlanta-Hartsfield Jackson Intl AP, GA, USA (1 year, 8,760 hours)",
-        "coincident": 1030421.7948642478,
+        "coincident": 1031613.4221188079,
         "when": "Mon Jan 9 06:00",
         "hourDb": -3.3,
         "dayMin": -3.3,
@@ -166,7 +166,7 @@
         "designRange": 10.745161290322578,
         "designWb": 24.27165851065268,
         "designPeakHour": 14,
-        "coincident": 1325590.6014232016,
+        "coincident": 1325246.238226439,
         "when": "Mon Jul 31 13:00",
         "hourDb": 30.6,
         "dayMax": 31.1,

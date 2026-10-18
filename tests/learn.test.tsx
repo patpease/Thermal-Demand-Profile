@@ -60,9 +60,9 @@ describe('Learn (opened from the header, owner R1)', () => {
 
   it('prints the perimeter depth in the unit system on screen', () => {
     const { rerender } = render(<LearnPanel units="IP" />);
-    expect(screen.getAllByText(/15 ft perimeter ring/).length).toBe(1);
+    expect(screen.getAllByText(/15 ft perimeter zone on each face/).length).toBe(1);
     rerender(<LearnPanel units="SI" />);
-    expect(screen.getAllByText(/5 m perimeter ring/).length).toBe(1);
+    expect(screen.getAllByText(/5 m perimeter zone on each face/).length).toBe(1);
   });
 
 });

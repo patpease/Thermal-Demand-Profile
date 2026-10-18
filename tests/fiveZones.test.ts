@@ -1,7 +1,7 @@
 /**
- * The five-zone EXPERIMENT (owner R5, 18 Oct 2026): a zone per face plus the
- * core, behind `run`'s `zones: 'five'`. The shipped model is two zones and
- * stays the default; these tests hold the experiment to the same rules.
+ * Five zones (owner R5, 18 Oct 2026): a zone per face plus the core, the
+ * 8760's default; `zones: 'two'` keeps the perimeter-ring model for comparison
+ * and as the fallback. These tests hold it to the engine's rules.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -14,8 +14,8 @@ import { boston2024, bostonOffice } from './helpers/fixtures';
 
 const w = boston2024();
 const input = bostonOffice();
-const two = run(input, w);
-const five = run(input, w, { zones: 'five' });
+const two = run(input, w, { zones: 'two' });
+const five = run(input, w);
 const FACES = ORIENTATIONS.map((o) => FACE_ZONE[o]);
 const sum = (a: ArrayLike<number>) => {
   let s = 0;
@@ -23,10 +23,10 @@ const sum = (a: ArrayLike<number>) => {
   return s;
 };
 
-describe('five zones: a zone per face and the core (R5 experiment)', () => {
-  it('is not the default: a run without options is the two-zone model', () => {
+describe('five zones: a zone per face and the core (R5, the default since 18 Oct 2026)', () => {
+  it('is the default: a run without options is the five-zone model; two zones on request', () => {
     expect(Object.keys(two.zones).sort()).toEqual(['core', 'perimeter']);
-    expect(run(input, w, { zones: 'two' }).heating).toEqual(two.heating);
+    expect(run(input, w, { zones: 'five' }).heating).toEqual(five.heating);
     expect(Object.keys(five.zones).sort()).toEqual(['core', ...FACES].sort());
   });
 

@@ -156,11 +156,11 @@ export type TermId =
   | 'interzone';
 
 /**
- * The 8760's zones. Today's model has two (`perimeter`, `core`); the
- * five-zone EXPERIMENT (R5, `run`'s `zones: 'five'`) splits the perimeter
- * into one zone per face, named by the face.
+ * The 8760's zones. The default since 18 Oct 2026 (owner, R5) is five: the
+ * core and a perimeter zone per face, named by the face. The two-zone model
+ * (`perimeter`, `core`) is the fallback for a plan too small for five.
  */
 export type ZoneId = 'perimeter' | 'core' | 'perimeter-N' | 'perimeter-E' | 'perimeter-S' | 'perimeter-W';
 
-/** The 8760's zoning: today's two, or the R5 experiment's five. */
+/** The 8760's zoning: five (default) or two (the fallback and the comparison). */
 export type Zoning = 'two' | 'five';
