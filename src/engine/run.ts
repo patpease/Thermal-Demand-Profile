@@ -20,7 +20,7 @@ import { simulate } from './simulate.ts';
 import type { ZoneSeries } from './simulate.ts';
 import { buildTerms, LATENT_FACTOR } from './terms.ts';
 
-export const ENGINE_VERSION = '0.2.0';
+export const ENGINE_VERSION = '0.3.0';
 
 export interface Profile {
   /** W, hourly, each ≥ 0. Space heating: both zones and the coil. */
