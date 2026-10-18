@@ -40,6 +40,8 @@ export interface Surfaces {
   readonly coreFloor: number;
   /** m², the open boundary between the zones (inner ring × height). */
   readonly interface: number;
+  /** m, the perimeter zone's depth (15 ft unless an experiment asks otherwise). */
+  readonly perimeterDepth: number;
   /** Below a square plan's minimum, or otherwise worth saying. */
   readonly warnings: readonly string[];
 }
@@ -55,7 +57,11 @@ export function squarePlanFormFactor(gfa: number, storeys: number, floorToFloor:
 
 const wwrOf = (g: Geometry, o: Orientation) => (typeof g.wwr === 'number' ? g.wwr : g.wwr[o]);
 
-export function surfaces(g: Geometry): Surfaces {
+/**
+ * `depth` is the perimeter zone's depth; only the five-zone experiment's
+ * 20 ft sensitivity (R5) passes anything but Appendix G's 15 ft.
+ */
+export function surfaces(g: Geometry, depth: number = PERIMETER_DEPTH_M): Surfaces {
   if (!(g.gfa > 0)) throw new GeometryError('Gross floor area must be above zero.');
   if (!Number.isInteger(g.storeys) || g.storeys < 1) throw new GeometryError('Storeys must be a whole number, at least 1.');
   if (!(g.floorToFloor > 0)) throw new GeometryError('Floor-to-floor height must be above zero.');
@@ -95,7 +101,7 @@ export function surfaces(g: Geometry): Surfaces {
   // The core is what is left after a ring of depth d; when a side is shorter
   // than 2d there is no core. (P·d − 4d² alone is wrong there: two negative
   // inner sides multiply to a positive "core".)
-  const d = PERIMETER_DEPTH_M;
+  const d = depth;
   const half = Math.max(perimeterLength / 2, 2 * Math.sqrt(footprint));
   const root = Math.sqrt(Math.max(0, half * half - 4 * footprint));
   const a = (half + root) / 2;
@@ -120,6 +126,7 @@ export function surfaces(g: Geometry): Surfaces {
     perimeterFloor,
     coreFloor,
     interface: inner * height,
+    perimeterDepth: d,
     warnings,
   };
 }

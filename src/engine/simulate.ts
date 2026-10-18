@@ -6,7 +6,8 @@
  * `terms.ts`). Each hour is solved Gauss–Seidel: perimeter against the core's
  * air temperature, core against the perimeter's, until the air temperatures
  * move less than 1 mK — the same hour, not lagged, so no energy is created at
- * the boundary.
+ * the boundary. The five-zone EXPERIMENT (R5, `TermSet.links`) is the same
+ * solve over more links: each zone against the sum of its neighbours.
  *
  * Attribution (PLAN §5.7). A heating hour's load is shared among the terms
  * carrying heat OUT at that hour, pro rata to their flow against the air; a
@@ -27,7 +28,12 @@ import type { Term, TermSet } from './terms.ts';
 /** Days before 1 January simulated to settle the mass (Thermal Network Studio's 14). */
 export const WARMUP_HOURS = 14 * 24;
 const MAX_ITERATIONS = 12;
+/** Five zones (R5 experiment): more neighbours, so more sweeps allowed. */
+const MAX_ITERATIONS_MANY = 60;
 const TOLERANCE_K = 1e-3;
+
+/** Gauss–Seidel sweep order: today's perimeter then core; the faces before the core. */
+const ZONE_ORDER: readonly ZoneId[] = ['perimeter', 'perimeter-N', 'perimeter-E', 'perimeter-S', 'perimeter-W', 'core'];
 
 export const TERM_IDS: readonly TermId[] = ['walls', 'windows', 'roof', 'ground', 'infiltration', 'ventilation', 'outdoor-air', 'solar', 'people', 'lighting', 'equipment', 'interzone'];
 
@@ -49,6 +55,15 @@ export interface SimulationResult {
     readonly heating: Readonly<Record<TermId, Float64Array>>;
     readonly cooling: Readonly<Record<TermId, Float64Array>>;
   };
+  /** How the within-hour coupling solve went, warm-up days included. */
+  readonly convergence: {
+    /** Most Gauss–Seidel sweeps any hour took. */
+    readonly maxSweeps: number;
+    /** Hours whose last sweep still moved an air temperature by 1 mK or more. */
+    readonly unconverged: number;
+    /** Largest |Σ over zones of the interzone exchange each attributed|, W: heat the boundaries created. */
+    readonly maxExchangeImbalance: number;
+  };
 }
 
 interface ZoneModel {
@@ -65,12 +80,13 @@ const valueAt = (h: number | Float64Array | undefined, i: number) => (h === unde
  * other zone's air temperature — so each zone is implicit in its own air
  * temperature and only the neighbour's is iterated.
  */
-function drive(m: ZoneModel, i: number, thetaE: number, hCouple: number, thetaOther: number): HourDrive {
+function drive(m: ZoneModel, i: number, thetaE: number, hCouple: number, coupleSum: number): HourDrive {
   let hOp = 0;
   let opSum = 0;
   let hW = 0;
   let hVe = hCouple;
-  let veSum = hCouple * thetaOther;
+  // Σ h·θ over the neighbours' air temperatures.
+  let veSum = coupleSum;
   let phiInt = 0;
   let phiSol = 0;
   let phiAir = 0;
@@ -126,14 +142,29 @@ export function simulate(
   constants: Partial<Record<ZoneId, ZoneConstants>> = {},
 ): SimulationResult {
   const n = HOURS_PER_YEAR;
-  const models: ZoneModel[] = (['perimeter', 'core'] as const)
-    .filter((id) => set.zones[id].af > 0)
-    .map((id) => ({
-      id,
-      z: constants[id] ?? zoneConstants(set.zones[id].af, mass, set.zones[id].hOp),
-      terms: set.terms.filter((t) => t.zone === id),
-    }));
-  const coupled = models.length === 2 && set.coupling > 0;
+  const models: ZoneModel[] = ZONE_ORDER.filter((id) => (set.zones[id]?.af ?? 0) > 0).map((id) => ({
+    id,
+    z: constants[id] ?? zoneConstants(set.zones[id]!.af, mass, set.zones[id]!.hOp),
+    terms: set.terms.filter((t) => t.zone === id),
+  }));
+  // Each zone's neighbours, by index, with the conductance between them. Two
+  // zones: the one link of `coupling` — arithmetic identical to before the
+  // five-zone experiment, so today's CSV bytes do not move.
+  const index = new Map(models.map((m, z) => [m.id, z]));
+  const links = set.links ?? (set.coupling > 0 ? [{ a: 'perimeter' as ZoneId, b: 'core' as ZoneId, h: set.coupling }] : []);
+  const neighbours: { k: number; h: number }[][] = models.map(() => []);
+  for (const l of links) {
+    const a = index.get(l.a);
+    const b = index.get(l.b);
+    if (a === undefined || b === undefined || !(l.h > 0)) continue;
+    neighbours[a]!.push({ k: b, h: l.h });
+    neighbours[b]!.push({ k: a, h: l.h });
+  }
+  const coupled = neighbours.some((nb) => nb.length > 0);
+  const maxIterations = !coupled ? 1 : models.length > 2 ? MAX_ITERATIONS_MANY : MAX_ITERATIONS;
+  let maxSweeps = 0;
+  let unconverged = 0;
+  let maxExchangeImbalance = 0;
 
   const series = models.map(() => ({ heating: new Float64Array(n), cooling: new Float64Array(n), airTemperature: new Float64Array(n) }));
   const heating = new Float64Array(n);
@@ -152,18 +183,37 @@ export function simulate(
     const results = models.map(() => null as ReturnType<typeof idealHour> | null);
     const exchange = models.map(() => 0);
 
-    for (let k = 0; k < (coupled ? MAX_ITERATIONS : 1); k++) {
-      let moved = 0;
+    let sweeps = 0;
+    let moved = 0;
+    for (let k = 0; k < maxIterations; k++) {
+      moved = 0;
+      sweeps++;
       for (let z = 0; z < models.length; z++) {
-        const other = coupled ? air[1 - z]! : 0;
-        const hc = coupled ? set.coupling : 0;
-        const r = idealHour(models[z]!.z, drive(models[z]!, i, te, hc, other), thetaM[z]!, heatSet[i]!, coolSet[i]!);
-        exchange[z] = hc * (other - r.thetaAir);
+        let hc = 0;
+        let sum = 0;
+        for (const nb of neighbours[z]!) {
+          hc += nb.h;
+          sum += nb.h * air[nb.k]!;
+        }
+        const r = idealHour(models[z]!.z, drive(models[z]!, i, te, hc, sum), thetaM[z]!, heatSet[i]!, coolSet[i]!);
+        let ex = 0;
+        for (const nb of neighbours[z]!) ex += nb.h * (air[nb.k]! - r.thetaAir);
+        exchange[z] = ex;
         moved = Math.max(moved, Math.abs(r.thetaAir - air[z]!));
         air[z] = r.thetaAir;
         results[z] = r;
       }
       if (moved < TOLERANCE_K) break;
+    }
+    if (coupled) {
+      maxSweeps = Math.max(maxSweeps, sweeps);
+      if (moved >= TOLERANCE_K) unconverged++;
+      // What each zone took from its neighbours, as it solved (and as the
+      // interzone term carries it), sums over the building to the heat the
+      // boundaries created: zero when the sweeps have converged.
+      let net = 0;
+      for (let z = 0; z < models.length; z++) net += exchange[z]!;
+      maxExchangeImbalance = Math.max(maxExchangeImbalance, Math.abs(net));
     }
 
     for (let z = 0; z < models.length; z++) {
@@ -182,7 +232,7 @@ export function simulate(
       const m = models[z]!;
       const f = flows(m, i, r.thetaAir, te);
       const ids = m.terms.map((t) => t.id);
-      if (coupled) {
+      if (neighbours[z]!.length > 0) {
         f.push(exchange[z]!);
         ids.push('interzone');
       }
@@ -200,5 +250,5 @@ export function simulate(
 
   const zones: Partial<Record<ZoneId, ZoneSeries>> = {};
   models.forEach((m, z) => (zones[m.id] = series[z]!));
-  return { zones, heating, cooling, components };
+  return { zones, heating, cooling, components, convergence: { maxSweeps, unconverged, maxExchangeImbalance } };
 }
