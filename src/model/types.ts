@@ -149,4 +149,12 @@ export type TermId =
   | 'equipment'
   | 'interzone';
 
-export type ZoneId = 'perimeter' | 'core';
+/**
+ * The 8760's zones. Today's model has two (`perimeter`, `core`); the
+ * five-zone EXPERIMENT (R5, `run`'s `zones: 'five'`) splits the perimeter
+ * into one zone per face, named by the face.
+ */
+export type ZoneId = 'perimeter' | 'core' | 'perimeter-N' | 'perimeter-E' | 'perimeter-S' | 'perimeter-W';
+
+/** The 8760's zoning: today's two, or the R5 experiment's five. */
+export type Zoning = 'two' | 'five';

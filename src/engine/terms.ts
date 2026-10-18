@@ -21,7 +21,7 @@
 import { HOURS_PER_YEAR, standardPressure } from '@peasestudio/weather';
 import type { WeatherYear } from '@peasestudio/weather';
 
-import type { BuildingInput, TermId, ZoneId } from '../model/types.ts';
+import type { BuildingInput, Orientation, TermId, ZoneId, Zoning } from '../model/types.ts';
 import { ORIENTATIONS } from '../model/types.ts';
 import type { BlendedHours } from './blend.ts';
 import type { Surfaces } from './geometry.ts';
@@ -70,11 +70,24 @@ export function groundTemperature(dryBulbC: readonly number[]): { value: number;
   return Math.abs(mean - ruleOfThumb) <= 3 ? { value: ruleOfThumb, basis: 'rule-of-thumb' } : { value: mean, basis: 'site-mean' };
 }
 
+/** An open boundary between two zones' air nodes, W/K. */
+export interface ZoneLink {
+  readonly a: ZoneId;
+  readonly b: ZoneId;
+  readonly h: number;
+}
+
 export interface TermSet {
   readonly terms: readonly Term[];
-  readonly zones: Readonly<Record<ZoneId, { readonly af: number; readonly hOp: number }>>;
-  /** W/K between the two air nodes. */
+  readonly zones: Readonly<Partial<Record<ZoneId, { readonly af: number; readonly hOp: number }>>>;
+  /** W/K between the two air nodes (two-zone model). */
   readonly coupling: number;
+  /**
+   * Every zone-to-zone conductance. Absent: the two-zone model's one link,
+   * perimeter ↔ core, of `coupling`. The five-zone experiment (R5) lists
+   * each face ↔ core and each face ↔ its two neighbours across the mitre.
+   */
+  readonly links?: readonly ZoneLink[];
   /** Building outdoor + infiltration air for the latent term, m³/s hourly. */
   readonly airflow: Float64Array;
   /** Outdoor air through the coil, m³/s hourly. */
@@ -95,7 +108,13 @@ export interface TermSet {
  */
 export const INTERZONE_W_PER_M2K = 1 / (2 * 0.13);
 
-export function buildTerms(input: BuildingInput, s: Surfaces, b: BlendedHours, w: WeatherYear): TermSet {
+/** The five-zone experiment's face zones, in ORIENTATIONS order. */
+export const FACE_ZONE: Readonly<Record<Orientation, ZoneId>> = { N: 'perimeter-N', E: 'perimeter-E', S: 'perimeter-S', W: 'perimeter-W' };
+
+export function buildTerms(input: BuildingInput, s: Surfaces, b: BlendedHours, w: WeatherYear, zoning: Zoning = 'two'): TermSet {
+  // Five zones need a core to mitre against; a plan too narrow for one is
+  // one perimeter zone in either model.
+  if (zoning === 'five' && s.coreFloor > 0) return buildFiveZoneTerms(input, s, b, w);
   const n = HOURS_PER_YEAR;
   const { envelope: e } = input;
   const gfa = input.geometry.gfa;
@@ -175,6 +194,108 @@ export function buildTerms(input: BuildingInput, s: Surfaces, b: BlendedHours, w
       core: { af: s.coreFloor, hOp: hasCore ? hOp('core') : 0 },
     },
     coupling: hasCore ? INTERZONE_W_PER_M2K * s.interface : 0,
+    airflow: oa.map((q) => q + leak * (wallGross + s.roof)),
+    outdoorAir: oa,
+    rhoCp,
+    ground,
+    densityRatio,
+  };
+}
+
+/**
+ * The five-zone EXPERIMENT (owner R5, 18 October 2026): the perimeter ring
+ * split into one zone per face, corners mitred at 45° as PNNL's prototypes
+ * are zoned. Faces stay equal (geometry.ts gives each a quarter of the wall),
+ * so each face zone takes a quarter of today's perimeter floor; the
+ * perimeter/core split is today's.
+ *
+ *   face zone   its own opaque wall (to its own sol-air), its windows, the
+ *               sun through them, its wall's infiltration
+ *   by footprint / floor share (a quarter of the perimeter's each)
+ *               roof, ground, roof infiltration, people, lighting,
+ *               equipment, outdoor air
+ *   links       face ↔ core across a quarter of today's interface; face ↔
+ *               each neighbour across the mitre, d·√2 × height per corner;
+ *               both at INTERZONE_W_PER_M2K, today's conductance per m²
+ *
+ * Term ids are today's: a face's walls are `walls`, its share of the
+ * exchange is `interzone`, so the CSV's columns do not change.
+ */
+function buildFiveZoneTerms(input: BuildingInput, s: Surfaces, b: BlendedHours, w: WeatherYear): TermSet {
+  const n = HOURS_PER_YEAR;
+  const { envelope: e } = input;
+  const gfa = input.geometry.gfa;
+  const pShare = s.perimeterFloor / gfa;
+  const cShare = 1 - pShare;
+  const faceShare = pShare / 4;
+  const densityRatio = standardPressure(w.site.elevation) / 101325;
+  const rhoCp = AIR_HEAT_CAPACITY * densityRatio;
+
+  const wallSolAir = Object.fromEntries(ORIENTATIONS.map((o) => [o, new Float64Array(n)])) as Record<Orientation, Float64Array>;
+  const solarGain = Object.fromEntries(ORIENTATIONS.map((o) => [o, new Float64Array(n)])) as Record<Orientation, Float64Array>;
+  const roofSolAir = new Float64Array(n);
+  const aw = e.wallColour === 'dark' ? SOL_AIR.alphaOverHo.dark : SOL_AIR.alphaOverHo.light;
+  const ar = e.roofColour === 'dark' ? SOL_AIR.alphaOverHo.dark : SOL_AIR.alphaOverHo.light;
+  for (let i = 0; i < n; i++) {
+    const day = Math.floor(i / 24) + 1;
+    const sun = sunPosition(day, (i % 24) + 0.5, w.site.latitude, w.site.longitude, w.site.standardOffsetHours);
+    const to = w.dryBulbC[i]!;
+    for (const o of ORIENTATIONS) {
+      const irr = verticalIrradiance(sun, AZIMUTH[o], w.dniWm2[i]!, w.dhiWm2[i]!, w.ghiWm2[i]!);
+      wallSolAir[o][i] = to + aw * (irr.beam + irr.diffuse) - SOL_AIR.longwaveVertical;
+      solarGain[o][i] = s.window[o] * windowSolar(irr, e.shgc);
+    }
+    const roof = horizontalIrradiance(sun, w.dniWm2[i]!, w.dhiWm2[i]!);
+    roofSolAir[i] = to + ar * (roof.beam + roof.diffuse) - SOL_AIR.longwaveHorizontal;
+  }
+
+  const outdoor = Float64Array.from(w.dryBulbC);
+  const ground = groundTemperature(w.dryBulbC);
+  const groundTheta = new Float64Array(n).fill(ground.value);
+  const wallGross = ORIENTATIONS.reduce((a, o) => a + s.wallGross[o], 0);
+  const leak = input.leakage75 * INFILTRATION_DESIGN_PRESSURE_FACTOR;
+
+  const scaled = (series: Float64Array, factor: number) => series.map((v) => v * factor * gfa);
+  const oa = b.outdoorAir.map((v) => v * gfa);
+  const supply = new Float64Array(n).fill(input.supplyAirC);
+  const terms: Term[] = [];
+  const zonesWith: [ZoneId, number][] = [...ORIENTATIONS.map((o) => [FACE_ZONE[o], faceShare] as [ZoneId, number]), ['core', cShare]];
+
+  for (const o of ORIENTATIONS) {
+    const zone = FACE_ZONE[o];
+    terms.push({ id: 'walls', zone, path: 'opaque', h: e.uWall * s.wallOpaque[o], theta: wallSolAir[o] });
+    terms.push({ id: 'windows', zone, path: 'window', h: e.uWindow * s.window[o], theta: outdoor });
+    terms.push({ id: 'solar', zone, gain: solarGain[o], node: 'solar' });
+  }
+  for (const [zone, share] of zonesWith) {
+    terms.push({ id: 'roof', zone, path: 'opaque', h: e.uRoof * s.roof * share, theta: roofSolAir });
+    terms.push({ id: 'ground', zone, path: 'opaque', h: e.uGround * s.ground * share, theta: groundTheta });
+    terms.push({ id: 'people', zone, gain: scaled(b.people, share), node: 'internal' });
+    terms.push({ id: 'lighting', zone, gain: scaled(b.lighting, share), node: 'internal' });
+    terms.push({ id: 'equipment', zone, gain: scaled(b.equipment, share), node: 'internal' });
+  }
+  for (const o of ORIENTATIONS) {
+    terms.push({ id: 'infiltration', zone: FACE_ZONE[o], path: 'ventilation', h: rhoCp * leak * (s.wallGross[o] + s.roof * faceShare), theta: outdoor });
+  }
+  terms.push({ id: 'infiltration', zone: 'core', path: 'ventilation', h: rhoCp * leak * s.roof * cShare, theta: outdoor });
+  for (const [zone, share] of zonesWith) {
+    terms.push({ id: 'ventilation', zone, path: 'ventilation', h: oa.map((q) => rhoCp * q * share), theta: supply });
+  }
+
+  const hOp = (zone: ZoneId) => terms.filter((t) => t.zone === zone && t.path === 'opaque').reduce((a, t) => a + (t.h as number), 0);
+  const zones: Partial<Record<ZoneId, { af: number; hOp: number }>> = { core: { af: s.coreFloor, hOp: hOp('core') } };
+  for (const o of ORIENTATIONS) zones[FACE_ZONE[o]] = { af: s.perimeterFloor / 4, hOp: hOp(FACE_ZONE[o]) };
+
+  const toCore = (INTERZONE_W_PER_M2K * s.interface) / 4;
+  const corner = INTERZONE_W_PER_M2K * s.perimeterDepth * Math.SQRT2 * s.height;
+  const links: ZoneLink[] = ORIENTATIONS.map((o) => ({ a: FACE_ZONE[o], b: 'core' as ZoneId, h: toCore }));
+  for (let k = 0; k < 4; k++) links.push({ a: FACE_ZONE[ORIENTATIONS[k]!], b: FACE_ZONE[ORIENTATIONS[(k + 1) % 4]!], h: corner });
+
+  return {
+    terms,
+    zones,
+    coupling: INTERZONE_W_PER_M2K * s.interface,
+    links,
     airflow: oa.map((q) => q + leak * (wallGross + s.roof)),
     outdoorAir: oa,
     rhoCp,

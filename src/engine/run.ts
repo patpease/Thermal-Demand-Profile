@@ -11,13 +11,13 @@
 import { HOURS_PER_YEAR, humidityRatioFromDewPoint, humidityRatioFromRh, yearProblems } from '@peasestudio/weather';
 import type { WeatherYear } from '@peasestudio/weather';
 
-import type { BuildingInput, TermId, ZoneId } from '../model/types.ts';
+import type { BuildingInput, TermId, ZoneId, Zoning } from '../model/types.ts';
 import { blend } from './blend.ts';
 import { dhwLoads } from './dhw.ts';
-import { surfaces } from './geometry.ts';
+import { PERIMETER_DEPTH_M, surfaces } from './geometry.ts';
 import type { Surfaces } from './geometry.ts';
 import { simulate } from './simulate.ts';
-import type { ZoneSeries } from './simulate.ts';
+import type { SimulationResult, ZoneSeries } from './simulate.ts';
 import { buildTerms, LATENT_FACTOR } from './terms.ts';
 
 export const ENGINE_VERSION = '0.2.0';
@@ -48,17 +48,30 @@ export interface Profile {
   readonly surfaces: Surfaces;
   readonly ground: { readonly value: number; readonly basis: 'rule-of-thumb' | 'site-mean' };
   readonly warnings: readonly string[];
+  /** The within-hour zone coupling solve (see simulate.ts). */
+  readonly convergence: SimulationResult['convergence'];
+}
+
+/**
+ * EXPERIMENT options (owner R5, 18 October 2026), never set by the app, the
+ * API or the CSV: the defaults are the shipped model.
+ */
+export interface RunOptions {
+  /** 'two' (perimeter ring + core, the shipped model) or 'five' (a zone per face + core). */
+  readonly zones?: Zoning;
+  /** Perimeter depth, m. Default 15 ft (90.1 Appendix G). */
+  readonly perimeterDepthM?: number;
 }
 
 export class WeatherError extends Error {}
 
-export function run(input: BuildingInput, weather: WeatherYear): Profile {
+export function run(input: BuildingInput, weather: WeatherYear, options: RunOptions = {}): Profile {
   const problems = yearProblems(weather);
   if (problems.length > 0) throw new WeatherError(`The weather year is not usable: ${problems[0]}`);
   const n = HOURS_PER_YEAR;
-  const s = surfaces(input.geometry);
+  const s = surfaces(input.geometry, options.perimeterDepthM ?? PERIMETER_DEPTH_M);
   const b = blend(input.mix, weather.firstWeekday);
-  const set = buildTerms(input, s, b, weather);
+  const set = buildTerms(input, s, b, weather, options.zones ?? 'two');
   const sim = simulate(set, input.mass, weather.dryBulbC, b.heatSet, b.coolSet);
 
   // The air-handling coil (owner, 15 October 2026): outdoor air, after any
@@ -70,11 +83,19 @@ export function run(input: BuildingInput, weather: WeatherYear): Profile {
   const perim = sim.zones.perimeter;
   const core = sim.zones.core;
   const share = s.perimeterFloor / input.geometry.gfa;
+  // Five zones: the return air is the floor-weighted mean of every zone's.
+  const weighted = Object.entries(sim.zones).map(([id, z]) => ({ z: z!, af: set.zones[id as ZoneId]!.af }));
+  const afTotal = weighted.reduce((a, x) => a + x.af, 0);
+  const returnAir = (i: number) => weighted.reduce((a, x) => a + x.af * x.z.airTemperature[i]!, 0) / afTotal;
   for (let i = 0; i < n; i++) {
     const q = set.outdoorAir[i]!;
     if (q <= 0) continue;
     const te = weather.dryBulbC[i]!;
-    const ret = core ? share * perim!.airTemperature[i]! + (1 - share) * core.airTemperature[i]! : perim!.airTemperature[i]!;
+    const ret = perim
+      ? core
+        ? share * perim.airTemperature[i]! + (1 - share) * core.airTemperature[i]!
+        : perim.airTemperature[i]!
+      : returnAir(i);
     const entering = te + input.heatRecovery * (ret - te);
     const load = set.rhoCp * q * (input.supplyAirC - entering);
     if (load > 0) coilHeating[i] = load;
@@ -117,5 +138,6 @@ export function run(input: BuildingInput, weather: WeatherYear): Profile {
     surfaces: s,
     ground: set.ground,
     warnings: s.warnings,
+    convergence: sim.convergence,
   };
 }
