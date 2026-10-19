@@ -147,7 +147,7 @@ reaches for a default.
   (55 °F); heating or cooling it to supply is the coil's load, beside the
   zones', never netted. This is what makes simultaneous load real: on the
   test office 560 h and 0.8 kWh/m² on two zones (518 h and 0.7 before the
-  warm-up; 894 h on five zones),
+  warm-up; 894 h on five zones; 1,529 h since the R9 setpoints),
   mostly spring and autumn.
 - **Morning warm-up** (`blend.ts`, owner 18 Oct 2026): the
   `control.warmupHours` (2, `WARMUP` in `model/defaults.ts`: PNNL-23269
@@ -176,7 +176,8 @@ reaches for a default.
   is every zone plus the coil at the ONE worst hour** (owner), never each
   zone's own peak added (that runs 15–50% higher; `tests/fiveZones.test.ts`).
   A zone heating while another cools is simultaneous load, never netted:
-  on the test office 894 h (560 h on two zones), HRC 14.4 tons (11.3).
+  on the test office 894 h (560 h on two zones), HRC 14.4 tons (11.3);
+  with the R9 setpoints 1,529 h and 16.4 tons.
   `docs/experiments/five-zones.md` compares the two.
 - **Attribution**: a heating hour is shared among terms carrying heat out,
   a cooling hour among terms carrying heat in, pro rata — components sum to
@@ -347,14 +348,18 @@ Found here:
 - **Coupling zones by an explicit gain oscillates.** The interzone exchange
   is a conductance on the air node to the neighbour's temperature, so each
   zone is implicit in its own air and only the neighbour's is iterated.
-- **The 8760's heating peak is above the design day.** On the test office
-  1,144 kW against ASHRAE's 850 kW (five zones; 1,188 on two, 1,482 before
-  the 2 h warm-up): the
-  morning recovery from the 60 °F setback, which the steady-state method
-  leaves out by design. Every coincident peak is a Monday, after the weekend
-  setback (R4); Mondays left out, the warm-up brings heating to 0.95 of
-  design. Cooling: 1,416 kW against 1,323 kW (1,640 before). Both are shown,
-  labelled (rule 5); the gap is a fact about setback, not a bug.
+- **The 8760's peak above the design day was the setback, not a bug.**
+  With the old 60 °F / 85 °F archetype setback the test office's coincident
+  heating was 1,144 kW against ASHRAE's 850 kW, cooling 1,416 against
+  1,323 kW, every one a Monday morning recovering from the weekend (R4) —
+  which the steady-state and RTS methods leave out by design (RTS holds the
+  room at one temperature all day: Spitler, Fisher and Pedersen 1997, R8).
+  The owner's setpoints (R9, 19 Oct 2026: commercial 72/70 °F heating,
+  74/76 °F cooling; hospital 72 °F both, hotel 72/74 °F, year round) put
+  it at 738 kW against 884 kW heating (0.84) and 1,305 against 1,354 kW
+  cooling (0.96), no longer a Monday; Atlanta 0.87 / 0.96
+  (`npm run experiment:peak-weather`). Both stay shown, labelled (rule 5).
+  A deeper setback a user types in will bring the recovery back.
 - **A fine grid search for τb/τd took 8 s a month.** Coarse-to-fine (three
   passes) gives the same answer in milliseconds. On Boston 2024 ERA5 the fit
   lands within 0.03 (τb) and 0.09 (τd) of the published DDY's July and August.

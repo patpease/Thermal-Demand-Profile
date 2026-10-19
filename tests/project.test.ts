@@ -17,7 +17,8 @@ describe('resolveProject', () => {
     expect(r.sources['geometry.gfa']?.kind).toBe('example');
     expect(r.sources['mix.0.latentPerPerson']?.kind).toBe('example');
     expect(r.sources['mix.0.lighting']?.kind).toBe('cited');
-    expect(r.sources['mix.0.heatOccupied']?.kind).toBe('archetype');
+    expect(r.sources['mix.0.heatOccupied']?.kind).toBe('tool'); // the owner's setpoint (R9), chipped "default"
+    expect(resolveProject({ ...EXAMPLE_PROJECT, mix: [{ id: 'single-family', pct: 100, overrides: {} }], example: [] }).sources['mix.0.heatOccupied']?.kind).toBe('archetype');
   });
 
   it('drops the example chip from a field once it is edited', () => {

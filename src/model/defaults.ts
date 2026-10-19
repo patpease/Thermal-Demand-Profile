@@ -6,7 +6,7 @@
  * unknown one (CLAUDE.md rule 8). The engine needs a number either way, so a
  * missing value enters as 0 and the run carries the list.
  */
-import { buildingType, ARCHETYPE_SOURCE, COMMERCIAL, COMMERCIAL_SETPOINT_SOURCE, DHW_PROFILES } from './buildingTypes.ts';
+import { buildingType, ARCHETYPE_SOURCE, SETPOINT_SOURCES, DHW_PROFILES } from './buildingTypes.ts';
 import { PEOPLE_DEFAULT, peopleW, TABLE_1_SOURCE } from './ch18Gains.ts';
 import { GAIN_PRESETS } from './generated/gainPresets.ts';
 import { DHW_PNNL, DHW_PNNL_SOURCE } from './generated/dhwPnnl.ts';
@@ -173,7 +173,7 @@ export function typeDefaults(id: BuildingTypeId, zone: ClimateZone, share = 1): 
       'equipment.density': g.miscEquipment.citation,
       'equipment.schedule': g.schedules.miscEquipment.source,
       gains: t.gainNote ?? `Heat Balance Studio gain sheet, ${g.label}`,
-      control: t.setpoints === COMMERCIAL ? COMMERCIAL_SETPOINT_SOURCE : ARCHETYPE_SOURCE,
+      control: SETPOINT_SOURCES.get(t.setpoints) ?? ARCHETYPE_SOURCE,
       'control.warmupHours': WARMUP.source,
       weekend: ARCHETYPE_SOURCE,
       ventilation: VENTILATION_62_1_OFFICE.source,
