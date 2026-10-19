@@ -16,6 +16,7 @@
  * No React: the share link (phase 08) and the API (08b) resolve the same way.
  */
 import type { RoofConstructionId, WallConstructionId } from './constructions.ts';
+import { ARCHETYPE_SOURCE } from './buildingTypes.ts';
 import { COUNTY_SOURCE } from './countyZone.ts';
 import { CONSTRUCTION_BY_MASS, HEAT_RECOVERY, LEAKAGE_GRADES, leakage75, typeDefaults } from './defaults.ts';
 import type { BuildingInput, BuildingTypeId, MassClass, SurfaceColour, TypeParams } from './types.ts';
@@ -264,7 +265,9 @@ const OVERRIDE_PATH: Record<OverrideKey, string> = {
   coolSetback: 'control',
 };
 
-const kindOf = (path: string): SourceKind => (path === 'control' || path === 'weekend' || path === 'dhw.profile' ? 'archetype' : 'cited');
+/** An archetype field whose value the owner has since set (R9's setpoints) is a default assumption, chipped "default". */
+const kindOf = (path: string, text: string): SourceKind =>
+  path === 'control' || path === 'weekend' || path === 'dhw.profile' ? (text === ARCHETYPE_SOURCE ? 'archetype' : 'tool') : 'cited';
 
 /** The type's resolved parameters with the user's overrides applied, and each field's source. */
 export function resolveType(entry: MixEntry, zone: ClimateZone, isExample: (k: OverrideKey) => boolean = () => false) {
@@ -298,7 +301,7 @@ export function resolveType(entry: MixEntry, zone: ClimateZone, isExample: (k: O
     else if (d.missing.includes(path)) {
       sources[k] = { kind: 'missing', text: MISSING_TEXT };
       missing.push(k);
-    } else sources[k] = { kind: kindOf(path), text: d.sources[path] ?? '' };
+    } else sources[k] = { kind: kindOf(path, d.sources[path] ?? ''), text: d.sources[path] ?? '' };
   }
   return { params, sources, missing };
 }

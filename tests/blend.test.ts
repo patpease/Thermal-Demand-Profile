@@ -34,7 +34,7 @@ describe('the type mix (D14)', () => {
     expect(b.occupied[mondayNoon]).toBe(1);
     expect(b.occupied[saturdayNoon]).toBe(0);
     expect(b.outdoorAir[saturdayNoon]).toBe(0);
-    expect(b.heatSet[saturdayNoon]).toBe(15.6);
+    expect(b.heatSet[saturdayNoon]).toBeCloseTo(((70 - 32) * 5) / 9, 12); // 70 °F (owner, 19 Oct 2026)
   });
 
   it('ventilates for design occupancy on the HVAC schedule (62.1 VRP)', () => {

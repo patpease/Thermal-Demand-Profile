@@ -30,8 +30,23 @@ export interface BuildingType {
 const hours = (from: number, to: number): DayProfile => Array.from({ length: 24 }, (_, h) => (h >= from && h < to ? 1 : 0));
 const ALWAYS: DayProfile = new Array<number>(24).fill(1);
 
-const COMMERCIAL = { heatOccupied: 21, coolOccupied: 24, heatSetback: 15.6, coolSetback: 29.4 };
-const ALWAYS_OCCUPIED = { heatOccupied: 21, coolOccupied: 24, heatSetback: 21, coolSetback: 24 };
+const fToC = (f: number) => ((f - 32) * 5) / 9;
+/**
+ * Owner, 19 Oct 2026: heating 72 °F occupied / 70 °F setback, cooling
+ * 74 °F / 76 °F — less efficient than a deep setback, but typical in
+ * practice, and a sound basis for thermal demand. Hospitals hold 72 °F for
+ * both, year round; hotels 72 / 74 °F, year round. Each set carries its own
+ * source line, which `defaults.ts` chips; homes keep the archetype's.
+ */
+export const COMMERCIAL = { heatOccupied: fToC(72), coolOccupied: fToC(74), heatSetback: fToC(70), coolSetback: fToC(76) };
+const HOSPITAL = { heatOccupied: fToC(72), coolOccupied: fToC(72), heatSetback: fToC(72), coolSetback: fToC(72) };
+const HOTEL = { heatOccupied: fToC(72), coolOccupied: fToC(74), heatSetback: fToC(72), coolSetback: fToC(74) };
+const OWNER = 'Owner decision (19 Oct 2026), typical practice:';
+export const SETPOINT_SOURCES: ReadonlyMap<object, string> = new Map<object, string>([
+  [COMMERCIAL, `${OWNER} 72/70 °F heating, 74/76 °F cooling, occupied/setback`],
+  [HOSPITAL, `${OWNER} 72 °F heating and cooling, year round`],
+  [HOTEL, `${OWNER} 72 °F heating, 74 °F cooling, year round`],
+]);
 const HOME = { heatOccupied: 20.5, coolOccupied: 24.5, heatSetback: 20.5, coolSetback: 24.5 };
 
 /** Source line for what came from Thermal Network Studio's archetypes. */
@@ -65,9 +80,9 @@ export const BUILDING_TYPES: readonly BuildingType[] = Object.freeze([
   { id: 'supermarket', label: 'Supermarket', sector: 'commercial', stock: comstock('Grocery'), gainPreset: 'retail-standalone', gainNote: 'Standalone Retail gains: PNNL publishes no supermarket model, and refrigeration is process cooling (v2).', hvac: hours(7, 22), weekend: 'same', setpoints: COMMERCIAL, dhwProfile: 'daytime' },
   { id: 'school-primary', label: 'Primary school', sector: 'commercial', stock: comstock('PrimarySchool'), gainPreset: 'school-primary', gainNote: null, hvac: hours(6, 21), weekend: 'setback', setpoints: COMMERCIAL, dhwProfile: 'daytime' },
   { id: 'school-secondary', label: 'Secondary school or college', sector: 'commercial', stock: comstock('SecondarySchool'), gainPreset: 'school-secondary', gainNote: null, hvac: hours(6, 21), weekend: 'setback', setpoints: COMMERCIAL, dhwProfile: 'daytime' },
-  { id: 'hospital', label: 'Hospital', sector: 'commercial', stock: comstock('Hospital'), gainPreset: 'hospital', gainNote: null, hvac: ALWAYS, weekend: 'same', setpoints: ALWAYS_OCCUPIED, dhwProfile: 'continuous' },
+  { id: 'hospital', label: 'Hospital', sector: 'commercial', stock: comstock('Hospital'), gainPreset: 'hospital', gainNote: null, hvac: ALWAYS, weekend: 'same', setpoints: HOSPITAL, dhwProfile: 'continuous' },
   { id: 'outpatient', label: 'Outpatient clinic', sector: 'commercial', stock: comstock('Outpatient'), gainPreset: 'healthcare-outpatient', gainNote: null, hvac: hours(5, 22), weekend: 'setback', setpoints: COMMERCIAL, dhwProfile: 'daytime' },
-  { id: 'hotel', label: 'Hotel', sector: 'commercial', stock: comstock('SmallHotel', 'LargeHotel'), gainPreset: 'hotel-large', gainNote: null, hvac: ALWAYS, weekend: 'same', setpoints: ALWAYS_OCCUPIED, dhwProfile: 'continuous' },
+  { id: 'hotel', label: 'Hotel', sector: 'commercial', stock: comstock('SmallHotel', 'LargeHotel'), gainPreset: 'hotel-large', gainNote: null, hvac: ALWAYS, weekend: 'same', setpoints: HOTEL, dhwProfile: 'continuous' },
   { id: 'warehouse', label: 'Warehouse', sector: 'commercial', stock: comstock('Warehouse'), gainPreset: 'warehouse', gainNote: null, hvac: hours(6, 18), weekend: 'setback', setpoints: COMMERCIAL, dhwProfile: 'daytime' },
 ] satisfies BuildingType[]);
 

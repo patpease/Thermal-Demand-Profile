@@ -99,10 +99,10 @@ describe('the 8760 (five-zone 5R1C, the default)', () => {
       dhw: Number(kwhPerM2(p.dhw).toFixed(2)),
     }).toMatchInlineSnapshot(`
       {
-        "coolingLatent": 8.9,
-        "coolingSensible": 47.7,
+        "coolingLatent": 10.9,
+        "coolingSensible": 57.1,
         "dhw": 2.7,
-        "heating": 14,
+        "heating": 21.1,
       }
     `);
   });
