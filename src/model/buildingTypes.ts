@@ -30,7 +30,15 @@ export interface BuildingType {
 const hours = (from: number, to: number): DayProfile => Array.from({ length: 24 }, (_, h) => (h >= from && h < to ? 1 : 0));
 const ALWAYS: DayProfile = new Array<number>(24).fill(1);
 
-const COMMERCIAL = { heatOccupied: 21, coolOccupied: 24, heatSetback: 15.6, coolSetback: 29.4 };
+const fToC = (f: number) => ((f - 32) * 5) / 9;
+/**
+ * Owner, 19 Oct 2026: heating 72 °F occupied / 70 °F setback, cooling
+ * 74 °F / 76 °F — less efficient than a deep setback, but typical in
+ * practice, and a sound basis for thermal demand. Exported so `defaults.ts`
+ * can chip it with its own source.
+ */
+export const COMMERCIAL = { heatOccupied: fToC(72), coolOccupied: fToC(74), heatSetback: fToC(70), coolSetback: fToC(76) };
+export const COMMERCIAL_SETPOINT_SOURCE = 'Owner decision (19 Oct 2026): 72/70 °F heating, 74/76 °F cooling, occupied/setback — typical practice';
 const ALWAYS_OCCUPIED = { heatOccupied: 21, coolOccupied: 24, heatSetback: 21, coolSetback: 24 };
 const HOME = { heatOccupied: 20.5, coolOccupied: 24.5, heatSetback: 20.5, coolSetback: 24.5 };
 

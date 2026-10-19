@@ -113,7 +113,7 @@ for (const [wName, w] of Object.entries(weathers)) {
   L.push('| Heating | Coincident hour | Dry bulb that hour | Day min / mean | Prior 24 h mean | Design day | Steady state at that hour | Weather part | Dynamic part | 8760 coincident |', '|---|---|--:|--:|--:|--:|--:|--:|--:|--:|');
   for (const [v, r] of Object.entries(rows)) {
     const h = r.heat;
-    L.push(`| ${v} | ${h.when} | ${F(h.hourDb).toFixed(1)} °F | ${F(h.dayMin).toFixed(1)} / ${F(h.dayMean).toFixed(1)} °F | ${F(h.prior24Mean).toFixed(1)} °F | ${kBtuh(h.design).toFixed(0)} kBtu/h | ${kBtuh(h.atActual).toFixed(0)} kBtu/h | ${(kBtuh(h.atActual - h.design) >= 0 ? '+' : '') + kBtuh(h.atActual - h.design).toFixed(0)} | +${kBtuh(h.coincident - h.atActual).toFixed(0)} | ${kBtuh(h.coincident).toFixed(0)} kBtu/h |`);
+    L.push(`| ${v} | ${h.when} | ${F(h.hourDb).toFixed(1)} °F | ${F(h.dayMin).toFixed(1)} / ${F(h.dayMean).toFixed(1)} °F | ${F(h.prior24Mean).toFixed(1)} °F | ${kBtuh(h.design).toFixed(0)} kBtu/h | ${kBtuh(h.atActual).toFixed(0)} kBtu/h | ${(kBtuh(h.atActual - h.design) >= 0 ? '+' : '') + kBtuh(h.atActual - h.design).toFixed(0)} | ${(kBtuh(h.coincident - h.atActual) >= 0 ? "+" : "") + kBtuh(h.coincident - h.atActual).toFixed(0)} | ${kBtuh(h.coincident).toFixed(0)} kBtu/h |`);
   }
   const c0 = rows['no warm-up']!.cool;
   L.push('', `**Cooling design day:** ${MONTHS[c0.designMonth - 1]}, ${F(c0.designMax).toFixed(1)} °F max, ${dF(c0.designRange).toFixed(1)} °F range, ${F(c0.designWb).toFixed(1)} °F MCWB, peak at ${String(c0.designPeakHour).padStart(2, '0')}:00. The year's hottest hour is ${F(c0.yearMax).toFixed(1)} °F.`, '');

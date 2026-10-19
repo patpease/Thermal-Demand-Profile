@@ -127,7 +127,7 @@ describe('the MCP server (/mcp)', () => {
       result: { content: ({ type: 'text'; text: string } | { type: 'resource'; resource: { mimeType: string; text: string } })[] };
     };
     const [summary, csv] = r.result.content;
-    expect(summary?.type === 'text' && summary.text).toMatch(/run-1: .*zone 5A.*Design-day heating 2,9\d\d kBtu\/h/);
+    expect(summary?.type === 'text' && summary.text).toMatch(/run-1: .*zone 5A.*Design-day heating 3,0\d\d kBtu\/h/);
     expect(csv?.type === 'resource' && csv.resource.mimeType).toBe('text/csv');
     expect(csv?.type === 'resource' && csv.resource.text.split('\n').filter((l) => l.startsWith('run-1,'))).toHaveLength(8760);
   });
