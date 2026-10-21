@@ -18,7 +18,7 @@
 import type { RoofConstructionId, WallConstructionId } from './constructions.ts';
 import { ARCHETYPE_SOURCE } from './buildingTypes.ts';
 import { COUNTY_SOURCE } from './countyZone.ts';
-import { CONSTRUCTION_BY_MASS, HEAT_RECOVERY, LEAKAGE_GRADES, leakage75, typeDefaults } from './defaults.ts';
+import { CONSTRUCTION_BY_MASS, designOutdoorAir, HEAT_RECOVERY, SUPPLY_AIR_SOURCE, LEAKAGE_GRADES, leakage75, typeDefaults } from './defaults.ts';
 import type { BuildingInput, BuildingTypeId, MassClass, SurfaceColour, TypeParams } from './types.ts';
 import type { ClimateZone } from './zones.ts';
 
@@ -37,6 +37,8 @@ export interface TypeOverrides {
   readonly coolOccupied?: number;
   readonly heatSetback?: number;
   readonly coolSetback?: number;
+  /** Supply air, m³/s per m² (R12). Left out: the outdoor air, recomputed from this type's people. */
+  readonly supplyAir?: number;
 }
 export type OverrideKey = keyof TypeOverrides;
 
@@ -263,18 +265,27 @@ const OVERRIDE_PATH: Record<OverrideKey, string> = {
   coolOccupied: 'control',
   heatSetback: 'control',
   coolSetback: 'control',
+  supplyAir: 'ventilation.supplyPerArea',
 };
 
 /** An archetype field whose value the owner has since set (R9's setpoints) is a default assumption, chipped "default". */
 const kindOf = (path: string, text: string): SourceKind =>
-  path === 'control' || path === 'weekend' || path === 'dhw.profile' ? (text === ARCHETYPE_SOURCE ? 'archetype' : 'tool') : 'cited';
+  path === 'ventilation.supplyPerArea'
+    ? text === SUPPLY_AIR_SOURCE
+      ? 'derived'
+      : 'tool'
+    : path === 'control' || path === 'weekend' || path === 'dhw.profile'
+      ? text === ARCHETYPE_SOURCE
+        ? 'archetype'
+        : 'tool'
+      : 'cited';
 
 /** The type's resolved parameters with the user's overrides applied, and each field's source. */
 export function resolveType(entry: MixEntry, zone: ClimateZone, isExample: (k: OverrideKey) => boolean = () => false) {
   const d = typeDefaults(entry.id, zone, entry.pct / 100);
   const o = entry.overrides;
   const p = d.params;
-  const params: TypeParams = {
+  let params: TypeParams = {
     ...p,
     occupancy: {
       ...p.occupancy,
@@ -293,6 +304,10 @@ export function resolveType(entry: MixEntry, zone: ClimateZone, isExample: (k: O
     },
     dhw: { ...p.dhw, annualKWhPerM2: o.dhwKWhPerM2 ?? p.dhw.annualKWhPerM2 },
   };
+  // Not given, the supply is the outdoor air of THESE people (an edited
+  // area per person moves it), as the tool has always supplied (R12).
+  const derived = d.sources['ventilation.supplyPerArea'] === SUPPLY_AIR_SOURCE;
+  params = { ...params, ventilation: { ...params.ventilation, supplyPerArea: o.supplyAir ?? (derived ? designOutdoorAir(params) : p.ventilation.supplyPerArea) } };
   const sources: Record<OverrideKey, FieldSource> = {} as Record<OverrideKey, FieldSource>;
   const missing: OverrideKey[] = [];
   for (const k of Object.keys(OVERRIDE_PATH) as OverrideKey[]) {

@@ -76,8 +76,14 @@ export interface TypeParams {
      */
     readonly warmupHours: number;
   };
-  /** ASHRAE 62.1 ventilation rate procedure: Rp × people + Ra × area, m³/s. */
-  readonly ventilation: { readonly perPerson: number; readonly perArea: number };
+  /**
+   * ASHRAE 62.1 ventilation rate procedure: Rp × people + Ra × area, m³/s.
+   * `supplyPerArea`, m³/s per m², is the air delivered to the zones at the
+   * supply temperature on the HVAC schedule (R12). It is never less than the
+   * outdoor air: the engine takes the larger, and any excess is return air
+   * recirculated through the coil.
+   */
+  readonly ventilation: { readonly perPerson: number; readonly perArea: number; readonly supplyPerArea: number };
   readonly dhw: {
     /** kWh per m² of this type's floor per year, thermal. */
     readonly annualKWhPerM2: number;

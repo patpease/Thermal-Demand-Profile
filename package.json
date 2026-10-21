@@ -32,7 +32,8 @@
     "import:dhw": "node scripts/dhw/import.ts",
     "experiment:optimal-start": "node scripts/experiments/optimal-start.ts",
     "experiment:peak-weather": "node scripts/experiments/peak-weather.ts",
-    "experiment:five-zones": "node scripts/experiments/five-zones.ts"
+    "experiment:five-zones": "node scripts/experiments/five-zones.ts",
+    "experiment:hospital-reheat": "node scripts/experiments/hospital-reheat.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",

@@ -182,6 +182,16 @@ reaches for a default.
 - **Attribution**: a heating hour is shared among terms carrying heat out,
   a cooling hour among terms carrying heat in, pro rata — components sum to
   totals by construction.
+- **Supply airflow** (owner R12, 21 Oct 2026; `ventilation.supplyPerArea`):
+  the outdoor air for every type (chip "derived"), except the hospital's
+  1 cfm/ft² with 0.5 cfm/ft² outdoor air (roughly ASHRAE 170). Above the
+  outdoor air the rest is return air: every zone takes the whole supply at
+  55 °F and reheats what it does not need; the coil takes the HOUR'S mixed
+  air (`coil.mixedAirC`) to 55 °F; never netted. Design heating does not
+  move with it while the mix is below 55 °F (zone reheat up, coil down by
+  the same); RTS nets it at the block, so the 8760's cooling runs above the
+  design day (hospital, Boston: 1,188 against 931 tons). R11 (equipment on
+  the perimeter only) was tried and dropped: alone it lowered heating.
 - **Latent** (`run.ts`): outdoor air + infiltration against 50% RH at the
   cooling setpoint (Ch. 18's 3010 W per L/s per kg/kg), plus people; never
   negative; no latent recovery.

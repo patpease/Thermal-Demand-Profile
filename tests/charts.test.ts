@@ -153,3 +153,15 @@ describe('frequency bins and the zoomed year (phase 07 follow-up)', () => {
     expect(d.energy.dhw).toBeCloseTo(sum(p.dhw.slice(480, 504)), 6);
   });
 });
+
+describe('the year carries hot water (R10)', () => {
+  it('gives each day its hot water peak beside heating and cooling', async () => {
+    const { dailyPeaks } = await import('../src/charts/data');
+    const { run } = await import('../src/engine/run');
+    const { boston2024, bostonOffice } = await import('./helpers/fixtures');
+    const p = run(bostonOffice(), boston2024());
+    const d = dailyPeaks(p);
+    expect(d.dhw).toHaveLength(365);
+    expect(Math.max(...d.dhw)).toBeCloseTo(Math.max(...p.dhw), 9);
+  });
+});

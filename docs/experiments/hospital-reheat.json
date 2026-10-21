@@ -1,0 +1,118 @@
+{
+  "Boston 2024 (ERA5)": {
+    "before: office 62.1 outdoor air, supply = outdoor air": {
+      "heating": 39.8588485211435,
+      "coreHeating": 0,
+      "cooling": 115.92000746873268,
+      "coilHeating": 20.178200582311607,
+      "coilCooling": 13.87561840727089,
+      "simHours": 5215,
+      "simEnergy": 16.57146993463511,
+      "hrcTons": 12.54091627093484,
+      "designHeat": 2871.2851905963475,
+      "coincidentHeat": 2387.067036674112,
+      "designCool": 419.416507173872,
+      "coincidentCool": 395.5161123430714
+    },
+    "after: 0.5 cfm/ft² outdoor, 1.0 cfm/ft² supply (default)": {
+      "heating": 418.07607185395403,
+      "coreHeating": 198.94675979377888,
+      "cooling": 244.13314123506711,
+      "coilHeating": 30.07791975533924,
+      "coilCooling": 242.01114880508487,
+      "simHours": 6723,
+      "simEnergy": 176.7696560813908,
+      "hrcTons": 155.0689223390647,
+      "designHeat": 9647.048547989569,
+      "coincidentHeat": 9633.818812975804,
+      "designCool": 930.990256211509,
+      "coincidentCool": 1188.378205460417
+    },
+    "sensitivity: supply 0.75 cfm/ft²": {
+      "heating": 338.01017989355967,
+      "coreHeating": 133.09165061554077,
+      "cooling": 164.06724927467235,
+      "coilHeating": 71.85272890227245,
+      "coilCooling": 157.09415744433613,
+      "simHours": 5562,
+      "simEnergy": 96.70376412099716,
+      "hrcTons": 93.93441809694669,
+      "designHeat": 9647.04854798957,
+      "coincidentHeat": 9633.818812975811,
+      "designCool": 930.990256211509,
+      "coincidentCool": 1114.4575519146958
+    },
+    "sensitivity: supply 1.25 cfm/ft²": {
+      "heating": 521.6936472267854,
+      "coreHeating": 264.8018689720164,
+      "cooling": 347.7507166078971,
+      "coilHeating": 8.822792486120308,
+      "coilCooling": 347.44782204354556,
+      "simHours": 7865,
+      "simEnergy": 280.3872314542213,
+      "hrcTons": 228.18564866908858,
+      "designHeat": 9647.048547989569,
+      "coincidentHeat": 9633.818812975813,
+      "designCool": 930.9902562115091,
+      "coincidentCool": 1276.1548154088964
+    }
+  },
+  "Atlanta TMY3": {
+    "before: office 62.1 outdoor air, supply = outdoor air": {
+      "heating": 17.918242927918694,
+      "coreHeating": 0,
+      "cooling": 147.31538758444353,
+      "coilHeating": 8.882209197410196,
+      "coilCooling": 24.139523659927587,
+      "simHours": 3163,
+      "simEnergy": 8.466615066134048,
+      "hrcTons": 13.288728562145975,
+      "designHeat": 2413.7325040334063,
+      "coincidentHeat": 2220.0300206845086,
+      "designCool": 412.00162595387536,
+      "coincidentCool": 395.826600270148
+    },
+    "after: 0.5 cfm/ft² outdoor, 1.0 cfm/ft² supply (default)": {
+      "heating": 350.16523568189945,
+      "coreHeating": 188.00210059822624,
+      "cooling": 357.2769747605628,
+      "coilHeating": 9.347533776157647,
+      "coilCooling": 354.2471730059766,
+      "simHours": 7986,
+      "simEnergy": 227.42606497952175,
+      "hrcTons": 151.56636909531716,
+      "designHeat": 8039.696976834372,
+      "coincidentHeat": 9034.270238639507,
+      "designCool": 901.0035162721409,
+      "coincidentCool": 1070.633780935177
+    },
+    "sensitivity: supply 0.75 cfm/ft²": {
+      "heating": 251.92541671638472,
+      "coreHeating": 124.44119950402079,
+      "cooling": 259.03715579504575,
+      "coilHeating": 26.639308584448997,
+      "coilCooling": 249.26073581220166,
+      "simHours": 7183,
+      "simEnergy": 129.18624601400427,
+      "hrcTons": 85.31698883425948,
+      "designHeat": 8039.696976834372,
+      "coincidentHeat": 9034.27023863949,
+      "designCool": 901.0035162721409,
+      "coincidentCool": 1005.2164174322546
+    },
+    "sensitivity: supply 1.25 cfm/ft²": {
+      "heating": 462.8579655972251,
+      "coreHeating": 251.5630016924327,
+      "cooling": 469.9697046758852,
+      "coilHeating": 2.2756950720383746,
+      "coilCooling": 469.4535463039166,
+      "simHours": 8457,
+      "simEnergy": 340.11879489483977,
+      "hrcTons": 222.33104784680623,
+      "designHeat": 8039.696976834372,
+      "coincidentHeat": 9034.270238639509,
+      "designCool": 901.0035162721409,
+      "coincidentCool": 1151.7530199425778
+    }
+  }
+}

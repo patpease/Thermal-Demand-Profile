@@ -51,6 +51,13 @@ export const GAIN_FIELDS: Record<OverrideKey, NumberField> = {
   coolOccupied: { name: 'cooling_setpoint', quantity: 'temperature', min: 15, max: 35, description: 'Occupied cooling setpoint.' },
   heatSetback: { name: 'heating_setback', quantity: 'temperature', min: 0, max: 30, description: 'Setback heating setpoint.' },
   coolSetback: { name: 'cooling_setback', quantity: 'temperature', min: 15, max: 40, description: 'Setback cooling setpoint.' },
+  supplyAir: {
+    name: 'supply_airflow',
+    quantity: 'airflowIntensity',
+    min: 0,
+    max: 0.03,
+    description: 'Supply airflow per floor area, at the supply temperature, on the HVAC schedule. Left out: the outdoor air (62.1). Above it, the rest is return air through the coil, and the zones reheat what they do not need.',
+  },
 };
 
 export const DHW_SUPPLY_FIELD: NumberField = { name: 'dhw_supply_temperature', quantity: 'temperature', min: 40, max: 90, description: 'Hot water supply temperature. Left out: the default assumption (the page shows it).' };

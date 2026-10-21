@@ -31,7 +31,7 @@ export interface SharedState {
   readonly units: UnitSystem;
 }
 
-const OVERRIDES: readonly OverrideKey[] = ['areaPerPerson', 'sensiblePerPerson', 'latentPerPerson', 'lighting', 'equipment', 'dhwKWhPerM2', 'heatOccupied', 'coolOccupied', 'heatSetback', 'coolSetback'];
+const OVERRIDES: readonly OverrideKey[] = ['areaPerPerson', 'sensiblePerPerson', 'latentPerPerson', 'lighting', 'equipment', 'dhwKWhPerM2', 'heatOccupied', 'coolOccupied', 'heatSetback', 'coolSetback', 'supplyAir'];
 const BASIS = { county: 'c', derived: 'd', chosen: 'u', example: 'e' } as const;
 const MODES = { current: 'c', actual: 'a', file: 'f', sample: 's' } as const;
 const KINDS = { geocoded: 'g', coordinates: 'c', file: 'f', sample: 's' } as const;

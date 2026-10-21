@@ -81,15 +81,19 @@ function mixHour(input: BuildingInput, h: number) {
   let lighting = 0;
   let equipment = 0;
   let outdoorAir = 0;
+  let supplyAir = 0;
   for (const t of input.mix) {
     const ppl = t.occupancy.schedule[h]! / t.occupancy.areaPerPerson;
     people += t.share * ppl * t.occupancy.sensiblePerPerson;
     peopleLatent += t.share * ppl * t.occupancy.latentPerPerson;
     lighting += t.share * t.lighting.density * t.lighting.schedule[h]!;
     equipment += t.share * t.equipment.density * t.equipment.schedule[h]!;
-    outdoorAir += t.share * t.control.hvac[h]! * (t.ventilation.perPerson / t.occupancy.areaPerPerson + t.ventilation.perArea);
+    const oaRate = t.ventilation.perPerson / t.occupancy.areaPerPerson + t.ventilation.perArea;
+    outdoorAir += t.share * t.control.hvac[h]! * oaRate;
+    // As blend.ts: the supply is never below the outdoor air (R12).
+    supplyAir += t.share * t.control.hvac[h]! * (t.ventilation.supplyPerArea > oaRate * (1 + 1e-9) ? t.ventilation.supplyPerArea : oaRate);
   }
-  return { people, peopleLatent, lighting, equipment, outdoorAir };
+  return { people, peopleLatent, lighting, equipment, outdoorAir, supplyAir };
 }
 
 export function designCooling(
@@ -159,6 +163,7 @@ export function designCooling(
 
     const hours = Array.from({ length: 24 }, (_, h) => mixHour(input, h));
     const oa = hours.map((x) => x.outdoorAir * gfa);
+    const recirculated = hours.map((x) => Math.max(0, x.supplyAir - x.outdoorAir) * gfa);
     const r = tables.radiant;
     const gains: Gain[] = [
       { id: 'walls', q: wallGain, radiant: r.wallConduction, rtf: 'nonsolar', zone: 'perimeter' },
@@ -174,8 +179,24 @@ export function designCooling(
       // Outdoor air arrives in the space at supply temperature; the coil
       // takes it there from outdoors (after any recovery against the room).
       { id: 'ventilation', q: oa.map((q) => rhoCp * q * (input.supplyAirC - trc)), radiant: 0, rtf: 'nonsolar', zone: 'shared' },
-      { id: 'outdoor-air', q: oa.map((q, h) => rhoCp * q * Math.max(0, to[h]! + input.heatRecovery * (trc - to[h]!) - input.supplyAirC)), radiant: 0, rtf: 'nonsolar', zone: 'shared' },
+      // The coil cools the hour's mixed air (outdoor after recovery, plus any
+      // return air: R12) to supply; it never heats on a cooling day.
+      {
+        id: 'outdoor-air',
+        q: oa.map((q, h) => {
+          const entering = to[h]! + input.heatRecovery * (trc - to[h]!);
+          const rec = recirculated[h]!;
+          return rec > 0 ? rhoCp * Math.max(0, q * (entering - input.supplyAirC) + rec * (trc - input.supplyAirC)) : rhoCp * q * Math.max(0, entering - input.supplyAirC);
+        }),
+        radiant: 0,
+        rtf: 'nonsolar',
+        zone: 'shared',
+      },
     ];
+    // R12: supply above the outdoor air reaches the space at supply temperature too.
+    if (recirculated.some((q) => q > 0)) {
+      gains.push({ id: 'ventilation', q: recirculated.map((q) => rhoCp * q * (input.supplyAirC - trc)), radiant: 0, rtf: 'nonsolar', zone: 'shared' });
+    }
 
     const components: Partial<Record<TermId, number[]>> = {};
     for (const g of gains) {

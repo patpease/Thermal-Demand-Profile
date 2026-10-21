@@ -1,6 +1,7 @@
 /**
  * The year (PLAN §7, the mockup's lead chart): each day's peak heating below
- * the line and cooling above, simultaneous load over cooling, and under it
+ * the line and cooling above, simultaneous load over cooling, hot water's
+ * own peak dashed below the line with heating (owner, R10), and under it
  * every hour of the year as a heat map. One axis, one unit; heating is drawn
  * downward and labelled by magnitude.
  *
@@ -27,6 +28,7 @@ const LEGEND: readonly LegendItem[] = [
   { label: C.heating, role: 'heat', key: 'rect' },
   { label: C.cooling, role: 'cool', key: 'rect' },
   { label: C.simultaneous, role: 'sim', key: 'rect' },
+  { label: C.dhwDashed, role: 'dhw', key: 'dash' },
 ];
 
 const AXIS = 56;
@@ -65,22 +67,24 @@ export function YearChart({
       const from = view.from * 24;
       const to = view.to * 24;
       const take = (s: ArrayLike<number>) => Array.from({ length: to - from }, (_, k) => s[from + k]!);
-      return { heating: take(profile.heating), cooling: take(profile.coolingTotal), simultaneous: take(profile.simultaneous) };
+      return { heating: take(profile.heating), cooling: take(profile.coolingTotal), simultaneous: take(profile.simultaneous), dhw: take(profile.dhw) };
     }
     return {
       heating: days.heating.slice(view.from, view.to),
       cooling: days.cooling.slice(view.from, view.to),
       simultaneous: days.simultaneous.slice(view.from, view.to),
+      dhw: days.dhw.slice(view.from, view.to),
     };
   }, [hourly, view, profile, days]);
   const toShown = (w: number) => toDisplay('load', Math.max(0, w), units);
-  const ticks = niceTicks(toShown(Math.max(...series.heating, ...series.cooling)), 3);
+  const ticks = niceTicks(toShown(Math.max(...series.heating, ...series.cooling, ...series.dhw)), 3);
   const months = MONTH_START_DAY.map((first, m) => {
     const last = m < 11 ? MONTH_START_DAY[m + 1]! : 365;
     let h = 0;
     let c = 0;
-    for (let d = first; d < last; d++) ((h = Math.max(h, days.heating[d]!)), (c = Math.max(c, days.cooling[d]!)));
-    return [MONTH_LABELS[m]!, format('load', h, units), format('load', c, units)];
+    let w = 0;
+    for (let d = first; d < last; d++) ((h = Math.max(h, days.heating[d]!)), (c = Math.max(c, days.cooling[d]!)), (w = Math.max(w, days.dhw[d]!)));
+    return [MONTH_LABELS[m]!, format('load', h, units), format('load', c, units), format('load', w, units)];
   });
   const zoomed = view.from !== 0 || view.to !== 365;
   const subtitle = zoomed ? `${C.showing(dayLabel(view.from), dayLabel(view.to - 1))}${hourly ? ` · ${C.hourlyNote}` : ''}` : C.yearSubtitle;
@@ -100,7 +104,7 @@ export function YearChart({
         ) : undefined
       }
       note={`${C.heatMapNote} ${C.yearHint}`}
-      table={{ caption: C.yearTable, head: [C.month, `${C.heating} (${LABELS[units].load})`, `${C.cooling} (${LABELS[units].load})`], rows: months }}
+      table={{ caption: C.yearTable, head: [C.month, `${C.heating} (${LABELS[units].load})`, `${C.cooling} (${LABELS[units].load})`, `${C.dhw} (${LABELS[units].load})`], rows: months }}
       below={
         day !== null ? (
           <DayPanel
@@ -144,6 +148,7 @@ export function YearChart({
         const ups = pick(series.cooling).map((v) => y(v, 1));
         const downs = pick(series.heating).map((v) => y(v, -1));
         const sims = pick(series.simultaneous).map((v) => y(v, 1));
+        const dhws = pick(series.dhw).map((v) => y(v, -1));
         const cellW = plotW / span;
         const paths = new Map<string, string[]>();
         for (let d = view.from; d < view.to; d++) {
@@ -181,6 +186,7 @@ export function YearChart({
                 { value: withUnit('load', profile.coolingTotal[i]!, units), label: C.cooling, role: 'cool' },
                 { value: withUnit('load', profile.heating[i]!, units), label: C.heating, role: 'heat' },
                 { value: withUnit('load', profile.simultaneous[i]!, units), label: C.simultaneous, role: 'sim' },
+                { value: withUnit('load', profile.dhw[i]!, units), label: C.dhw, role: 'dhw', dash: true },
               ],
             });
           } else {
@@ -191,6 +197,7 @@ export function YearChart({
                 { value: withUnit('load', days.cooling[d]!, units), label: C.cooling, role: 'cool' },
                 { value: withUnit('load', days.heating[d]!, units), label: C.heating, role: 'heat' },
                 { value: withUnit('load', days.simultaneous[d]!, units), label: C.simultaneous, role: 'sim' },
+                { value: withUnit('load', days.dhw[d]!, units), label: C.dhw, role: 'dhw', dash: true },
               ],
             });
           }
@@ -268,6 +275,7 @@ export function YearChart({
                 <path className="fill-heat wash" d={bandPath(xs, zero, downs)} />
                 <path className="stroke-heat line" d={linePath(xs, downs)} />
                 <path className="fill-sim" d={bandPath(xs, sims, zero)} />
+                <path className="stroke-dhw line dash" d={linePath(xs, dhws)} />
                 {[...paths.entries()].map(([key, list]) => {
                   const [kind, bin] = key.split('-') as [string, string];
                   return <path key={key} className={`fill-${kind}`} fillOpacity={(Number(bin) + 1) / HEAT_BINS} d={list.join('')} />;

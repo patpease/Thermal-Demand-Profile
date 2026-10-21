@@ -105,7 +105,10 @@ export function App({ services = browserServices }: { services?: Services }) {
             <a className="eyebrow eyebrow-link" href={BRAND.organisationUrl}>
               {BRAND.organisation}
             </a>
-            <h1>{BRAND.appName}</h1>
+            <div className="title-row">
+              <h1>{BRAND.appName}</h1>
+              <span className="status-tag">{HEADER.status}</span>
+            </div>
             <p className="tagline">{HEADER.tagline}</p>
           </div>
         </div>

@@ -71,6 +71,8 @@ export interface YearData {
   readonly heating: readonly number[];
   readonly cooling: readonly number[];
   readonly simultaneous: readonly number[];
+  /** Hot water's own daily peak, drawn below the line with heating (R10). */
+  readonly dhw: readonly number[];
 }
 
 export function dailyPeaks(p: Profile): YearData {
@@ -80,7 +82,7 @@ export function dailyPeaks(p: Profile): YearData {
       for (let i = d * 24; i < d * 24 + 24; i++) if (s[i]! > m) m = s[i]!;
       return m;
     });
-  return { heating: peak(p.heating), cooling: peak(p.coolingTotal), simultaneous: peak(p.simultaneous) };
+  return { heating: peak(p.heating), cooling: peak(p.coolingTotal), simultaneous: peak(p.simultaneous), dhw: peak(p.dhw) };
 }
 
 /**
