@@ -40,6 +40,8 @@ export type Quantity =
   | 'uValue'
   /** m³/s → cfm | L/s. */
   | 'airflow'
+  /** m³/s per m² → cfm/ft² | L/s·m²: supply air per floor area. */
+  | 'airflowIntensity'
   /** W/K → Btu/h·°F | W/K. */
   | 'conductance'
   /** W → Btu/h | W: a person's heat. */
@@ -77,6 +79,7 @@ export const LABELS: Record<UnitSystem, Record<Quantity, string>> = {
     length: 'ft',
     uValue: 'Btu/h·ft²·°F',
     airflow: 'cfm',
+    airflowIntensity: 'cfm/ft²',
     conductance: 'Btu/h·°F',
     power: 'Btu/h',
     powerDensity: 'W/ft²',
@@ -96,6 +99,7 @@ export const LABELS: Record<UnitSystem, Record<Quantity, string>> = {
     length: 'm',
     uValue: 'W/m²K',
     airflow: 'L/s',
+    airflowIntensity: 'L/s·m²',
     conductance: 'W/K',
     power: 'W',
     powerDensity: 'W/m²',
@@ -114,6 +118,7 @@ export function toDisplay(q: Quantity, si: number, units: UnitSystem): number {
       case 'energy':
         return si / 1e6;
       case 'airflow':
+      case 'airflowIntensity':
         return si * 1000;
       default:
         return si;
@@ -145,6 +150,8 @@ export function toDisplay(q: Quantity, si: number, units: UnitSystem): number {
       return si / W_M2K_PER_IP_U;
     case 'airflow':
       return si / M3S_PER_CFM;
+    case 'airflowIntensity':
+      return (si / M3S_PER_CFM) * M2_PER_FT2;
     case 'conductance':
       return (si / W_PER_BTUH) / 1.8;
     case 'power':
@@ -168,6 +175,7 @@ export function fromDisplay(q: Quantity, shown: number, units: UnitSystem): numb
       case 'energy':
         return shown * 1e6;
       case 'airflow':
+      case 'airflowIntensity':
         return shown / 1000;
       default:
         return shown;
@@ -198,6 +206,8 @@ export function fromDisplay(q: Quantity, shown: number, units: UnitSystem): numb
       return shown * W_M2K_PER_IP_U;
     case 'airflow':
       return shown * M3S_PER_CFM;
+    case 'airflowIntensity':
+      return (shown * M3S_PER_CFM) / M2_PER_FT2;
     case 'conductance':
       return shown * W_PER_BTUH * 1.8;
     case 'power':

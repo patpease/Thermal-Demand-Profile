@@ -480,7 +480,7 @@ export function toolCase(f: PublishedFacts, defaults: TypeParams, gains: 'publis
           occupancy: { ...defaults.occupancy, areaPerPerson: f.areaPerPerson },
           lighting: { ...defaults.lighting, density: f.lighting },
           equipment: { ...defaults.equipment, density: f.plugProcess },
-          ventilation: { perPerson: 0, perArea: f.outdoorAirPerArea },
+          ventilation: { perPerson: 0, perArea: f.outdoorAirPerArea, supplyPerArea: f.outdoorAirPerArea },
         }
       : defaults;
 

@@ -80,16 +80,23 @@ function mixHour(input: BuildingInput, h: number) {
   let peopleLatent = 0;
   let lighting = 0;
   let equipment = 0;
+  let equipmentPerimeter = 0;
   let outdoorAir = 0;
+  let supplyAir = 0;
   for (const t of input.mix) {
     const ppl = t.occupancy.schedule[h]! / t.occupancy.areaPerPerson;
     people += t.share * ppl * t.occupancy.sensiblePerPerson;
     peopleLatent += t.share * ppl * t.occupancy.latentPerPerson;
     lighting += t.share * t.lighting.density * t.lighting.schedule[h]!;
-    equipment += t.share * t.equipment.density * t.equipment.schedule[h]!;
-    outdoorAir += t.share * t.control.hvac[h]! * (t.ventilation.perPerson / t.occupancy.areaPerPerson + t.ventilation.perArea);
+    const eq = t.share * t.equipment.density * t.equipment.schedule[h]!;
+    if (t.equipment.placement === 'perimeter') equipmentPerimeter += eq;
+    else equipment += eq;
+    const oaRate = t.ventilation.perPerson / t.occupancy.areaPerPerson + t.ventilation.perArea;
+    outdoorAir += t.share * t.control.hvac[h]! * oaRate;
+    // As blend.ts: the supply is never below the outdoor air (R12).
+    supplyAir += t.share * t.control.hvac[h]! * (t.ventilation.supplyPerArea > oaRate * (1 + 1e-9) ? t.ventilation.supplyPerArea : oaRate);
   }
-  return { people, peopleLatent, lighting, equipment, outdoorAir };
+  return { people, peopleLatent, lighting, equipment, equipmentPerimeter, outdoorAir, supplyAir };
 }
 
 export function designCooling(
@@ -159,6 +166,7 @@ export function designCooling(
 
     const hours = Array.from({ length: 24 }, (_, h) => mixHour(input, h));
     const oa = hours.map((x) => x.outdoorAir * gfa);
+    const recirculated = hours.map((x) => Math.max(0, x.supplyAir - x.outdoorAir) * gfa);
     const r = tables.radiant;
     const gains: Gain[] = [
       { id: 'walls', q: wallGain, radiant: r.wallConduction, rtf: 'nonsolar', zone: 'perimeter' },
@@ -176,6 +184,16 @@ export function designCooling(
       { id: 'ventilation', q: oa.map((q) => rhoCp * q * (input.supplyAirC - trc)), radiant: 0, rtf: 'nonsolar', zone: 'shared' },
       { id: 'outdoor-air', q: oa.map((q, h) => rhoCp * q * Math.max(0, to[h]! + input.heatRecovery * (trc - to[h]!) - input.supplyAirC)), radiant: 0, rtf: 'nonsolar', zone: 'shared' },
     ];
+    // R11: equipment placed on the perimeter only — the exterior RTF, no core share.
+    if (hours.some((x) => x.equipmentPerimeter > 0)) {
+      gains.push({ id: 'equipment', q: hours.map((x) => x.equipmentPerimeter * gfa), radiant: r.equipment, rtf: 'nonsolar', zone: 'perimeter' });
+    }
+    // R12: supply above the outdoor air. The space takes all of it at supply
+    // temperature; the return air mixed in is cooled back to supply at the coil.
+    if (recirculated.some((q) => q > 0)) {
+      gains.push({ id: 'ventilation', q: recirculated.map((q) => rhoCp * q * (input.supplyAirC - trc)), radiant: 0, rtf: 'nonsolar', zone: 'shared' });
+      gains.push({ id: 'outdoor-air', q: recirculated.map((q) => rhoCp * q * (trc - input.supplyAirC)), radiant: 0, rtf: 'nonsolar', zone: 'shared' });
+    }
 
     const components: Partial<Record<TermId, number[]>> = {};
     for (const g of gains) {

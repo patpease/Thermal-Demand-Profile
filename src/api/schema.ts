@@ -98,7 +98,7 @@ export function buildingTypes(units: UnitSystem = 'IP') {
     const p = d.params;
     const value = (key: OverrideKey, si: number) => {
       const f = GAIN_FIELDS[key];
-      const path = { areaPerPerson: 'occupancy.areaPerPerson', sensiblePerPerson: 'occupancy.sensiblePerPerson', latentPerPerson: 'occupancy.latentPerPerson', lighting: 'lighting.density', equipment: 'equipment.density' }[key as string];
+      const path = { areaPerPerson: 'occupancy.areaPerPerson', sensiblePerPerson: 'occupancy.sensiblePerPerson', latentPerPerson: 'occupancy.latentPerPerson', lighting: 'lighting.density', equipment: 'equipment.density', supplyAir: 'ventilation.supplyPerArea' }[key as string];
       const missing = path ? d.missing.includes(path) : false;
       return {
         value: missing ? null : Number((f.quantity ? toDisplay(f.quantity, si, units) : si).toPrecision(6)),
@@ -120,6 +120,7 @@ export function buildingTypes(units: UnitSystem = 'IP') {
         cooling_setpoint: value('coolOccupied', p.control.coolOccupied),
         heating_setback: value('heatSetback', p.control.heatSetback),
         cooling_setback: value('coolSetback', p.control.coolSetback),
+        supply_airflow: value('supplyAir', p.ventilation.supplyPerArea),
       },
       dhw_annual_intensity_by_zone: {
         unit: LABELS[units].energyIntensity,

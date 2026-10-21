@@ -92,6 +92,8 @@ export interface TermSet {
   readonly airflow: Float64Array;
   /** Outdoor air through the coil, m³/s hourly. */
   readonly outdoorAir: Float64Array;
+  /** Supply air to the zones, m³/s hourly, ≥ the outdoor air; the rest is return air (R12). */
+  readonly supplyAir: Float64Array;
   /** ρ·c_p at the site, J/m³K. */
   readonly rhoCp: number;
   readonly ground: { readonly value: number; readonly basis: 'rule-of-thumb' | 'site-mean' };
@@ -173,17 +175,18 @@ export function buildTerms(input: BuildingInput, s: Surfaces, b: BlendedHours, w
     terms.push({ id: 'ground', zone, path: 'opaque', h: e.uGround * s.ground * share, theta: groundTheta });
     terms.push({ id: 'people', zone, gain: scaled(b.people, share), node: 'internal' });
     terms.push({ id: 'lighting', zone, gain: scaled(b.lighting, share), node: 'internal' });
-    terms.push({ id: 'equipment', zone, gain: scaled(b.equipment, share), node: 'internal' });
+    terms.push({ id: 'equipment', zone, gain: equipmentFor(b, gfa, share, zone === 'perimeter' ? 1 : 0), node: 'internal' });
   }
   terms.push({ id: 'infiltration', zone: 'perimeter', path: 'ventilation', h: rhoCp * infPerimeter, theta: outdoor });
   if (hasCore) terms.push({ id: 'infiltration', zone: 'core', path: 'ventilation', h: rhoCp * infCore, theta: outdoor });
 
-  // Outdoor air, delivered to each zone by floor share at the supply
-  // temperature. The coil that brings it there is in run.ts.
+  // Supply air (the outdoor air, or more: R12), delivered to each zone by
+  // floor share at the supply temperature. The coil is in run.ts.
   const oa = b.outdoorAir.map((v) => v * gfa);
+  const sa = b.supplyAir.map((v) => v * gfa);
   const supply = new Float64Array(n).fill(input.supplyAirC);
   for (const [zone, share] of zonesWith) {
-    terms.push({ id: 'ventilation', zone, path: 'ventilation', h: oa.map((q) => rhoCp * q * share), theta: supply });
+    terms.push({ id: 'ventilation', zone, path: 'ventilation', h: sa.map((q) => rhoCp * q * share), theta: supply });
   }
 
   const hOp = (zone: ZoneId) =>
@@ -198,10 +201,22 @@ export function buildTerms(input: BuildingInput, s: Surfaces, b: BlendedHours, w
     coupling: hasCore ? INTERZONE_W_PER_M2K * s.interface : 0,
     airflow: oa.map((q) => q + leak * (wallGross + s.roof)),
     outdoorAir: oa,
+    supplyAir: sa,
     rhoCp,
     ground,
     densityRatio,
   };
+}
+
+/**
+ * A zone's equipment, W: its floor share of the floor-placed part, plus
+ * `perimeterShare` of the perimeter-only part (R11) — 1 for the two-zone
+ * ring, ¼ for each face, 0 for the core. With no core the ring has it all.
+ */
+function equipmentFor(b: BlendedHours, gfa: number, share: number, perimeterShare: number): Float64Array {
+  const out = b.equipment.map((v) => v * share * gfa);
+  if (perimeterShare > 0) for (let i = 0; i < out.length; i++) if (b.equipmentPerimeter[i]! > 0) out[i]! += b.equipmentPerimeter[i]! * perimeterShare * gfa;
+  return out;
 }
 
 /**
@@ -259,6 +274,7 @@ function buildFiveZoneTerms(input: BuildingInput, s: Surfaces, b: BlendedHours, 
 
   const scaled = (series: Float64Array, factor: number) => series.map((v) => v * factor * gfa);
   const oa = b.outdoorAir.map((v) => v * gfa);
+  const sa = b.supplyAir.map((v) => v * gfa);
   const supply = new Float64Array(n).fill(input.supplyAirC);
   const terms: Term[] = [];
   const zonesWith: [ZoneId, number][] = [...ORIENTATIONS.map((o) => [FACE_ZONE[o], faceShare] as [ZoneId, number]), ['core', cShare]];
@@ -274,14 +290,14 @@ function buildFiveZoneTerms(input: BuildingInput, s: Surfaces, b: BlendedHours, 
     terms.push({ id: 'ground', zone, path: 'opaque', h: e.uGround * s.ground * share, theta: groundTheta });
     terms.push({ id: 'people', zone, gain: scaled(b.people, share), node: 'internal' });
     terms.push({ id: 'lighting', zone, gain: scaled(b.lighting, share), node: 'internal' });
-    terms.push({ id: 'equipment', zone, gain: scaled(b.equipment, share), node: 'internal' });
+    terms.push({ id: 'equipment', zone, gain: equipmentFor(b, gfa, share, zone === 'core' ? 0 : 0.25), node: 'internal' });
   }
   for (const o of ORIENTATIONS) {
     terms.push({ id: 'infiltration', zone: FACE_ZONE[o], path: 'ventilation', h: rhoCp * leak * (s.wallGross[o] + s.roof * faceShare), theta: outdoor });
   }
   terms.push({ id: 'infiltration', zone: 'core', path: 'ventilation', h: rhoCp * leak * s.roof * cShare, theta: outdoor });
   for (const [zone, share] of zonesWith) {
-    terms.push({ id: 'ventilation', zone, path: 'ventilation', h: oa.map((q) => rhoCp * q * share), theta: supply });
+    terms.push({ id: 'ventilation', zone, path: 'ventilation', h: sa.map((q) => rhoCp * q * share), theta: supply });
   }
 
   const hOp = (zone: ZoneId) => terms.filter((t) => t.zone === zone && t.path === 'opaque').reduce((a, t) => a + (t.h as number), 0);
@@ -300,6 +316,7 @@ function buildFiveZoneTerms(input: BuildingInput, s: Surfaces, b: BlendedHours, 
     links,
     airflow: oa.map((q) => q + leak * (wallGross + s.roof)),
     outdoorAir: oa,
+    supplyAir: sa,
     rhoCp,
     ground,
     densityRatio,

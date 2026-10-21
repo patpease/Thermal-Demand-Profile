@@ -182,6 +182,8 @@ export const RAIL = {
   coolOccupied: 'Cooling, occupied',
   heatSetback: 'Heating, setback',
   coolSetback: 'Cooling, setback',
+  supplyAir: 'Supply airflow',
+  supplyAirNote: 'per floor area, at the supply temperature',
 
   weather: 'Weather',
   weatherDefault: 'default',
@@ -259,7 +261,7 @@ export const CHARTS = {
     latent: 'Latent',
   },
 
-  year: 'The year: daily peak heating below the line, cooling above',
+  year: 'The year: daily peak heating and hot water below the line, cooling above',
   yearSubtitle: 'Each day’s highest hour. Simultaneous load is the heat a recovery chiller could move from cooling to heating that day.',
   yearTable: 'Monthly peak of the daily peaks',
   heatMap: 'Every hour of the year',

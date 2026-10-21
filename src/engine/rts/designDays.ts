@@ -37,8 +37,12 @@ export function designDays(
   const conditions = resolveDesignConditions(weather, options);
   const densityRatio = standardPressure(weather.site.elevation) / 101325;
   // Design outdoor air: the most the HVAC schedules ever call for.
-  const designOutdoorAir = Math.max(...blend(input.mix, weather.firstWeekday).outdoorAir) * input.geometry.gfa;
-  const heating = designHeating(input, s, conditions, { designOutdoorAir, groundC: groundTemperature(weather.dryBulbC).value, densityRatio });
+  const blended = blend(input.mix, weather.firstWeekday);
+  const designOutdoorAir = Math.max(...blended.outdoorAir) * input.geometry.gfa;
+  // R12: the supply at the same hour, so the recirculated part is the design hour's.
+  const at = blended.outdoorAir.indexOf(Math.max(...blended.outdoorAir));
+  const designSupplyAir = blended.supplyAir[at]! * input.geometry.gfa;
+  const heating = designHeating(input, s, conditions, { designOutdoorAir, designSupplyAir, groundC: groundTemperature(weather.dryBulbC).value, densityRatio });
   const tables = options.tables === undefined ? RTS_TABLES : options.tables;
   const cooling = tables ? designCooling(input, s, weather.site, conditions, tables, { densityRatio }) : null;
   return { conditions, heating, cooling, coolingStatus: cooling ? 'ok' : 'awaiting-tables' };

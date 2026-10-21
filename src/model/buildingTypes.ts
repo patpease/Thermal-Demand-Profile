@@ -9,7 +9,7 @@
  * Nothing here is a number the engine reaches for: `defaults.ts` resolves a
  * type into `TypeParams`, carrying every source with it.
  */
-import type { BuildingTypeId, DayProfile, WeekendMode } from './types.ts';
+import type { BuildingTypeId, DayProfile, EquipmentPlacement, WeekendMode } from './types.ts';
 
 export interface BuildingType {
   readonly id: BuildingTypeId;
@@ -25,6 +25,8 @@ export interface BuildingType {
   /** °C. */
   readonly setpoints: { readonly heatOccupied: number; readonly coolOccupied: number; readonly heatSetback: number; readonly coolSetback: number };
   readonly dhwProfile: DhwProfileId;
+  /** R11: equipment on the perimeter zones only, and why. Absent: by floor share. */
+  readonly equipmentPlacement?: { readonly value: EquipmentPlacement; readonly source: string };
 }
 
 const hours = (from: number, to: number): DayProfile => Array.from({ length: 24 }, (_, h) => (h >= from && h < to ? 1 : 0));

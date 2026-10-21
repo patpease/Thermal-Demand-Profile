@@ -14,9 +14,14 @@ export interface BlendedHours {
   readonly people: Float64Array;
   readonly peopleLatent: Float64Array;
   readonly lighting: Float64Array;
+  /** Equipment that lands by floor share. */
   readonly equipment: Float64Array;
+  /** Equipment that lands on the perimeter zones only (R11), still per m² of the WHOLE building. */
+  readonly equipmentPerimeter: Float64Array;
   /** Outdoor air, m³/s per m². */
   readonly outdoorAir: Float64Array;
+  /** Supply air to the zones, m³/s per m², never below the outdoor air (R12). */
+  readonly supplyAir: Float64Array;
   /** °C, area-weighted setpoints. */
   readonly heatSet: Float64Array;
   readonly coolSet: Float64Array;
@@ -36,6 +41,7 @@ export function checkMix(mix: readonly TypeParams[]): void {
     for (const p of [t.occupancy.schedule, t.lighting.schedule, t.equipment.schedule, t.control.hvac, t.dhw.profile]) {
       if (p.length !== 24 || p.some((v) => !(v >= 0 && v <= 1))) throw new MixError(`${t.label}: every daily profile is 24 fractions from 0 to 1.`);
     }
+    if (!(t.ventilation.supplyPerArea >= 0)) throw new MixError(`${t.label}: the supply airflow must be zero or more.`);
     if (!(t.occupancy.areaPerPerson > 0)) throw new MixError(`${t.label}: floor area per person must be above zero.`);
     if (!(t.control.warmupHours >= 0 && t.control.warmupHours <= 12)) throw new MixError(`${t.label}: the morning warm-up is 0 to 12 hours.`);
     if (t.control.heatOccupied > t.control.coolOccupied || t.control.heatSetback > t.control.coolSetback) {
@@ -96,7 +102,9 @@ export function blend(mix: readonly TypeParams[], firstWeekday: number): Blended
     peopleLatent: new Float64Array(n),
     lighting: new Float64Array(n),
     equipment: new Float64Array(n),
+    equipmentPerimeter: new Float64Array(n),
     outdoorAir: new Float64Array(n),
+    supplyAir: new Float64Array(n),
     heatSet: new Float64Array(n),
     coolSet: new Float64Array(n),
     occupied: new Float64Array(n),
@@ -107,6 +115,11 @@ export function blend(mix: readonly TypeParams[], firstWeekday: number): Blended
     const hvacAt = hvacHours(t, firstWeekday);
     const warm = warmupHours(t, hvacAt);
     const c = t.control;
+    const oaRate = t.ventilation.perPerson * perPersonArea + t.ventilation.perArea;
+    // Supply below the outdoor air cannot carry it: the larger is taken. A
+    // supply equal to it up to rounding IS it, so the default stays exact.
+    const supplyRate = t.ventilation.supplyPerArea > oaRate * (1 + 1e-9) ? t.ventilation.supplyPerArea : oaRate;
+    const equipment = t.equipment.placement === 'perimeter' ? out.equipmentPerimeter : out.equipment;
     for (let i = 0; i < n; i++) {
       const h = i % 24;
       const weekend = t.weekend === 'setback' && weekdayOfHour(i, firstWeekday) >= 5;
@@ -117,11 +130,12 @@ export function blend(mix: readonly TypeParams[], firstWeekday: number): Blended
       out.people[i]! += s * people * t.occupancy.sensiblePerPerson;
       out.peopleLatent[i]! += s * people * t.occupancy.latentPerPerson;
       out.lighting[i]! += s * t.lighting.density * t.lighting.schedule[at]!;
-      out.equipment[i]! += s * t.equipment.density * t.equipment.schedule[at]!;
+      equipment[i]! += s * t.equipment.density * t.equipment.schedule[at]!;
       // Design occupancy, not the hour's: outdoor air is set for the people the
       // space is designed for and runs on the HVAC schedule (no demand control).
       // Warm-up hours are off on that schedule, so their dampers stay closed.
-      out.outdoorAir[i]! += s * hvac * (t.ventilation.perPerson * perPersonArea + t.ventilation.perArea);
+      out.outdoorAir[i]! += s * hvac * oaRate;
+      out.supplyAir[i]! += s * hvac * supplyRate;
       const wu = warm[i]!;
       out.heatSet[i]! += s * (hvac > 0 ? c.heatOccupied : c.heatSetback + wu * (c.heatOccupied - c.heatSetback));
       out.coolSet[i]! += s * (hvac > 0 ? c.coolOccupied : c.coolSetback + wu * (c.coolOccupied - c.coolSetback));

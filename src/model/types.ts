@@ -38,6 +38,9 @@ export type MassClass = 'very-light' | 'light' | 'medium' | 'heavy' | 'very-heav
 /** ASHRAE Fundamentals Ch. 18 sol-air: α/h_o for a light or a dark surface. */
 export type SurfaceColour = 'light' | 'dark';
 
+/** Where a type's equipment heat lands among the zones (R11). */
+export type EquipmentPlacement = 'floor' | 'perimeter';
+
 /** How a type runs at the weekend (Thermal Network Studio's schedule families). */
 export type WeekendMode = 'same' | 'setback';
 
@@ -58,8 +61,13 @@ export interface TypeParams {
   };
   /** W/m² at a schedule value of 1. */
   readonly lighting: { readonly density: number; readonly schedule: DayProfile };
-  /** W/m² at a schedule value of 1 (misc and IT together). */
-  readonly equipment: { readonly density: number; readonly schedule: DayProfile };
+  /**
+   * W/m² of the type's whole floor at a schedule value of 1 (misc and IT
+   * together). `placement` says where it lands in the zones: 'floor' by
+   * each zone's floor share, 'perimeter' all of it on the perimeter zones
+   * (the total unchanged), the core getting none (R11).
+   */
+  readonly equipment: { readonly density: number; readonly schedule: DayProfile; readonly placement: EquipmentPlacement };
   readonly weekend: WeekendMode;
   readonly control: {
     /** °C. */
@@ -76,8 +84,14 @@ export interface TypeParams {
      */
     readonly warmupHours: number;
   };
-  /** ASHRAE 62.1 ventilation rate procedure: Rp × people + Ra × area, m³/s. */
-  readonly ventilation: { readonly perPerson: number; readonly perArea: number };
+  /**
+   * ASHRAE 62.1 ventilation rate procedure: Rp × people + Ra × area, m³/s.
+   * `supplyPerArea`, m³/s per m², is the air delivered to the zones at the
+   * supply temperature on the HVAC schedule (R12). It is never less than the
+   * outdoor air: the engine takes the larger, and any excess is return air
+   * recirculated through the coil.
+   */
+  readonly ventilation: { readonly perPerson: number; readonly perArea: number; readonly supplyPerArea: number };
   readonly dhw: {
     /** kWh per m² of this type's floor per year, thermal. */
     readonly annualKWhPerM2: number;

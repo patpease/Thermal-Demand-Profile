@@ -86,6 +86,7 @@ export const LEARN: readonly LearnSection[] = [
     paragraphs: [
       'Infiltration is the envelope’s 75 Pa leakage brought to in-service conditions with PNNL’s single factor, over the above-grade envelope. It enters each zone at outdoor temperature.',
       (u) => `Outdoor air is conditioned at the air-handling coil to a ${withUnit('temperature', SUPPLY_C, u, 0)} supply and delivered to both zones by floor share. In a zone it arrives cool and offsets cooling; at the coil, heating or cooling it to supply is a load of its own, reported beside the zones’ and never netted against them. Heat recovery, when given, is sensible only.`,
+      'Supply airflow is the outdoor air unless you enter more. The extra is return air mixed in before the coil, which cools it back to supply. Every zone then receives the whole supply cool, and a zone that does not need that cooling reheats it. That is reheat, counted as heating in the zone, while the coil’s cooling stands beside it. It is how a high air change rate, as in a hospital, makes simultaneous heating and cooling. The heating design day reheats the whole supply. The cooling design day takes the building as one block, where the return air’s cooling and its reheat cancel.',
     ],
     sources: ['pnnl-18898', 'ashrae-62.1'],
   },

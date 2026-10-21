@@ -80,6 +80,9 @@ export function run(input: BuildingInput, weather: WeatherYear, options: RunOpti
   // sensible recovery against the return air, brought to the supply
   // temperature. Heating it is a heating load, cooling it a cooling load —
   // both at the coil, beside the zones' own, never netted against them.
+  // Supply above the outdoor air (R12) is return air mixed in before the
+  // coil: cooled back to supply here, and reheated in whichever zones do
+  // not need it — reheat, which the zones report as heating.
   const coilHeating = new Float64Array(n);
   const coilCooling = new Float64Array(n);
   const perim = sim.zones.perimeter;
@@ -91,7 +94,8 @@ export function run(input: BuildingInput, weather: WeatherYear, options: RunOpti
   const returnAir = (i: number) => weighted.reduce((a, x) => a + x.af * x.z.airTemperature[i]!, 0) / afTotal;
   for (let i = 0; i < n; i++) {
     const q = set.outdoorAir[i]!;
-    if (q <= 0) continue;
+    const recirculated = set.supplyAir[i]! - q;
+    if (q <= 0 && !(recirculated > 0)) continue;
     const te = weather.dryBulbC[i]!;
     const ret = perim
       ? core
@@ -99,7 +103,7 @@ export function run(input: BuildingInput, weather: WeatherYear, options: RunOpti
         : perim.airTemperature[i]!
       : returnAir(i);
     const entering = te + input.heatRecovery * (ret - te);
-    const load = set.rhoCp * q * (input.supplyAirC - entering);
+    const load = set.rhoCp * q * (input.supplyAirC - entering) + (recirculated > 0 ? set.rhoCp * recirculated * (input.supplyAirC - ret) : 0);
     if (load > 0) coilHeating[i] = load;
     else coilCooling[i] = -load;
     sim.heating[i]! += coilHeating[i]!;

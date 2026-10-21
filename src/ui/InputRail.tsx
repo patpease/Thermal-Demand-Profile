@@ -611,6 +611,7 @@ const GAIN_FIELDS: readonly {
   { key: 'coolOccupied', quantity: 'temperature', min: 15, max: 35 },
   { key: 'heatSetback', quantity: 'temperature', min: 0, max: 30 },
   { key: 'coolSetback', quantity: 'temperature', min: 15, max: 40 },
+  { key: 'supplyAir', quantity: 'airflowIntensity', min: 0, max: 0.03, note: RAIL.supplyAirNote },
 ];
 
 const LABEL_OF: Record<OverrideKey, string> = {
@@ -624,6 +625,7 @@ const LABEL_OF: Record<OverrideKey, string> = {
   coolOccupied: RAIL.coolOccupied,
   heatSetback: RAIL.heatSetback,
   coolSetback: RAIL.coolSetback,
+  supplyAir: RAIL.supplyAir,
 };
 
 function valueOf(p: ReturnType<typeof resolveType>['params'], k: OverrideKey): number {
@@ -640,6 +642,8 @@ function valueOf(p: ReturnType<typeof resolveType>['params'], k: OverrideKey): n
       return p.equipment.density;
     case 'dhwKWhPerM2':
       return p.dhw.annualKWhPerM2;
+    case 'supplyAir':
+      return p.ventilation.supplyPerArea;
     default:
       return p.control[k];
   }

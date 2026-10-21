@@ -34,7 +34,7 @@ export function designHeating(
   input: BuildingInput,
   s: Surfaces,
   d: DesignConditions,
-  options: { designOutdoorAir: number; groundC: number; densityRatio: number },
+  options: { designOutdoorAir: number; designSupplyAir?: number; groundC: number; densityRatio: number },
 ): HeatingDesign {
   const e = input.envelope;
   const to = d.heating.dryBulb;
@@ -48,6 +48,9 @@ export function designHeating(
   const infiltration = input.leakage75 * INFILTRATION_DESIGN_PRESSURE_FACTOR * (wallGross + s.roof);
   const q = options.designOutdoorAir;
   const entering = to + input.heatRecovery * (ti - to);
+  // R12: supply above the outdoor air is return air at room temperature.
+  // The zones reheat the whole supply from 55 °F; the coil heats the mix.
+  const recirculated = Math.max(0, (options.designSupplyAir ?? q) - q);
 
   const raw: Partial<Record<TermId, number>> = {
     walls: e.uWall * wallOpaque * dt,
@@ -55,8 +58,8 @@ export function designHeating(
     roof: e.uRoof * s.roof * dt,
     ground: e.slabEdgeF !== null ? e.slabEdgeF * s.perimeterLength * dt : e.uGround * s.ground * (ti - options.groundC),
     infiltration: rhoCp * infiltration * dt,
-    ventilation: rhoCp * q * (ti - input.supplyAirC),
-    'outdoor-air': Math.max(0, rhoCp * q * (input.supplyAirC - entering)),
+    ventilation: rhoCp * (q + recirculated) * (ti - input.supplyAirC),
+    'outdoor-air': Math.max(0, rhoCp * q * (input.supplyAirC - entering) + rhoCp * recirculated * (input.supplyAirC - ti)),
   };
   // A term that would warm the room on the design hour (a slab over ground
   // warmer than the room) is no credit: no gain is taken on a heating day.
