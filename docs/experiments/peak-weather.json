@@ -3,43 +3,43 @@
     "no warm-up": {
       "noMonday": {
         "heat": {
-          "value": 774321.1972483033,
+          "value": 774313.0482386142,
           "when": "Tue Jan 9 06:00"
         },
         "cool": {
-          "value": 1330683.2162473532,
+          "value": 1330669.4481076733,
           "when": "Tue Jul 10 11:00"
         }
       },
       "heat": {
-        "design": 883523.9787315049,
+        "design": 883514.8490598052,
         "designDb": -10.7,
         "designBasis": "99.6% heating dry bulb derived from Open-Meteo ERA5, 2024 (1 year, 8,760 hours)",
-        "coincident": 777326.4777009832,
+        "coincident": 777318.109730314,
         "when": "Mon Jan 22 06:00",
         "hourDb": -8.1,
         "dayMin": -8.3,
         "dayMean": -1.8791666666666662,
         "prior24Mean": -7.070833333333333,
-        "atActual": 814470.356212716,
+        "atActual": 814461.9400891694,
         "hoursBelowDesign": 35,
         "yearMin": -14.3
       },
       "cool": {
-        "design": 1355134.2077754326,
+        "design": 1355120.204568028,
         "designMonth": 6,
         "designMax": 34.8,
         "designRange": 11.313333333333334,
         "designWb": 24.579971777647735,
         "designPeakHour": 14,
-        "coincident": 1330683.2162473532,
+        "coincident": 1330669.4481076733,
         "when": "Tue Jul 10 11:00",
         "hourDb": 32.3,
         "dayMax": 32.9,
         "dayRange": 9.299999999999997,
         "dayWb": 25.411116163805126,
         "ghiDayKWh": 6.58,
-        "atActual": 1390657.9324993426,
+        "atActual": 1390643.5622166654,
         "atActualHour": 14,
         "yearMax": 35.7
       }
@@ -47,43 +47,43 @@
     "app default (2 h warm-up)": {
       "noMonday": {
         "heat": {
-          "value": 738439.7659091542,
+          "value": 738432.0294165263,
           "when": "Tue Jan 9 06:00"
         },
         "cool": {
-          "value": 1305733.4716628552,
+          "value": 1305719.9612014918,
           "when": "Tue Jul 10 11:00"
         }
       },
       "heat": {
-        "design": 883523.9787315049,
+        "design": 883514.8490598052,
         "designDb": -10.7,
         "designBasis": "99.6% heating dry bulb derived from Open-Meteo ERA5, 2024 (1 year, 8,760 hours)",
-        "coincident": 738439.7659091542,
+        "coincident": 738432.0294165263,
         "when": "Tue Jan 9 06:00",
         "hourDb": -10.2,
         "dayMin": -11.9,
         "dayMean": -2.6333333333333337,
         "prior24Mean": -5.358333333333333,
-        "atActual": 870244.43593943,
+        "atActual": 870235.4434885291,
         "hoursBelowDesign": 35,
         "yearMin": -14.3
       },
       "cool": {
-        "design": 1355134.2077754326,
+        "design": 1355120.204568028,
         "designMonth": 6,
         "designMax": 34.8,
         "designRange": 11.313333333333334,
         "designWb": 24.579971777647735,
         "designPeakHour": 14,
-        "coincident": 1305733.4716628552,
+        "coincident": 1305719.9612014918,
         "when": "Tue Jul 10 11:00",
         "hourDb": 32.3,
         "dayMax": 32.9,
         "dayRange": 9.299999999999997,
         "dayWb": 25.411116163805126,
         "ghiDayKWh": 6.58,
-        "atActual": 1390657.9324993426,
+        "atActual": 1390643.5622166654,
         "atActualHour": 14,
         "yearMax": 35.7
       }
@@ -93,43 +93,43 @@
     "no warm-up": {
       "noMonday": {
         "heat": {
-          "value": 682426.9231510672,
+          "value": 682419.7844661311,
           "when": "Fri Feb 3 06:00"
         },
         "cool": {
-          "value": 1283088.7015127293,
+          "value": 1283075.418887134,
           "when": "Thu Aug 17 15:00"
         }
       },
       "heat": {
-        "design": 742295.7606576288,
+        "design": 742288.0903320214,
         "designDb": -6.1,
         "designBasis": "99.6% heating dry bulb derived from EPW, Atlanta-Hartsfield Jackson Intl AP, GA, USA (1 year, 8,760 hours)",
-        "coincident": 682426.9231510672,
+        "coincident": 682419.7844661311,
         "when": "Fri Feb 3 06:00",
         "hourDb": -8.9,
         "dayMin": -8.9,
         "dayMean": -3.8666666666666667,
         "prior24Mean": -2.454166666666667,
-        "atActual": 815147.9867290547,
+        "atActual": 815139.5636033845,
         "hoursBelowDesign": 29,
         "yearMin": -12.8
       },
       "cool": {
-        "design": 1326477.2539144936,
+        "design": 1326463.5468173563,
         "designMonth": 7,
         "designMax": 35.6,
         "designRange": 10.745161290322578,
         "designWb": 24.27165851065268,
         "designPeakHour": 14,
-        "coincident": 1283088.7015127293,
+        "coincident": 1283075.418887134,
         "when": "Thu Aug 17 15:00",
         "hourDb": 33.3,
         "dayMax": 33.3,
         "dayRange": 9.999999999999996,
         "dayWb": 24.110008660331367,
         "ghiDayKWh": 6.566,
-        "atActual": 1328310.0657650663,
+        "atActual": 1328296.3397295298,
         "atActualHour": 14,
         "yearMax": 36.7
       }
@@ -137,43 +137,43 @@
     "app default (2 h warm-up)": {
       "noMonday": {
         "heat": {
-          "value": 646700.1219560925,
+          "value": 646693.3973861304,
           "when": "Fri Feb 3 06:00"
         },
         "cool": {
-          "value": 1272229.360986887,
+          "value": 1272216.1904923322,
           "when": "Thu Aug 17 15:00"
         }
       },
       "heat": {
-        "design": 742295.7606576288,
+        "design": 742288.0903320214,
         "designDb": -6.1,
         "designBasis": "99.6% heating dry bulb derived from EPW, Atlanta-Hartsfield Jackson Intl AP, GA, USA (1 year, 8,760 hours)",
-        "coincident": 646700.1219560925,
+        "coincident": 646693.3973861304,
         "when": "Fri Feb 3 06:00",
         "hourDb": -8.9,
         "dayMin": -8.9,
         "dayMean": -3.8666666666666667,
         "prior24Mean": -2.454166666666667,
-        "atActual": 815147.9867290547,
+        "atActual": 815139.5636033845,
         "hoursBelowDesign": 29,
         "yearMin": -12.8
       },
       "cool": {
-        "design": 1326477.2539144936,
+        "design": 1326463.5468173563,
         "designMonth": 7,
         "designMax": 35.6,
         "designRange": 10.745161290322578,
         "designWb": 24.27165851065268,
         "designPeakHour": 14,
-        "coincident": 1272229.360986887,
+        "coincident": 1272216.1904923322,
         "when": "Thu Aug 17 15:00",
         "hourDb": 33.3,
         "dayMax": 33.3,
         "dayRange": 9.999999999999996,
         "dayWb": 24.110008660331367,
         "ghiDayKWh": 6.566,
-        "atActual": 1328310.0657650663,
+        "atActual": 1328296.3397295298,
         "atActualHour": 14,
         "yearMax": 36.7
       }

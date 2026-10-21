@@ -189,9 +189,8 @@ reaches for a default.
   55 °F and reheats what it does not need; the coil takes the HOUR'S mixed
   air (`coil.mixedAirC`) to 55 °F; never netted. Design heating does not
   move with it while the mix is below 55 °F (zone reheat up, coil down by
-  the same); RTS nets it at the block, so the 8760's cooling runs above the
-  design day (hospital, Boston: 1,188 against 931 tons). R11 (equipment on
-  the perimeter only) was tried and dropped: alone it lowered heating.
+  the same). R11 (equipment on the perimeter only) was tried and dropped:
+  alone it lowered heating.
 - **Latent** (`run.ts`): outdoor air + infiltration against 50% RH at the
   cooling setpoint (Ch. 18's 3010 W per L/s per kg/kg), plus people; never
   negative; no latent recovery.
@@ -221,6 +220,11 @@ reaches for a default.
   (Ch. 14), the daily-range profile, sol-air through the CTS, glass through
   solar.ts's `windowSolar` (the 8760's own), radiant parts through the RTF,
   periodic. Ground floors carry no cooling load. Components sum exactly.
+  **The block is the coil plus each zone's cooling** (owner R14, 21 Oct
+  2026): perimeter, core and coil are kept apart (`month.zones`), and a zone
+  its supply air overcools that hour adds nothing — reheat never cancels
+  the coil's load. Offices unchanged; the hospital (1 cfm/ft² supply)
+  931 → 1,051 tons, against a coincident 1,188 (Boston).
 - **Ch. 18 (2021) tables are transcribed** — RTF Tables 19–21 in
   `rts/ch18.ts`, gain Tables 1, 2, 3, 11, 12, 14, 15 in `model/ch18Gains.ts`
   (source: the Handbook only) — and **wired** in `rts/tables.ts`
@@ -494,7 +498,7 @@ Found here:
   `f3`/`f1` are the hot-loop formatters, tested equal to `fixed()`. Totals:
   ~6 ms in Node; with the 24 component columns ~36 ms (browser only).
 - **The share link** (`io/share.ts`) is compact JSON, base64url, in `#s=`:
-  short keys, numbers to six figures, coordinates to 1e-5°, the example's
+  short keys, numbers to seven figures (R7: 250,000 ft² is 23,225.76 m²), coordinates to 1e-5°, the example’s
   fields as a bitmask over `EXAMPLE_KEYS`. Exact version or null; every
   field validated; a weather file travels by NAME only and the opener is
   asked for it. The example's link is 525 characters.

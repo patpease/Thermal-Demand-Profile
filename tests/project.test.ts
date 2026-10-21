@@ -43,7 +43,7 @@ describe('resolveProject', () => {
     const p = { ...EXAMPLE_PROJECT, geometry: { ...EXAMPLE_PROJECT.geometry, formFactor: null } };
     const r = resolveProject(p);
     expect(r.sources['geometry.formFactor']?.kind).toBe('derived');
-    expect(r.input?.geometry.formFactor).toBeCloseTo(squarePlanFormFactor(23_226, 12, 3.96), 12);
+    expect(r.input?.geometry.formFactor).toBeCloseTo(squarePlanFormFactor(23_225.76, 12, 3.96), 12);
   });
 
   it('refuses a mix that does not add to 100% or repeats a type', () => {

@@ -25,7 +25,7 @@ export function bostonOffice(mix?: TypeParams[]): BuildingInput {
   const office = typeDefaults('office-large', '5A').params;
   return {
     mix: mix ?? [{ ...office, occupancy: { ...office.occupancy, latentPerPerson: 55 } }],
-    geometry: { gfa: 23_226, storeys: 12, floorToFloor: 3.96, wwr: 0.4, formFactor: 0.62 },
+    geometry: { gfa: 23_225.76, storeys: 12, floorToFloor: 3.96, wwr: 0.4, formFactor: 0.62 },
     envelope: { uWall: 0.36, uWindow: 2.0, uRoof: 0.18, uGround: 0.5, shgc: 0.38, slabEdgeF: null, wallColour: 'dark', roofColour: 'dark', wallConstruction: 'precast-concrete', roofConstruction: 'metal-deck' },
     leakage75: (0.4 * 0.0283168466) / 60 / 0.09290304,
     heatRecovery: 0,

@@ -37,8 +37,12 @@ const MODES = { current: 'c', actual: 'a', file: 'f', sample: 's' } as const;
 const KINDS = { geocoded: 'g', coordinates: 'c', file: 'f', sample: 's' } as const;
 const MASSES: readonly MassClass[] = ['very-light', 'light', 'medium', 'heavy', 'very-heavy'];
 
-/** Six significant figures: far finer than any input, and short. */
-const n6 = (v: number | null) => (v === null ? null : Number(v.toPrecision(6)));
+/**
+ * Seven significant figures: far finer than any input, and short. Seven, not
+ * six (R7): a round IP number stored in SI needs them — 250,000 ft² is
+ * 23,225.76 m². Links written with six still open.
+ */
+const n7 = (v: number | null) => (v === null ? null : Number(v.toPrecision(7)));
 /** Coordinates to 1e-5° (~1 m). */
 const deg = (v: number) => Math.round(v * 1e5) / 1e5;
 const invert = <T extends string>(m: Record<T, string>) => Object.fromEntries(Object.entries(m).map(([k, v]) => [v, k])) as Record<string, T>;
@@ -70,13 +74,13 @@ export function encodeShare(s: SharedState): string {
     zb: p.zoneBasis ? BASIS[p.zoneBasis] : null,
     zc: p.zoneCounty,
     m: p.mix.map((m) => {
-      const o = OVERRIDES.filter((k) => m.overrides[k] !== undefined).map((k) => [OVERRIDES.indexOf(k), n6(m.overrides[k]!)]);
-      return o.length ? [m.id, n6(m.pct), o] : [m.id, n6(m.pct)];
+      const o = OVERRIDES.filter((k) => m.overrides[k] !== undefined).map((k) => [OVERRIDES.indexOf(k), n7(m.overrides[k]!)]);
+      return o.length ? [m.id, n7(m.pct), o] : [m.id, n7(m.pct)];
     }),
-    g: [p.geometry.gfa, p.geometry.storeys, p.geometry.floorToFloor, p.geometry.wwr, p.geometry.formFactor].map(n6),
-    e: [p.envelope.uWall, p.envelope.uWindow, p.envelope.uRoof, p.envelope.uGround, p.envelope.shgc, p.envelope.slabEdgeF].map(n6),
+    g: [p.geometry.gfa, p.geometry.storeys, p.geometry.floorToFloor, p.geometry.wwr, p.geometry.formFactor].map(n7),
+    e: [p.envelope.uWall, p.envelope.uWindow, p.envelope.uRoof, p.envelope.uGround, p.envelope.shgc, p.envelope.slabEdgeF].map(n7),
     c: [p.envelope.wallColour, p.envelope.roofColour, p.envelope.wallConstruction, p.envelope.roofConstruction],
-    a: [p.airtightness, p.heatRecovery, MASSES.indexOf(p.mass), n6(p.dhwSupplyC)],
+    a: [p.airtightness, p.heatRecovery, MASSES.indexOf(p.mass), n7(p.dhwSupplyC)],
     x: exampleMask,
     pl: s.place ? [s.place.label, deg(s.place.latitude), deg(s.place.longitude), KINDS[s.place.kind], s.place.county?.state ?? null, s.place.county?.name ?? null] : null,
     w: [MODES[s.weather.mode], s.weather.year, s.weather.file],

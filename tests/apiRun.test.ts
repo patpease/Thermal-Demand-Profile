@@ -12,7 +12,7 @@ describe('copy as API run (PLAN §8)', () => {
     expect(r.weather).toBe('current');
     const run = r.runs[0]!;
     expect(run['mix']).toEqual({ 'office-large': 100 });
-    expect(run['gfa']).toBeCloseTo(250_003, -1); // 23,226 m² in ft²
+    expect(run['gfa']).toBeCloseTo(250_000, 6); // authored in ft² (R7); the copy is full precision
     expect(run['wwr']).toBe(0.4);
     expect(run['form_factor']).toBe(0.62);
     expect(run['lat']).toBe(42.35843);
@@ -22,7 +22,7 @@ describe('copy as API run (PLAN §8)', () => {
 
   it('round-trips through SI the other way', () => {
     const r = apiRun(EXAMPLE_PROJECT, place, { mode: 'actual', year: 2024, file: null }, 'SI');
-    expect(r.runs[0]!['gfa']).toBe(23_226);
+    expect(r.runs[0]!['gfa']).toBe(23_225.76);
     expect(r.weather).toEqual({ year: 2024 });
   });
 

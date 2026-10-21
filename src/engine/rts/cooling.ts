@@ -21,6 +21,10 @@
  * method's own assumption (a design day preceded by identical days). Every
  * term is converted on its own, so the components sum to the total exactly.
  *
+ * The block is the coil plus each zone's cooling (R14): a zone that its
+ * supply air overcools that hour reheats, and adds nothing — it never
+ * cancels the coil's load, as the 8760 never nets them either.
+ *
  * Floors on grade are taken as no cooling load (Ch. 18 treats slab heat gain
  * as negligible). Sun position and the glazing function are solar.ts's — the
  * SAME code the 8760 uses (PLAN §5).
@@ -48,6 +52,12 @@ export interface CoolingDesignDay {
   readonly total: readonly number[];
   /** W per hour, per term; each hour sums to `sensible`. */
   readonly components: Readonly<Partial<Record<TermId, readonly number[]>>>;
+  /**
+   * W, sensible, before any zone is set to zero for reheating (R14): the
+   * perimeter's and the core's own loads (negative = that zone reheats) and
+   * the coil's. Their sum is the netted block the method used to report.
+   */
+  readonly zones: { readonly perimeter: readonly number[]; readonly core: readonly number[]; readonly coil: readonly number[] };
   readonly peak: number;
   readonly peakHour: number;
 }
@@ -198,22 +208,47 @@ export function designCooling(
       gains.push({ id: 'ventilation', q: recirculated.map((q) => rhoCp * q * (input.supplyAirC - trc)), radiant: 0, rtf: 'nonsolar', zone: 'shared' });
     }
 
-    const components: Partial<Record<TermId, number[]>> = {};
+    // Each term lands in the perimeter, the core or the coil (R14, owner
+    // 21 Oct 2026). A zone whose supply air overcools it reheats: that hour
+    // it adds no cooling, never a negative that cancels the coil's load. So
+    // the block is the coil plus each zone's cooling, as the 8760 counts it.
+    const zoneOf = { perimeter: {} as Partial<Record<TermId, number[]>>, core: {} as Partial<Record<TermId, number[]>>, coil: {} as Partial<Record<TermId, number[]>> };
+    const add = (into: Partial<Record<TermId, number[]>>, id: TermId, load: readonly number[]) => {
+      const row = (into[id] ??= new Array<number>(24).fill(0));
+      load.forEach((v, h) => (row[h]! += v));
+    };
     for (const g of gains) {
       const conv = g.q.map((q) => (1 - g.radiant) * q);
+      if (g.id === 'outdoor-air') {
+        add(zoneOf.coil, g.id, conv);
+        continue;
+      }
       const core = g.zone === 'shared' ? coreShare : 0;
       const outer = periodic(g.q.map((q) => (1 - core) * g.radiant * q), g.rtf === 'solar' ? rtf.solar : rtf.nonsolar);
-      const inner = core > 0 ? periodic(g.q.map((q) => core * g.radiant * q), interior) : null;
-      const rad = inner ? outer.map((v, h) => v + inner[h]!) : outer;
-      const load = conv.map((v, h) => v + rad[h]!);
-      const into = (components[g.id] ??= new Array<number>(24).fill(0));
-      load.forEach((v, h) => (into[h]! += v));
+      add(zoneOf.perimeter, g.id, conv.map((v, h) => (1 - core) * v + outer[h]!));
+      if (core > 0) {
+        const inner = periodic(g.q.map((q) => core * g.radiant * q), interior);
+        add(zoneOf.core, g.id, conv.map((v, h) => core * v + inner[h]!));
+      }
+    }
+    const zoneSum = (z: Partial<Record<TermId, number[]>>, h: number) => Object.values(z).reduce((a, c) => a + c![h]!, 0);
+    const raw = {
+      perimeter: Array.from({ length: 24 }, (_, h) => zoneSum(zoneOf.perimeter, h)),
+      core: Array.from({ length: 24 }, (_, h) => zoneSum(zoneOf.core, h)),
+      coil: Array.from({ length: 24 }, (_, h) => zoneSum(zoneOf.coil, h)),
+    };
+    const cooling = { perimeter: raw.perimeter.map((v) => v > 0), core: raw.core.map((v) => v > 0) };
+    const components: Partial<Record<TermId, number[]>> = {};
+    for (const [zone, terms] of Object.entries(zoneOf) as [keyof typeof zoneOf, Partial<Record<TermId, number[]>>][]) {
+      for (const [id, load] of Object.entries(terms) as [TermId, number[]][]) {
+        add(components, id, zone === 'coil' ? load : load.map((v, h) => (cooling[zone][h] ? v : 0)));
+      }
     }
     const sensible = Array.from({ length: 24 }, (_, h) => Object.values(components).reduce((a, c) => a + c![h]!, 0));
     const latent = hours.map((x, h) => Math.max(0, x.peopleLatent * gfa + latentFactor * (infiltration + oa[h]!) * (wOut - wIn)));
     const total = sensible.map((v, h) => Math.max(0, v) + latent[h]!);
     const peak = Math.max(...total);
-    return { month: c.month, condition: c, sensible, latent, total, components, peak, peakHour: total.indexOf(peak) };
+    return { month: c.month, condition: c, sensible, latent, total, components, zones: raw, peak, peakHour: total.indexOf(peak) };
   });
 
   const worst = months.reduce((a, b) => (b.peak > a.peak ? b : a));

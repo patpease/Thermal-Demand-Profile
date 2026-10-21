@@ -204,7 +204,8 @@ export const EXAMPLE_PROJECT: Project = {
   zoneCounty: 'Suffolk County, Massachusetts',
   mix: [{ id: 'office-large', pct: 100, overrides: { latentPerPerson: 55 } }],
   geometry: {
-    gfa: 23_226,
+    // Authored in ft², the default display (R7): 23,226 m² read as 250,003 ft².
+    gfa: 23_225.76, // 250,000 ft² exactly (1 ft² = 0.09290304 m²)
     storeys: 12,
     floorToFloor: 3.96,
     wwr: 0.4,
