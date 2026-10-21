@@ -75,12 +75,13 @@ describe('supply airflow (R12)', () => {
     expect(sum(more.zones.core!.heating)).toBeGreaterThan(sum(base.zones.core!.heating));
     // Design heating: the zones reheat the whole supply, and the return air
     // warms the mix so the coil heats exactly that much less — the total is
-    // the outdoor air's while the mix stays below supply. Cooling nets it at the block.
+    // the outdoor air's while the mix stays below supply.
     const d0 = designDays(bostonOffice([supplied(hospital, 0)]), w);
     const d1 = designDays(bostonOffice([hospital]), w);
     expect(d1.heating.components.ventilation!).toBeGreaterThan(d0.heating.components.ventilation!);
     expect(d1.heating.components['outdoor-air']!).toBeLessThan(d0.heating.components['outdoor-air']!);
     expect(d1.heating.load).toBeCloseTo(d0.heating.load, 3);
-    expect(d1.cooling!.worst.peak).toBeCloseTo(d0.cooling!.worst.peak, 6);
+    // Cooling counts the coil's return-air load, and a zone the supply overcools adds nothing (R14).
+    expect(d1.cooling!.worst.peak).toBeGreaterThan(d0.cooling!.worst.peak);
   });
 });

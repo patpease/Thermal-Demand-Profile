@@ -111,11 +111,14 @@ describe('the RTS method (synthetic tables)', () => {
   it('time series only move heat in time: a day’s load equals its gain', () => {
     const fast = designCooling(input, s, w.site, conditions, synthetic(identity), { densityRatio: 1 });
     const slow = designCooling(input, s, w.site, conditions, synthetic(decay(0.15)), { densityRatio: 1 });
+    // On the zones' own loads, before a reheating zone is set to zero (R14):
+    // that clipping is not linear, the time series are.
+    const block = (m: (typeof fast.months)[number]) => m.zones.perimeter.map((v, h) => v + m.zones.core[h]! + m.zones.coil[h]!);
     for (let k = 0; k < fast.months.length; k++) {
       const sum = (a: readonly number[]) => a.reduce((x, y) => x + y, 0);
-      expect(sum(slow.months[k]!.sensible)).toBeCloseTo(sum(fast.months[k]!.sensible), 3);
+      expect(sum(block(slow.months[k]!))).toBeCloseTo(sum(block(fast.months[k]!)), 3);
       // ...and spread it: the delayed peak is no higher.
-      expect(Math.max(...slow.months[k]!.sensible)).toBeLessThanOrEqual(Math.max(...fast.months[k]!.sensible) + 1e-6);
+      expect(Math.max(...block(slow.months[k]!))).toBeLessThanOrEqual(Math.max(...block(fast.months[k]!)) + 1e-6);
     }
   });
 

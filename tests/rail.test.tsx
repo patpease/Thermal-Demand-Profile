@@ -52,7 +52,7 @@ describe('the input rail', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Try an example' }));
     await screen.findByRole('list', { name: 'Headline results' }, { timeout: 10_000 });
     const gfa = screen.getByLabelText('Gross floor area') as HTMLInputElement;
-    expect(gfa.value).toBe('250003'); // 23,226 m²
+    expect(gfa.value).toBe('250000'); // authored in ft² (R7)
     fireEvent.click(screen.getByRole('button', { name: 'SI' }));
     await waitFor(() => expect((screen.getByLabelText('Gross floor area') as HTMLInputElement).value).toBe('23226'));
     const rail = screen.getByRole('complementary', { name: 'Inputs' });

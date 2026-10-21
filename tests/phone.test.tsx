@@ -91,7 +91,7 @@ describe('share, API and export (phase 08)', () => {
     window.history.replaceState(null, '', hash);
     render(<App services={services} />);
     await waitFor(() => expect(screen.getByRole('button', { name: 'SI' }).getAttribute('aria-pressed')).toBe('true'));
-    expect((screen.getByLabelText('Gross floor area') as HTMLInputElement).value).toBe('23226');
+    expect((screen.getByLabelText('Gross floor area') as HTMLInputElement).value).toBe('23226'); // 250,000 ft² in m²
   });
 
   it('says so, and changes nothing, when a link cannot be read', () => {
