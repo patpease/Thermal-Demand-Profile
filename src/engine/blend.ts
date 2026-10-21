@@ -14,10 +14,7 @@ export interface BlendedHours {
   readonly people: Float64Array;
   readonly peopleLatent: Float64Array;
   readonly lighting: Float64Array;
-  /** Equipment that lands by floor share. */
   readonly equipment: Float64Array;
-  /** Equipment that lands on the perimeter zones only (R11), still per m² of the WHOLE building. */
-  readonly equipmentPerimeter: Float64Array;
   /** Outdoor air, m³/s per m². */
   readonly outdoorAir: Float64Array;
   /** Supply air to the zones, m³/s per m², never below the outdoor air (R12). */
@@ -102,7 +99,6 @@ export function blend(mix: readonly TypeParams[], firstWeekday: number): Blended
     peopleLatent: new Float64Array(n),
     lighting: new Float64Array(n),
     equipment: new Float64Array(n),
-    equipmentPerimeter: new Float64Array(n),
     outdoorAir: new Float64Array(n),
     supplyAir: new Float64Array(n),
     heatSet: new Float64Array(n),
@@ -119,7 +115,6 @@ export function blend(mix: readonly TypeParams[], firstWeekday: number): Blended
     // Supply below the outdoor air cannot carry it: the larger is taken. A
     // supply equal to it up to rounding IS it, so the default stays exact.
     const supplyRate = t.ventilation.supplyPerArea > oaRate * (1 + 1e-9) ? t.ventilation.supplyPerArea : oaRate;
-    const equipment = t.equipment.placement === 'perimeter' ? out.equipmentPerimeter : out.equipment;
     for (let i = 0; i < n; i++) {
       const h = i % 24;
       const weekend = t.weekend === 'setback' && weekdayOfHour(i, firstWeekday) >= 5;
@@ -130,7 +125,7 @@ export function blend(mix: readonly TypeParams[], firstWeekday: number): Blended
       out.people[i]! += s * people * t.occupancy.sensiblePerPerson;
       out.peopleLatent[i]! += s * people * t.occupancy.latentPerPerson;
       out.lighting[i]! += s * t.lighting.density * t.lighting.schedule[at]!;
-      equipment[i]! += s * t.equipment.density * t.equipment.schedule[at]!;
+      out.equipment[i]! += s * t.equipment.density * t.equipment.schedule[at]!;
       // Design occupancy, not the hour's: outdoor air is set for the people the
       // space is designed for and runs on the HVAC schedule (no demand control).
       // Warm-up hours are off on that schedule, so their dampers stay closed.

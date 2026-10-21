@@ -18,7 +18,7 @@
 import type { RoofConstructionId, WallConstructionId } from './constructions.ts';
 import { ARCHETYPE_SOURCE } from './buildingTypes.ts';
 import { COUNTY_SOURCE } from './countyZone.ts';
-import { CONSTRUCTION_BY_MASS, designOutdoorAir, HEAT_RECOVERY, LEAKAGE_GRADES, leakage75, typeDefaults } from './defaults.ts';
+import { CONSTRUCTION_BY_MASS, designOutdoorAir, HEAT_RECOVERY, SUPPLY_AIR_SOURCE, LEAKAGE_GRADES, leakage75, typeDefaults } from './defaults.ts';
 import type { BuildingInput, BuildingTypeId, MassClass, SurfaceColour, TypeParams } from './types.ts';
 import type { ClimateZone } from './zones.ts';
 
@@ -271,7 +271,9 @@ const OVERRIDE_PATH: Record<OverrideKey, string> = {
 /** An archetype field whose value the owner has since set (R9's setpoints) is a default assumption, chipped "default". */
 const kindOf = (path: string, text: string): SourceKind =>
   path === 'ventilation.supplyPerArea'
-    ? 'derived'
+    ? text === SUPPLY_AIR_SOURCE
+      ? 'derived'
+      : 'tool'
     : path === 'control' || path === 'weekend' || path === 'dhw.profile'
       ? text === ARCHETYPE_SOURCE
         ? 'archetype'
@@ -304,7 +306,8 @@ export function resolveType(entry: MixEntry, zone: ClimateZone, isExample: (k: O
   };
   // Not given, the supply is the outdoor air of THESE people (an edited
   // area per person moves it), as the tool has always supplied (R12).
-  params = { ...params, ventilation: { ...params.ventilation, supplyPerArea: o.supplyAir ?? designOutdoorAir(params) } };
+  const derived = d.sources['ventilation.supplyPerArea'] === SUPPLY_AIR_SOURCE;
+  params = { ...params, ventilation: { ...params.ventilation, supplyPerArea: o.supplyAir ?? (derived ? designOutdoorAir(params) : p.ventilation.supplyPerArea) } };
   const sources: Record<OverrideKey, FieldSource> = {} as Record<OverrideKey, FieldSource>;
   const missing: OverrideKey[] = [];
   for (const k of Object.keys(OVERRIDE_PATH) as OverrideKey[]) {

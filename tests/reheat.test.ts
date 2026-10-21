@@ -1,7 +1,6 @@
 /**
- * R11 (equipment on the perimeter only) and R12 (supply airflow above the
- * outdoor air): both default to today's model, byte for byte; either moves
- * heat the way the owner described, and neither creates or destroys any.
+ * R12: supply airflow above the outdoor air. The default for every type but
+ * the hospital is today's model, byte for byte; more supply reheats.
  */
 import { describe, expect, it } from 'vitest';
 
@@ -32,13 +31,34 @@ describe('supply airflow (R12)', () => {
   });
 
   it('defaults to the outdoor air, and follows an edited area per person', () => {
-    expect(hospital.ventilation.supplyPerArea).toBeCloseTo(designOutdoorAir(hospital), 15);
-    const r = resolveType({ id: 'hospital', pct: 100, overrides: { areaPerPerson: 5 } }, '5A');
+    const office = typeDefaults('office-large', '5A').params;
+    expect(office.ventilation.supplyPerArea).toBeCloseTo(designOutdoorAir(office), 15);
+    const r = resolveType({ id: 'office-large', pct: 100, overrides: { areaPerPerson: 5 } }, '5A');
     expect(r.params.ventilation.supplyPerArea).toBeCloseTo(designOutdoorAir(r.params), 15);
     expect(r.sources.supplyAir.kind).toBe('derived');
+  });
+
+  it('gives a hospital 1 cfm/ft² supply, half of it outdoor air (owner, 21 Oct 2026)', () => {
+    expect(toDisplay('airflowIntensity', hospital.ventilation.supplyPerArea, 'IP')).toBeCloseTo(1, 9);
+    expect(toDisplay('airflowIntensity', designOutdoorAir(hospital), 'IP')).toBeCloseTo(0.5, 9);
+    const r = resolveType({ id: 'hospital', pct: 100, overrides: { areaPerPerson: 5 } }, '5A');
+    expect(r.params.ventilation.supplyPerArea).toBe(hospital.ventilation.supplyPerArea);
+    expect(r.sources.supplyAir.kind).toBe('tool');
+  });
+
+  it('takes a typed supply as the user’s', () => {
     const typed = resolveType({ id: 'hospital', pct: 100, overrides: { supplyAir: 0.005 } }, '5A');
     expect(typed.params.ventilation.supplyPerArea).toBe(0.005);
     expect(typed.sources.supplyAir.kind).toBe('user');
+  });
+
+  it('mixes outdoor and return air by flow, every hour', () => {
+    const p = run(bostonOffice([hospital]), w);
+    const i = 14 * 24 + 6; // 15 January, 06:00: the mix sits between outdoor and room
+    expect(p.coil.mixedAirC[i]).toBeGreaterThan(w.dryBulbC[i]!);
+    expect(p.coil.mixedAirC[i]).toBeLessThan(hospital.control.heatOccupied);
+    const office = run(bostonOffice(), w);
+    expect(office.coil.mixedAirC[14 * 24 + 12]).toBeCloseTo(w.dryBulbC[14 * 24 + 12]!, 12); // a Monday noon, no return air: the outdoor air
   });
 
   it('never supplies less than the outdoor air', () => {
@@ -47,31 +67,20 @@ describe('supply airflow (R12)', () => {
   });
 
   it('reheats: more supply is more heating AND more cooling, the coil carrying the return air', () => {
-    const base = run(bostonOffice([hospital]), w);
-    const more = run(bostonOffice([supplied(hospital, 5e-3)]), w);
-    expect(sum(more.heating)).toBeGreaterThan(sum(base.heating) * 2);
+    // The hospital with no return air (supply = its outdoor air) against its default 1 cfm/ft².
+    const base = run(bostonOffice([supplied(hospital, 0)]), w);
+    const more = run(bostonOffice([hospital]), w);
+    expect(sum(more.heating)).toBeGreaterThan(sum(base.heating) * 1.2);
     expect(sum(more.coil.cooling)).toBeGreaterThan(sum(base.coil.cooling) * 2);
     expect(sum(more.zones.core!.heating)).toBeGreaterThan(sum(base.zones.core!.heating));
-    // The design heating day reheats the whole supply; the cooling day nets it at the block.
-    const d0 = designDays(bostonOffice([hospital]), w);
-    const d1 = designDays(bostonOffice([supplied(hospital, 5e-3)]), w);
-    expect(d1.heating.load).toBeGreaterThan(d0.heating.load);
+    // Design heating: the zones reheat the whole supply, and the return air
+    // warms the mix so the coil heats exactly that much less — the total is
+    // the outdoor air's while the mix stays below supply. Cooling nets it at the block.
+    const d0 = designDays(bostonOffice([supplied(hospital, 0)]), w);
+    const d1 = designDays(bostonOffice([hospital]), w);
+    expect(d1.heating.components.ventilation!).toBeGreaterThan(d0.heating.components.ventilation!);
+    expect(d1.heating.components['outdoor-air']!).toBeLessThan(d0.heating.components['outdoor-air']!);
+    expect(d1.heating.load).toBeCloseTo(d0.heating.load, 3);
     expect(d1.cooling!.worst.peak).toBeCloseTo(d0.cooling!.worst.peak, 6);
-  });
-});
-
-describe('equipment on the perimeter only (R11)', () => {
-  const perimeter: TypeParams = { ...hospital, equipment: { ...hospital.equipment, placement: 'perimeter' } };
-
-  it('moves the equipment, never the total', () => {
-    const a = blend([hospital], w.firstWeekday);
-    const b = blend([perimeter], w.firstWeekday);
-    expect(sum(b.equipment)).toBe(0);
-    expect(sum(b.equipmentPerimeter)).toBeCloseTo(sum(a.equipment), 6);
-  });
-
-  it('puts none of it in the core, so the core can reheat', () => {
-    const p = run(bostonOffice([perimeter]), w);
-    expect(sum(p.zones.core!.heating)).toBeGreaterThan(sum(run(bostonOffice([hospital]), w).zones.core!.heating));
   });
 });

@@ -175,7 +175,7 @@ export function buildTerms(input: BuildingInput, s: Surfaces, b: BlendedHours, w
     terms.push({ id: 'ground', zone, path: 'opaque', h: e.uGround * s.ground * share, theta: groundTheta });
     terms.push({ id: 'people', zone, gain: scaled(b.people, share), node: 'internal' });
     terms.push({ id: 'lighting', zone, gain: scaled(b.lighting, share), node: 'internal' });
-    terms.push({ id: 'equipment', zone, gain: equipmentFor(b, gfa, share, zone === 'perimeter' ? 1 : 0), node: 'internal' });
+    terms.push({ id: 'equipment', zone, gain: scaled(b.equipment, share), node: 'internal' });
   }
   terms.push({ id: 'infiltration', zone: 'perimeter', path: 'ventilation', h: rhoCp * infPerimeter, theta: outdoor });
   if (hasCore) terms.push({ id: 'infiltration', zone: 'core', path: 'ventilation', h: rhoCp * infCore, theta: outdoor });
@@ -206,17 +206,6 @@ export function buildTerms(input: BuildingInput, s: Surfaces, b: BlendedHours, w
     ground,
     densityRatio,
   };
-}
-
-/**
- * A zone's equipment, W: its floor share of the floor-placed part, plus
- * `perimeterShare` of the perimeter-only part (R11) — 1 for the two-zone
- * ring, ¼ for each face, 0 for the core. With no core the ring has it all.
- */
-function equipmentFor(b: BlendedHours, gfa: number, share: number, perimeterShare: number): Float64Array {
-  const out = b.equipment.map((v) => v * share * gfa);
-  if (perimeterShare > 0) for (let i = 0; i < out.length; i++) if (b.equipmentPerimeter[i]! > 0) out[i]! += b.equipmentPerimeter[i]! * perimeterShare * gfa;
-  return out;
 }
 
 /**
@@ -290,7 +279,7 @@ function buildFiveZoneTerms(input: BuildingInput, s: Surfaces, b: BlendedHours, 
     terms.push({ id: 'ground', zone, path: 'opaque', h: e.uGround * s.ground * share, theta: groundTheta });
     terms.push({ id: 'people', zone, gain: scaled(b.people, share), node: 'internal' });
     terms.push({ id: 'lighting', zone, gain: scaled(b.lighting, share), node: 'internal' });
-    terms.push({ id: 'equipment', zone, gain: equipmentFor(b, gfa, share, zone === 'core' ? 0 : 0.25), node: 'internal' });
+    terms.push({ id: 'equipment', zone, gain: scaled(b.equipment, share), node: 'internal' });
   }
   for (const o of ORIENTATIONS) {
     terms.push({ id: 'infiltration', zone: FACE_ZONE[o], path: 'ventilation', h: rhoCp * leak * (s.wallGross[o] + s.roof * faceShare), theta: outdoor });

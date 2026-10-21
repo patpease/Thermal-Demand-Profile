@@ -9,7 +9,7 @@
  * Nothing here is a number the engine reaches for: `defaults.ts` resolves a
  * type into `TypeParams`, carrying every source with it.
  */
-import type { BuildingTypeId, DayProfile, EquipmentPlacement, WeekendMode } from './types.ts';
+import type { BuildingTypeId, DayProfile, WeekendMode } from './types.ts';
 
 export interface BuildingType {
   readonly id: BuildingTypeId;
@@ -25,8 +25,11 @@ export interface BuildingType {
   /** °C. */
   readonly setpoints: { readonly heatOccupied: number; readonly coolOccupied: number; readonly heatSetback: number; readonly coolSetback: number };
   readonly dhwProfile: DhwProfileId;
-  /** R11: equipment on the perimeter zones only, and why. Absent: by floor share. */
-  readonly equipmentPlacement?: { readonly value: EquipmentPlacement; readonly source: string };
+  /**
+   * A type's own air, m³/s per m², where it is not the office's 62.1 line
+   * with the supply equal to the outdoor air (R12). Absent: that default.
+   */
+  readonly air?: { readonly outdoorPerArea: number; readonly supplyPerArea: number; readonly outdoorSource: string; readonly supplySource: string };
 }
 
 const hours = (from: number, to: number): DayProfile => Array.from({ length: 24 }, (_, h) => (h >= from && h < to ? 1 : 0));
@@ -49,6 +52,19 @@ export const SETPOINT_SOURCES: ReadonlyMap<object, string> = new Map<object, str
   [HOSPITAL, `${OWNER} 72 °F heating and cooling, year round`],
   [HOTEL, `${OWNER} 72 °F heating, 74 °F cooling, year round`],
 ]);
+const CFM_PER_FT2 = 0.0283168466 / 60 / 0.09290304;
+/**
+ * Owner, 21 Oct 2026 (R12): a hospital supplies 1 cfm/ft², about half of it
+ * outdoor air — roughly what ASHRAE 170's air changes come to — so the coil
+ * brings a mix of outdoor and return air to supply every hour, and the zones
+ * reheat it.
+ */
+const HOSPITAL_AIR = {
+  outdoorPerArea: 0.5 * CFM_PER_FT2,
+  supplyPerArea: 1.0 * CFM_PER_FT2,
+  outdoorSource: 'Owner decision (21 Oct 2026): 0.5 cfm/ft² outdoor air, roughly ASHRAE 170’s for a hospital',
+  supplySource: 'Owner decision (21 Oct 2026): 1.0 cfm/ft² supply for a hospital, about half of it outdoor air; the rest is return air, reheated in the zones',
+};
 const HOME = { heatOccupied: 20.5, coolOccupied: 24.5, heatSetback: 20.5, coolSetback: 24.5 };
 
 /** Source line for what came from Thermal Network Studio's archetypes. */
@@ -82,7 +98,7 @@ export const BUILDING_TYPES: readonly BuildingType[] = Object.freeze([
   { id: 'supermarket', label: 'Supermarket', sector: 'commercial', stock: comstock('Grocery'), gainPreset: 'retail-standalone', gainNote: 'Standalone Retail gains: PNNL publishes no supermarket model, and refrigeration is process cooling (v2).', hvac: hours(7, 22), weekend: 'same', setpoints: COMMERCIAL, dhwProfile: 'daytime' },
   { id: 'school-primary', label: 'Primary school', sector: 'commercial', stock: comstock('PrimarySchool'), gainPreset: 'school-primary', gainNote: null, hvac: hours(6, 21), weekend: 'setback', setpoints: COMMERCIAL, dhwProfile: 'daytime' },
   { id: 'school-secondary', label: 'Secondary school or college', sector: 'commercial', stock: comstock('SecondarySchool'), gainPreset: 'school-secondary', gainNote: null, hvac: hours(6, 21), weekend: 'setback', setpoints: COMMERCIAL, dhwProfile: 'daytime' },
-  { id: 'hospital', label: 'Hospital', sector: 'commercial', stock: comstock('Hospital'), gainPreset: 'hospital', gainNote: null, hvac: ALWAYS, weekend: 'same', setpoints: HOSPITAL, dhwProfile: 'continuous' },
+  { id: 'hospital', label: 'Hospital', sector: 'commercial', stock: comstock('Hospital'), gainPreset: 'hospital', gainNote: null, hvac: ALWAYS, weekend: 'same', setpoints: HOSPITAL, dhwProfile: 'continuous', air: HOSPITAL_AIR },
   { id: 'outpatient', label: 'Outpatient clinic', sector: 'commercial', stock: comstock('Outpatient'), gainPreset: 'healthcare-outpatient', gainNote: null, hvac: hours(5, 22), weekend: 'setback', setpoints: COMMERCIAL, dhwProfile: 'daytime' },
   { id: 'hotel', label: 'Hotel', sector: 'commercial', stock: comstock('SmallHotel', 'LargeHotel'), gainPreset: 'hotel-large', gainNote: null, hvac: ALWAYS, weekend: 'same', setpoints: HOTEL, dhwProfile: 'continuous' },
   { id: 'warehouse', label: 'Warehouse', sector: 'commercial', stock: comstock('Warehouse'), gainPreset: 'warehouse', gainNote: null, hvac: hours(6, 18), weekend: 'setback', setpoints: COMMERCIAL, dhwProfile: 'daytime' },

@@ -143,9 +143,6 @@ export function designOutdoorAir(t: Pick<TypeParams, 'occupancy' | 'ventilation'
 export const SUPPLY_AIR_SOURCE =
   'Derived: equal to the outdoor air (ASHRAE 62.1 VRP at design occupancy), delivered at the supply temperature on the HVAC schedule. Enter a higher supply to model reheat';
 
-/** R11: where equipment heat lands, 'floor' unless the type says otherwise. */
-export const EQUIPMENT_FLOOR_SOURCE = 'By each zone’s floor share';
-
 export function typeDefaults(id: BuildingTypeId, zone: ClimateZone, share = 1): ResolvedType {
   const t = buildingType(id);
   const g = GAIN_PRESETS.find((p) => p.id === t.gainPreset);
@@ -168,18 +165,17 @@ export function typeDefaults(id: BuildingTypeId, zone: ClimateZone, share = 1): 
       schedule: g.schedules.occupancy.values,
     },
     lighting: { density: need(g.lighting.value, 'lighting.density'), schedule: g.schedules.lighting.values },
-    equipment: {
-      density: need(g.miscEquipment.value, 'equipment.density') + (g.itEquipment.value ?? 0),
-      schedule: g.schedules.miscEquipment.values,
-      placement: t.equipmentPlacement?.value ?? 'floor',
-    },
+    equipment: { density: need(g.miscEquipment.value, 'equipment.density') + (g.itEquipment.value ?? 0), schedule: g.schedules.miscEquipment.values },
     weekend: t.weekend,
     control: { ...t.setpoints, hvac: t.hvac, warmupHours: WARMUP.hours },
-    ventilation: { perPerson: VENTILATION_62_1_OFFICE.perPerson, perArea: VENTILATION_62_1_OFFICE.perArea, supplyPerArea: 0 },
+    ventilation: t.air
+      ? { perPerson: 0, perArea: t.air.outdoorPerArea, supplyPerArea: t.air.supplyPerArea }
+      : { perPerson: VENTILATION_62_1_OFFICE.perPerson, perArea: VENTILATION_62_1_OFFICE.perArea, supplyPerArea: 0 },
     dhw: { annualKWhPerM2: dhw.value, profile: DHW_PROFILES[t.dhwProfile] },
   };
-  // The supply follows the outdoor air of the people the type is designed for.
-  const resolved: TypeParams = { ...params, ventilation: { ...params.ventilation, supplyPerArea: designOutdoorAir(params) } };
+  // The supply follows the outdoor air of the people the type is designed
+  // for, unless the type states its own (the hospital, R12).
+  const resolved: TypeParams = t.air ? params : { ...params, ventilation: { ...params.ventilation, supplyPerArea: designOutdoorAir(params) } };
   return {
     params: resolved,
     sources: {
@@ -195,9 +191,8 @@ export function typeDefaults(id: BuildingTypeId, zone: ClimateZone, share = 1): 
       control: SETPOINT_SOURCES.get(t.setpoints) ?? ARCHETYPE_SOURCE,
       'control.warmupHours': WARMUP.source,
       weekend: ARCHETYPE_SOURCE,
-      ventilation: VENTILATION_62_1_OFFICE.source,
-      'ventilation.supplyPerArea': SUPPLY_AIR_SOURCE,
-      'equipment.placement': t.equipmentPlacement?.source ?? EQUIPMENT_FLOOR_SOURCE,
+      ventilation: t.air?.outdoorSource ?? VENTILATION_62_1_OFFICE.source,
+      'ventilation.supplyPerArea': t.air?.supplySource ?? SUPPLY_AIR_SOURCE,
       'dhw.annualKWhPerM2': dhw.source,
       'dhw.profile': ARCHETYPE_SOURCE,
     },

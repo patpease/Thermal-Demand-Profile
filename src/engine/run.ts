@@ -38,8 +38,16 @@ export interface Profile {
   readonly occupied: Uint8Array;
   /** The zones' own loads, coil excluded. */
   readonly zones: Readonly<Partial<Record<ZoneId, ZoneSeries>>>;
-  /** The air-handling coil's outdoor-air loads, W (included in the totals). */
-  readonly coil: { readonly heating: Float64Array; readonly cooling: Float64Array };
+  /** The air-handling coil's loads, W (included in the totals). */
+  readonly coil: {
+    readonly heating: Float64Array;
+    readonly cooling: Float64Array;
+    /**
+     * °C entering the coil each hour: outdoor air (after any recovery)
+     * mixed with return air by flow (R12). NaN when no air moves.
+     */
+    readonly mixedAirC: Float64Array;
+  };
   /** Per term, W; each family sums to its total hour by hour. */
   readonly components: {
     readonly heating: Readonly<Record<TermId, Float64Array>>;
@@ -82,9 +90,11 @@ export function run(input: BuildingInput, weather: WeatherYear, options: RunOpti
   // both at the coil, beside the zones' own, never netted against them.
   // Supply above the outdoor air (R12) is return air mixed in before the
   // coil: cooled back to supply here, and reheated in whichever zones do
-  // not need it — reheat, which the zones report as heating.
+  // not need it — reheat, which the zones report as heating. The mixed air
+  // is worked out every hour, from that hour's outdoor and return air.
   const coilHeating = new Float64Array(n);
   const coilCooling = new Float64Array(n);
+  const mixedAirC = new Float64Array(n).fill(Number.NaN);
   const perim = sim.zones.perimeter;
   const core = sim.zones.core;
   const share = s.perimeterFloor / input.geometry.gfa;
@@ -103,7 +113,15 @@ export function run(input: BuildingInput, weather: WeatherYear, options: RunOpti
         : perim.airTemperature[i]!
       : returnAir(i);
     const entering = te + input.heatRecovery * (ret - te);
-    const load = set.rhoCp * q * (input.supplyAirC - entering) + (recirculated > 0 ? set.rhoCp * recirculated * (input.supplyAirC - ret) : 0);
+    let load: number;
+    if (recirculated > 0) {
+      const supplied = q + recirculated;
+      mixedAirC[i] = (Math.max(0, q) * entering + recirculated * ret) / supplied;
+      load = set.rhoCp * supplied * (input.supplyAirC - mixedAirC[i]!);
+    } else {
+      mixedAirC[i] = entering;
+      load = set.rhoCp * q * (input.supplyAirC - entering);
+    }
     if (load > 0) coilHeating[i] = load;
     else coilCooling[i] = -load;
     sim.heating[i]! += coilHeating[i]!;
@@ -139,7 +157,7 @@ export function run(input: BuildingInput, weather: WeatherYear, options: RunOpti
     simultaneous,
     occupied,
     zones: sim.zones,
-    coil: { heating: coilHeating, cooling: coilCooling },
+    coil: { heating: coilHeating, cooling: coilCooling, mixedAirC },
     components: sim.components,
     surfaces: s,
     ground: set.ground,
