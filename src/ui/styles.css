@@ -143,6 +143,30 @@ button, input, select {
   line-height: 1.15;
 }
 
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 4px;
+}
+
+/* R13: the status pill, as peasestudio.com's tool cards draw theirs —
+   mono, small capitals, an outline in the border colour, muted ink. A
+   label, not a highlight, so never the accent (rule 10). */
+.status-tag {
+  flex: none;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 .tagline {
   color: var(--body);
   font-size: 12px;

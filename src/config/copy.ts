@@ -12,6 +12,8 @@ export const HEADER = {
   theme: 'Toggle theme',
   /** Learn sits beside units and theme (owner, R1), not in the tab row. */
   learn: 'Learn',
+  /** R13: the status beside the name, as peasestudio.com's tool cards show it. */
+  status: 'Beta',
 } as const;
 
 export const FOOTER = {

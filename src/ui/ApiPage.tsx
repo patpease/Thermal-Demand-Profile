@@ -128,7 +128,10 @@ export function ApiPage() {
             <a className="eyebrow eyebrow-link" href="/">
               {P.back}
             </a>
-            <h1>{BRAND.appName}</h1>
+            <div className="title-row">
+              <h1>{BRAND.appName}</h1>
+              <span className="status-tag">{HEADER.status}</span>
+            </div>
             <p className="tagline">{P.title}</p>
           </div>
         </div>
