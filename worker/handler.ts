@@ -3,19 +3,23 @@
  *
  * `index.ts` is the adapter Cloudflare loads; this is the judgement. It routes
  * /api/* to the relay (`src/climate/relay.ts`), holds the ONE function in this
- * runtime that can reach the network (pinned to an exact host list), puts the
- * security headers on everything, and caches successes at the edge. The API
+ * runtime that can reach the network for it (pinned to an exact host list), puts
+ * the security headers on everything, and caches successes at the edge. Feedback
+ * reaches api.github.com and nothing else, in `src/feedback/feedback.ts`. The API
  * and MCP routes (phase 08b) are `api.ts`; they reach the relay in-process,
  * through the same cache and the same pinned fetch.
  */
 import { isAllowedHost } from '@peasestudio/weather';
 
+import { FEEDBACK_TOOL } from '../src/config/feedback';
+import { FEEDBACK_PATH, handleFeedback } from '../src/feedback/feedback';
+import type { FeedbackEnv } from '../src/feedback/feedback';
 import { geocodeCacheKey, geocodeQuery, handleGeocode, handleWeather, isRelayResult, parseWeatherRequest, PATHS, weatherCacheKey } from '../src/climate/relay';
 import type { Fetcher, RelayResult } from '../src/climate/relay';
 import { handleApi } from './api';
 import type { ApiEnv } from './api';
 
-export interface Env extends ApiEnv {
+export interface Env extends ApiEnv, FeedbackEnv {
   ASSETS: { fetch: (request: Request) => Promise<Response> };
 }
 
@@ -64,7 +68,7 @@ export const HEADERS: Readonly<Record<string, string>> = {
 const USER_AGENT = 'thermal-demand-profile-studio (https://github.com/patpease/Thermal-Demand-Profile)';
 
 /**
- * The only code in this runtime that can reach the network. Exact hosts over
+ * The only code the relay can reach the network through. Exact hosts over
  * https only: a relay that fetches whatever it is handed is an open proxy on
  * our own domain.
  */
@@ -112,6 +116,8 @@ export async function handle(
   const fetcher = options.fetcher ?? pinnedFetch;
   const cache = options.cache ?? null;
   const waitUntil = options.waitUntil ?? (() => {});
+
+  if (url.pathname === FEEDBACK_PATH) return json(await handleFeedback(request, env, FEEDBACK_TOOL));
 
   if (url.pathname.startsWith('/api/v1/') || url.pathname === '/mcp') {
     // The relay as the browser reaches it, but in-process: edge-cached, and

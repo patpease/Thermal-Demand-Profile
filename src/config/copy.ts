@@ -439,3 +439,6 @@ export const API_PAGE = {
     'One EPW may ride along: send multipart/form-data with the JSON in a field named "request" and the file in "epw". It is read in memory and never stored.',
   ],
 } as const;
+
+/** The feedback form's words, kept beside where it posts. */
+export { FEEDBACK_COPY } from './feedback';

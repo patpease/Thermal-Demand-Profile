@@ -43,5 +43,12 @@
   // route also needs the RUN_TOKEN secret (`wrangler secret put RUN_TOKEN`;
   // locally, .dev.vars). Without it the runs execute in the request's own
   // invocation.
-  "services": [{ "binding": "SELF", "service": "thermal-demand-profile" }]
+  "services": [{ "binding": "SELF", "service": "thermal-demand-profile" }],
+
+  // The feedback form: three messages a minute from one address, counted per
+  // Cloudflare location. The form also needs one secret, GITHUB_FEEDBACK_TOKEN;
+  // see src/feedback/feedback.ts.
+  "ratelimits": [
+    { "name": "FEEDBACK_LIMIT", "namespace_id": "7105", "simple": { "limit": 3, "period": 60 } }
+  ]
 }
