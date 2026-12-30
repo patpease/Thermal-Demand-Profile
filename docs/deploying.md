@@ -55,6 +55,20 @@ Workers Builds runs `npm ci` from the committed lockfile, which installs the
 | Workers Paid | The page is unaffected (the engine runs in the browser). The API's runs (~200 ms CPU each) exceed the free plan's 10 ms and fail. Owner, 16 Oct 2026: Paid after first feedback. |
 | Web Analytics | Cloudflare injects its beacon; the CSP already allows both origins. |
 
+## Feedback: one secret
+
+The feedback form opens GitHub issues with one Worker secret,
+`GITHUB_FEEDBACK_TOKEN`: a fine-grained GitHub token with **Issues: read and
+write** on the tool repositories and nothing else. Add it under the Worker's
+Settings, Variables and Secrets, or with
+`npx wrangler secret put GITHUB_FEEDBACK_TOKEN`. Deploys keep it.
+
+Without it, or once it expires, the form still opens: it keeps the visitor's
+words and offers a prefilled GitHub issue or an email. A refused token is one
+line in Workers Logs, `{"event":"feedback","result":"refused","status":401}`.
+The rate limit (three a minute from one address) is in `wrangler.jsonc` and
+needs no setup.
+
 ## After a deploy: check it
 
 ```bash

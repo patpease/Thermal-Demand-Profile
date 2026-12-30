@@ -5,7 +5,7 @@
  */
 import { useCallback, useEffect, useState } from 'react';
 
-import { BRAND } from '../config/branding';
+import { APP_VERSION, BRAND } from '../config/branding';
 import { ACTIONS, FOOTER, HEADER, RAIL, TAB_PENDING, TABS, TILES } from '../config/copy';
 import { readShare, SHARE_PARAM } from '../io/share';
 import { buildingType } from '../model/buildingTypes';
@@ -15,6 +15,7 @@ import type { UnitSystem } from '../model/units';
 import { withUnit } from '../model/units';
 import { MenuButton, NoticeBar, useActions } from './Actions';
 import type { Notice } from './Actions';
+import { FeedbackButton } from './FeedbackForm';
 import { fieldLabel, InputRail } from './InputRail';
 import { InputSheet } from './InputSheet';
 import { LearnPanel } from './LearnPanel';
@@ -126,6 +127,7 @@ export function App({ services = browserServices }: { services?: Services }) {
           <button type="button" id="learn-button" className="btn" aria-pressed={tab === 'learn'} aria-controls="tab-panel" onClick={() => setTab('learn')}>
             {HEADER.learn}
           </button>
+          <FeedbackButton context={`v${APP_VERSION}, ${units} units`} />
           {!phone && (
             <>
               {shareButton}
